@@ -1,3 +1,4 @@
 window.registrarBase("bioquimica", (T, U) => {
-  return { nome: T("Bioquímica", "Bioquímica"), sub: T("Aulas e talleres UCES 2026.", "Clases y talleres UCES 2026."), H: {} };
+  const AVISO = T("Modelo simplificado. Confira com o livro ou com o professor.", "Modelo simplificado. Confirma con el libro o con el profesor.");
+  return { nome: T("Bioquímica", "Bioquímica"), sub: T("Devlin, Bioquímica (4ª ed.), e o material do professor.", "Devlin, Bioquímica (4ª ed.), y el material del profesor."), H: { AVISO } };
 });
