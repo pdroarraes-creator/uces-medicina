@@ -1,5 +1,89 @@
 window.registrarUnidade("bioquimica", "transducao", 4, (T, U, H) => {
-  const figuras = {};
+  /* ===== figuras (esquemas próprios em SVG, só com o que está no resumo). Peças em _base.js (H). ===== */
+  const { tx, g, caixa, seta, svg } = H;
+  const figuras = {
+    /* 4.1 curvas qualitativas: resposta x concentração para cada tipo de ligante */
+    ligTipos: () => {
+      const X0 = 50, X1 = 344, Y0 = 196, Y1 = 40, r0 = .2;
+      const s = u => 1 / (1 + Math.exp(-(u - .5) / .09));
+      const curva = fn => { let d = ""; for (let i = 0; i <= 60; i++) { const u = i / 60; d += (i ? "L" : "M") + (X0 + u * (X1 - X0)).toFixed(1) + " " + (Y0 - fn(s(u)) * (Y0 - Y1)).toFixed(1); } return d; };
+      const yr = r => (Y0 - r * (Y0 - Y1)).toFixed(1);
+      const C = [
+        { id: "ago", cor: "gr", fn: q => r0 + (1 - r0) * q, n: T("agonista", "agonista"), y: yr(1) - 8 },
+        { id: "par", cor: "am", fn: q => r0 + (.58 - r0) * q, n: T("agonista parcial", "agonista parcial"), y: yr(.58) - 8 },
+        { id: "ant", cor: "bl", fn: () => r0, n: T("antagonista", "antagonista"), y: yr(r0) - 8 },
+        { id: "inv", cor: "rd", fn: q => r0 * (1 - q), n: T("agonista inverso", "agonista inverso"), y: Y0 - 8 }];
+      let corpo = `<path class="ln k-mut" d="M${X0} ${Y1 - 14}V${Y0}H${X1 + 6}" marker-end="url(#ah-ink)" style="stroke-width:1.6"/>` +
+        tx(X0 - 6, Y1 + 4, "100%", { a: "end", c: "mut" }) + tx(X0 - 6, Y0 + 4, "0", { a: "end", c: "mut" }) +
+        tx(X0 + 6, Y1 - 18, T("resposta", "respuesta"), { c: "mut" }) + tx(X1, Y0 + 20, T("concentração do ligante", "concentración del ligando"), { a: "end", c: "mut" }) +
+        `<path d="M${X0} ${yr(r0)}H${X1}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>` +
+        tx(X0 + 6, +yr(r0) + 16, "basal", { c: "mut" });
+      C.forEach(c => { corpo += g(c.id + " tudo", `<path class="ln k-${c.cor}" d="${curva(c.fn)}" style="stroke-width:3"/>` + tx(X1, c.y, c.n, { a: "end", c: "t-" + (c.cor === "am" ? "c" : c.cor) })); });
+      return U.estados(T("O que cada ligante faz com a resposta", "Qué hace cada ligando con la respuesta"), svg(226, T("Curvas de resposta para agonista, agonista parcial, antagonista e agonista inverso", "Curvas de respuesta para agonista, agonista parcial, antagonista y agonista inverso"), corpo), [
+        { id: "tudo", r: T("Todos", "Todos"), d: T("Os quatro na mesma escala. A linha tracejada é a <b>atividade constitutiva</b>: a resposta que o receptor dá mesmo sem ligante. Fora do gráfico: o <b>modulador alostérico</b> liga em outro sítio e modifica o efeito do agonista (PAM ou NAM), e o <b>agonista sesgado</b> ativa só algumas das vias do agonista natural.", "Los cuatro en la misma escala. La línea punteada es la <b>actividad constitutiva</b>: la respuesta que el receptor da aun sin ligando. Fuera del gráfico: el <b>modulador alostérico</b> se une a otro sitio y modifica el efecto del agonista (PAM o NAM), y el <b>agonista sesgado</b> activa solo algunas de las vías del agonista natural.") },
+        { id: "ago", r: T("Agonista", "Agonista"), d: T("<b>Agonista:</b> ativa o receptor com 100% de eficácia.", "<b>Agonista:</b> activa el receptor con 100% de eficacia.") },
+        { id: "par", r: T("Parcial", "Parcial"), d: T("<b>Agonista parcial:</b> não chega à eficácia máxima, nem com todos os receptores ocupados. A resposta fica parcial.", "<b>Agonista parcial:</b> no llega a la eficacia máxima, ni con todos los receptores ocupados. La respuesta queda parcial.") },
+        { id: "ant", r: T("Antagonista", "Antagonista"), d: T("<b>Antagonista:</b> liga sem ativar. A resposta fica no basal, e ele impede a ligação do agonista e do agonista inverso. Pode ser competitivo (reversível) ou irreversível.", "<b>Antagonista:</b> se une sin activar. La respuesta queda en el basal, e impide la unión del agonista y del agonista inverso. Puede ser competitivo (reversible) o irreversible.") },
+        { id: "inv", r: T("Inverso", "Inverso"), d: T("<b>Agonista inverso:</b> reduz a atividade do receptor abaixo do basal, porque inibe a atividade constitutiva.", "<b>Agonista inverso:</b> reduce la actividad del receptor por debajo del basal, porque inhibe la actividad constitutiva.") }
+      ], { cap: H.QUAL + H.AVISO });
+    },
+    /* 4.1 mesma Kd, tempo de residência diferente */
+    residencia: () => {
+      const linha = (y, id, cor, nome, kof, lc, lr) => g(id + " tudo",
+        `<rect class="f-sunk" x="14" y="${y + 18}" width="62" height="14" rx="3"/><path d="M33 ${y + 40}V${y + 12}a12 12 0 0 0 24 0V${y + 40}" fill="none" stroke="var(--vi)" stroke-width="4" stroke-linecap="round"/>` +
+        `<circle cx="45" cy="${y + 10}" r="8" class="f-${cor}"/>` + tx(14, y - 6, nome + " · " + kof) +
+        tx(96, y + 8, T("complexo L-R", "complejo L-R"), { c: "mut" }) + `<rect x="96" y="${y + 13}" width="${lc}" height="14" rx="7" class="f-${cor}"/>` +
+        tx(96, y + 42, T("resposta", "respuesta"), { c: "mut" }) + `<rect x="96" y="${y + 47}" width="${lr}" height="14" rx="7" fill="var(--gr-s)" stroke="var(--gr)" stroke-width="2"/>`);
+      const corpo = tx(180, 16, T("mesma Kd nos dois", "misma Kd en los dos"), { a: "middle" }) +
+        linha(40, "a", "bl", T("Ligante A", "Ligando A"), T("koff alto, sai rápido", "koff alto, sale rápido"), 52, 70) +
+        linha(124, "b", "am", T("Ligante B", "Ligando B"), T("koff baixo, fica mais", "koff bajo, se queda más"), 196, 230) +
+        `<path class="ln k-mut" d="M96 208H344" marker-end="url(#ah-ink)" style="stroke-width:1.4"/>` + tx(344, 224, T("tempo", "tiempo"), { a: "end", c: "mut" });
+      return U.estados(T("Mesma Kd, tempo de residência diferente", "Misma Kd, tiempo de residencia diferente"), svg(232, T("Dois ligantes com a mesma Kd: o de koff baixo fica mais tempo no receptor e a resposta dura mais", "Dos ligandos con la misma Kd: el de koff bajo se queda más tiempo en el receptor y la respuesta dura más"), corpo), [
+        { id: "tudo", r: T("Os dois", "Los dos"), d: T("A <b>Kd</b> é a concentração que ocupa 50% dos sítios no equilíbrio, mas não define a eficácia nem a duração. A duração acompanha o <b>tempo de residência</b> do complexo L-R, ligado ao <b>koff</b>.", "La <b>Kd</b> es la concentración que ocupa el 50% de los sitios en el equilibrio, pero no define la eficacia ni la duración. La duración acompaña al <b>tiempo de residencia</b> del complejo L-R, ligado al <b>koff</b>.") },
+        { id: "a", r: T("Ligante A", "Ligando A"), d: T("koff alto: o complexo L-R desfaz rápido e a resposta é curta.", "koff alto: el complejo L-R se deshace rápido y la respuesta es corta.") },
+        { id: "b", r: T("Ligante B", "Ligando B"), d: T("koff baixo: tempo de residência maior, resposta mais longa e precisa de <b>concentração menor</b>. A desvantagem: <b>mais toxicidade e mais efeitos colaterais</b>.", "koff bajo: mayor tiempo de residencia, respuesta más larga y requiere <b>concentración menor</b>. La desventaja: <b>más toxicidad y más efectos secundarios</b>.") }
+      ], { cap: H.QUAL + H.AVISO });
+    },
+    /* 4.2 ciclo da proteína G, das duas vias e do fim do sinal */
+    protG: () => {
+      const alfa = (x, y, nuc, sh) => g("", `<circle cx="${x}" cy="${y}" r="18" class="f-am"/>` + tx(x, y - 2, "Gα", { a: "middle" }) + tx(x, y + 12, nuc, { a: "middle", c: "mut" }), sh);
+      const bg = sh => g("", `<circle cx="104" cy="146" r="12" class="f-bl"/>` + tx(104, 150.5, "β", { a: "middle" }) + `<circle cx="117" cy="166" r="9" class="f-bl"/>` + tx(117, 170.5, "γ", { a: "middle" }), sh);
+      let rec = ""; for (let i = 0; i < 7; i++) rec += `<rect class="f-vi" x="${24 + i * 11}" y="84" width="8" height="48" rx="4"/>`;
+      const corpo = tx(8, 20, T("fora da célula", "fuera de la célula"), { c: "mut cap" }) + tx(8, 322, "citosol", { c: "mut cap" }) +
+        `<rect x="0" y="92" width="360" height="32" fill="var(--sunk)"/><path d="M0 92H360M0 124H360" stroke="var(--line)" stroke-width="2"/>` +
+        rec + tx(63, 76, T("receptor (7 TM)", "receptor (7 TM)"), { a: "middle", c: "mut" }) +
+        g("", `<circle cx="63" cy="50" r="10" class="f-gr"/>` + tx(63, 54.5, "L", { a: "middle" }) + tx(80, 46, T("ligante", "ligando"), { c: "mut" }), "ati amp plc fim des") +
+        /* efetores na membrana */
+        g("amp", `<rect class="f-gr" x="176" y="84" width="50" height="48" rx="8"/>` + tx(201, 112, "AC", { a: "middle" }) + tx(201, 66, T("adenilato ciclase", "adenilato ciclasa"), { a: "middle", c: "mut" })) +
+        g("plc", `<rect class="f-bl" x="268" y="84" width="48" height="48" rx="8"/>` + tx(292, 112, "PLC", { a: "middle" }) + tx(300, 40, T("fosfolipase C", "fosfolipasa C"), { a: "middle", c: "mut" }) +
+          tx(342, 112, "DAG", { a: "middle" })) +
+        /* proteína G em cada momento */
+        bg("rep ati amp plc fim") + alfa(72, 152, "GDP", "rep") + alfa(140, 172, "GTP", "ati") + alfa(160, 150, "GTP", "amp") + alfa(250, 150, "GTP", "plc") + alfa(152, 184, "GDP", "fim") +
+        g("", tx(186, 168, T("troca GDP → GTP", "cambio GDP → GTP"), { c: "t-gr" }) + tx(186, 184, T("Gα se separa de βγ", "Gα se separa de βγ"), { c: "mut" }), "ati") +
+        g("", tx(178, 184, "GTPase:", { c: "t-rd" }) + tx(178, 200, "GTP → GDP + Pi", { c: "mut" }) + `<path class="ln k-mut" d="M140 172Q122 180 124 168" stroke-dasharray="4 4" marker-end="url(#ah-ink)"/>` + tx(60, 196, T("volta a βγ", "vuelve a βγ"), { c: "mut" }), "fim") +
+        /* via do AMPc */
+        g("", seta("M201 134V170", "gr") + tx(150, 189, "ATP →", { c: "mut" }) + caixa(176, 172, 50, 26, "gr", "AMPc") + seta("M201 200V222", "gr") +
+          caixa(171, 224, 60, 30, "am", "PKA") + tx(201, 272, T("fosforila Ser e Thr", "fosforila Ser y Thr"), { a: "middle", c: "mut" }) +
+          tx(180, 300, T("Gs estimula (+)", "Gs estimula (+)"), { a: "end", c: "t-gr" }) + tx(192, 300, T("Gi inibe (–)", "Gi inhibe (–)"), { c: "t-rd" }), "amp") +
+        /* via da fosfolipase C */
+        g("", seta("M286 134V170", "bl") + caixa(262, 172, 48, 26, "bl", "IP3") + seta("M286 200V226", "bl") +
+          `<ellipse cx="270" cy="250" rx="62" ry="20" class="f-bl"/>` + tx(270, 255, T("Ca++ do RE", "Ca++ del RE"), { a: "middle" }) +
+          seta("M342 120V146", "gr") + caixa(320, 148, 38, 26, "gr", "PKC"), "plc") +
+        /* dessensibilização */
+        g("", `<circle cx="30" cy="138" r="8" class="f-rd"/>` + tx(30, 142.5, "P", { a: "middle" }) + `<circle cx="96" cy="138" r="8" class="f-rd"/>` + tx(96, 142.5, "P", { a: "middle" }) +
+          tx(112, 143, "GRK", { c: "t-rd" }) + caixa(22, 152, 84, 26, "rs", "β-arrestina") + seta("M64 180V206", "ink") +
+          `<circle cx="64" cy="238" r="28" class="f-rs"/>` + `<path d="M50 238h28M56 228v20M64 226v24M72 228v20" stroke="var(--vi)" stroke-width="3" stroke-linecap="round"/>` +
+          tx(104, 232, T("AP2 + clatrina", "AP2 + clatrina")) + tx(104, 248, T("vesícula: endocitose", "vesícula: endocitosis"), { c: "mut" }), "des");
+      return U.estados(T("Proteína G: do ligante ao segundo mensageiro", "Proteína G: del ligando al segundo mensajero"), svg(330, T("Receptor de 7 domínios, proteína G, adenilato ciclase, fosfolipase C e dessensibilização", "Receptor de 7 dominios, proteína G, adenilato ciclasa, fosfolipasa C y desensibilización"), corpo), [
+        { id: "rep", r: T("1 · Repouso", "1 · Reposo"), d: T("O receptor acoplado a proteína G (RAPG) tem <b>7 domínios transmembrana</b>. A proteína G tem 3 subunidades: a <b>Gα</b>, unida a GDP, e o dímero <b>βγ</b>.", "El receptor acoplado a proteína G (RAPG) tiene <b>7 dominios transmembrana</b>. La proteína G tiene 3 subunidades: la <b>Gα</b>, unida a GDP, y el dímero <b>βγ</b>.") },
+        { id: "ati", r: T("2 · Ativação", "2 · Activación"), d: T("O ligante se une ao receptor e a proteína G se ativa: troca de <b>GDP por GTP</b> e a Gα se separa de βγ. A Gα vai ligar o efetor.", "El ligando se une al receptor y la proteína G se activa: cambio de <b>GDP por GTP</b> y la Gα se separa de βγ. La Gα va a unir al efector.") },
+        { id: "amp", r: T("3 · Via AMPc", "3 · Vía AMPc"), d: T("<b>Gs</b>: a Gα ativa a adenilato ciclase, que forma <b>AMPc</b>. O AMPc se liga às subunidades reguladoras da <b>PKA</b> e libera as catalíticas, que fosforilam Ser e Thr. A cascata amplifica o sinal. <b>Gi</b> inibe a adenilato ciclase. Usam AMPc: glucagon e adrenalina; a somatostatina age por Gi.", "<b>Gs</b>: la Gα activa la adenilato ciclasa, que forma <b>AMPc</b>. El AMPc se une a las subunidades reguladoras de la <b>PKA</b> y libera las catalíticas, que fosforilan Ser y Thr. La cascada amplifica la señal. <b>Gi</b> inhibe la adenilato ciclasa. Usan AMPc: glucagón y adrenalina; la somatostatina actúa por Gi.") },
+        { id: "plc", r: T("4 · Via PLC", "4 · Vía PLC"), d: T("A <b>fosfolipase C</b> forma dois segundos mensageiros: <b>IP3</b> e <b>DAG</b>. Um mobiliza Ca++ do retículo e o outro ativa a <b>PKC</b>. O pareamento IP3 com cálcio e DAG com PKC é conhecimento geral: confirmar com o professor.", "La <b>fosfolipasa C</b> forma dos segundos mensajeros: <b>IP3</b> y <b>DAG</b>. Uno moviliza Ca++ del retículo y el otro activa la <b>PKC</b>. El apareamiento IP3 con calcio y DAG con PKC es conocimiento general: confirmar con el profesor.") },
+        { id: "fim", r: T("5 · Desliga", "5 · Se apaga"), d: T("A Gα tem <b>atividade GTPase intrínseca</b>: hidrolisa o GTP em GDP e Pi e se desativa. A Gα unida a GDP volta a se associar com βγ. O AMPc é degradado e isso inibe a PKA.", "La Gα tiene <b>actividad GTPasa intrínseca</b>: hidroliza el GTP a GDP y Pi y se desactiva. La Gα unida a GDP vuelve a asociarse con βγ. El AMPc es degradado y eso inhibe la PKA.") },
+        { id: "des", r: T("6 · Dessensibiliza", "6 · Desensibiliza"), d: T("As <b>GRKs</b> fosforilam o receptor e a <b>β-arrestina</b> se liga a ele. A β-arrestina atrai <b>AP2 e clatrina</b>, que formam vesículas: <b>endocitose</b> do receptor.", "Las <b>GRK</b> fosforilan el receptor y la <b>β-arrestina</b> se une a él. La β-arrestina atrae <b>AP2 y clatrina</b>, que forman vesículas: <b>endocitosis</b> del receptor.") }
+      ], { cap: T("Esquema simplificado, sem escala. ", "Esquema simplificado, sin escala. ") + H.AVISO });
+    }
+  };
 
   const temas = [
     {
@@ -8,7 +92,7 @@ window.registrarUnidade("bioquimica", "transducao", 4, (T, U, H) => {
       curto: T("Ligante", "Ligando"),
       sub: T("Afinidade, eficácia, tempo de residência e tipos de ligante", "Afinidad, eficacia, tiempo de residencia y tipos de ligando"),
       estudado: "2026-12-01",
-      figuras: [],
+      figuras: ["ligTipos", "residencia"],
       chave: T(
         "A afinidade diz o quanto o ligante se liga, a eficácia diz se ele gera resposta, e a duração da resposta vem do tempo de residência, não da Kd.",
         "La afinidad dice cuánto se une el ligando, la eficacia dice si genera respuesta, y la duración de la respuesta viene del tiempo de residencia, no de la Kd."
@@ -106,7 +190,7 @@ window.registrarUnidade("bioquimica", "transducao", 4, (T, U, H) => {
       curto: T("Proteína G", "Proteína G"),
       sub: T("Ativação, AMPc e PKA, fosfolipase C e β-arrestina", "Activación, AMPc y PKA, fosfolipasa C y β-arrestina"),
       estudado: "2026-12-01",
-      figuras: [],
+      figuras: ["protG"],
       aviso: T(
         "A afirmação 9 do Taller diz troca de GTP por GDP, e o slide diz troca de GDP por GTP na Gα. Confirmar com o professor. O pareamento IP3 com cálcio e DAG com PKC vem da figura do slide e do conhecimento geral. Confirmar com o professor.",
         "La afirmación 9 del Taller dice intercambio de GTP por GDP, y la diapositiva dice intercambio de GDP por GTP en la Gα. Confirmar con el profesor. El apareamiento IP3 con calcio y DAG con PKC viene de la figura de la diapositiva y del conocimiento general. Confirmar con el profesor."

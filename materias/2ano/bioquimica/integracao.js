@@ -1,7 +1,202 @@
 window.registrarUnidade("bioquimica", "integracao", 9, (T, U, H) => {
   /* Unidade 9 do programa: Integração metabólica. Montada em 30/11/2026 a partir do taller de integração metabólica
-     e da conversa de estudo. Sem figuras nesta primeira versão (só texto, cartões e quiz). */
-  const figuras = {};
+     e da conversa de estudo. Figuras acrescentadas em 03/12/2026, só com o que está no resumo. */
+  /* ===== figuras (esquemas próprios em SVG, só com o que está no resumo; o que é conhecimento geral fica marcado). Peças em _base.js (H). ===== */
+  const { tx, g, caixa, seta, svg, tabela, v } = H;
+  const CAPF = T("Esquema simplificado, sem escala. ", "Esquema simplificado, sin escala. ") + H.AVISO;
+  /* linha com seta de sobe/desce: ↑ âmbar, ↓ azul, = cinza (o símbolo sempre acompanha a cor) */
+  const sd = (x, y, sim, s) => `<text x="${x}" y="${y}" class="${sim === "↑" ? "t-up" : sim === "↓" ? "t-dn" : "mut"}" style="font-size:15px">${sim}</text>` + tx(x + 15, y, s);
+  const ESTILO = `<style>.sv .t-up{fill:var(--am)}.sv .t-dn{fill:var(--bl)}</style>`;
+  const figuras = {
+    /* 9.1 depois de comer: cada tecido */
+    posTecidos: () => {
+      const card = (x, y, w, h, id, titulo, linhas) => g(id + " tudo", `<rect class="f-sur" x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/>` + tx(x + 10, y + 20, titulo, { c: "hv" }) +
+        linhas.map((l, i) => l[0] ? sd(x + 10, y + 42 + i * 19, l[0], l[1]) : tx(x + 10, y + 42 + i * 19, l[1], { c: "mut" })).join(""));
+      const corpo = ESTILO + `<rect class="f-rd" x="8" y="6" width="344" height="40" rx="12"/>` + tx(180, 22, T("sangue depois de comer", "sangre después de comer"), { a: "middle" }) +
+        tx(180, 38, T("glicose ↑ · insulina ↑ · glucagon ↓", "glucosa ↑ · insulina ↑ · glucagón ↓"), { a: "middle", c: "mut" }) +
+        card(8, 58, 168, 136, "fig", T("Fígado", "Hígado"), [["↑", T("glicogênese", "glucogenogénesis")], ["↑", T("glicólise", "glucólisis")], ["↑", T("lipogênese", "lipogénesis")], ["↓", T("gliconeogênese", "gluconeogénesis")], ["↓", T("cetogênese", "cetogénesis")]]) +
+        card(184, 58, 168, 136, "adi", T("Tecido adiposo", "Tejido adiposo"), [["↑", T("GLUT4 na membrana", "GLUT4 en membrana")], ["↑", T("lipase lipoproteica", "lipasa lipoproteica")], ["↓", T("LHS", "LHS")], ["↓", T("lipólise", "lipólisis")], ["", T("guarda triglicerídeo", "guarda triglicérido")]]) +
+        card(8, 204, 168, 82, "cer", T("Cérebro", "Cerebro"), [["", "GLUT1 · GLUT3"], ["", T("glicose → CO2 + água", "glucosa → CO2 + agua")]]) +
+        card(184, 204, 168, 82, "cer", T("Hemácia", "Eritrocito"), [["", T("sem mitocôndria", "sin mitocondria")], ["", T("glicólise → lactato", "glucólisis → lactato")]]);
+      return U.estados(T("Depois de comer: quem guarda o quê", "Después de comer: quién guarda qué"), svg(294, T("Vias que sobem e descem em cada tecido depois de comer", "Vías que suben y bajan en cada tejido después de comer"), corpo), [
+        { id: "tudo", r: T("Todos", "Todos"), d: T("Estado anabólico: <b>guardar, não gastar</b>. A insulina avisa 'chegou comida, guarde'. ↑ = aumenta, ↓ = diminui.", "Estado anabólico: <b>guardar, no gastar</b>. La insulina avisa 'llegó comida, guardá'. ↑ = aumenta, ↓ = disminuye.") },
+        { id: "fig", r: T("Fígado", "Hígado"), d: T("A insulina ativa a <b>glicogênio sintase</b> (por desfosforilação) e repõe o glicogênio. A glicoquinase capta a glicose, a glicólise sobe e o excesso vira gordura. A <b>PEPCK</b> cai e a gliconeogênese também: o pão já veio pronto, o padeiro desliga o forno. Com pouca lipólise chega pouco ácido graxo e a cetogênese cai.", "La insulina activa la <b>glucógeno sintasa</b> (por desfosforilación) y repone el glucógeno. La glucoquinasa capta la glucosa, la glucólisis sube y el exceso se vuelve grasa. La <b>PEPCK</b> baja y la gluconeogénesis también: el pan ya llegó listo, el panadero apaga el horno. Con poca lipólisis llega poco ácido graso y la cetogénesis baja.") },
+        { id: "adi", r: T("Adiposo", "Adiposo"), d: T("A insulina leva o <b>GLUT4</b> à membrana. A <b>lipase lipoproteica</b> tira ácidos graxos dos quilomícrons e das VLDL (descarrega a caixa do caminhão), e a <b>LHS</b> fica inibida (não tira caixa da prateleira). Esvazia menos, enche mais.", "La insulina lleva el <b>GLUT4</b> a la membrana. La <b>lipasa lipoproteica</b> saca ácidos grasos de los quilomicrones y de las VLDL (descarga la caja del camión), y la <b>LHS</b> queda inhibida (no saca cajas del estante). Vacía menos, llena más.") },
+        { id: "cer", r: T("Cérebro e hemácia", "Cerebro y eritrocito"), d: T("O cérebro capta glicose por GLUT1 e GLUT3, tem mitocôndria e oxida até CO2 e água. A hemácia não tem mitocôndria: só faz glicólise e termina em lactato.", "El cerebro capta glucosa por GLUT1 y GLUT3, tiene mitocondria y oxida hasta CO2 y agua. El eritrocito no tiene mitocondria: solo hace glucólisis y termina en lactato.") }
+      ], { cap: CAPF });
+    },
+    /* 9.2 a encruzilhada do piruvato */
+    piruvato: () => {
+      const no = (x, y, w, cor, s, on) => g(on, `<rect class="f-${cor}" x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="13"/>` + tx(x, y + 4.5, s, { a: "middle" }));
+      const selo = (x, y, cor, s) => `<circle cx="${x}" cy="${y}" r="10" class="f-${cor}"/>` + tx(x, y + 5, s, { a: "middle", c: "t-" + cor });
+      const corpo = `<ellipse cx="262" cy="170" rx="90" ry="118" class="f-sunk"/>` + tx(262, 304, T("mitocôndria", "mitocondria"), { a: "middle", c: "mut cap" }) + tx(8, 16, "citosol", { c: "mut cap" }) +
+        no(70, 60, 90, "am", T("glicose", "glucosa"), "mac bife jej tudo") +
+        no(70, 150, 90, "am", T("piruvato", "piruvato"), "mac bife jej tudo") +
+        no(70, 240, 108, "sur", T("aminoácidos", "aminoácidos"), "bife jej tudo") + g("bife jej tudo", tx(70, 266, T("(alanina)", "(alanina)"), { a: "middle", c: "mut" })) +
+        no(250, 100, 96, "vi", "acetil-CoA", "mac jej tudo") +
+        no(250, 240, 100, "vi", T("oxalacetato", "oxalacetato"), "mac bife jej tudo") +
+        no(306, 170, 66, "vi", T("citrato", "citrato"), "mac tudo") +
+        no(282, 24, 108, "am", T("ácidos graxos", "ácidos grasos"), "jej tudo") +
+        no(130, 326, 100, "am", T("gordura", "grasa"), "mac tudo") +
+        g("mac bife jej tudo", seta("M70 75V135", "ink") + tx(80, 110, T("glicólise", "glucólisis"), { c: "mut" })) +
+        g("bife jej tudo", seta("M70 225V165", "ink")) +
+        g("mac jej tudo", seta("M116 144L198 106", "ink") + tx(146, 114, "PDH", { a: "middle" })) +
+        g("bife jej tudo", seta("M116 158L198 232", "ink") + tx(134, 210, "PC", { a: "middle" })) +
+        g("jej", selo(158, 125, "rd", "–") + selo(157, 195, "gr", "+")) +
+        g("jej tudo", seta("M276 38L258 85", "ink") + tx(272, 66, T("β-oxidação", "β-oxidación"), { c: "mut" })) +
+        g("mac tudo", seta("M276 113L298 154", "vi") + seta("M272 226L298 186", "vi") +
+          `<path class="ln k-vi" d="M322 184V326H186" marker-end="url(#ah-ink)"/>` + tx(328, 250, T("sai", "sale"), { c: "mut" }) + tx(254, 318, T("citrato liase", "citrato liasa"), { a: "middle", c: "t-c" })) +
+        g("bife jej tudo", `<path class="ln k-gr" d="M226 254V288H12V60H18" marker-end="url(#ah-gr)" stroke-dasharray="6 5"/>` + tx(20, 306, T("PEPCK → glicose nova", "PEPCK → glucosa nueva"), { c: "t-gr" }));
+      return U.estados(T("O piruvato é uma encruzilhada", "El piruvato es una encrucijada"), svg(344, T("Destinos do piruvato e do acetil-CoA depois de carboidrato, de proteína e no jejum", "Destinos del piruvato y del acetil-CoA después de carbohidrato, de proteína y en ayuno"), corpo), [
+        { id: "mac", r: T("Macarrão", "Fideos"), d: T("<b>Muito carboidrato.</b> O piruvato entra na mitocôndria e a <b>PDH</b> o transforma em acetil-CoA. Com energia sobrando, o acetil-CoA + oxalacetato viram <b>citrato</b>, que sai para o citosol (o passaporte do acetil-CoA). Lá a <b>citrato liase</b> devolve o acetil-CoA, que vai para a lipogênese.", "<b>Mucho carbohidrato.</b> El piruvato entra en la mitocondria y la <b>PDH</b> lo transforma en acetil-CoA. Con energía de sobra, acetil-CoA + oxalacetato forman <b>citrato</b>, que sale al citosol (el pasaporte del acetil-CoA). Allí la <b>citrato liasa</b> devuelve el acetil-CoA, que va a la lipogénesis.") },
+        { id: "bife", r: T("Bife", "Bife"), d: T("<b>Muita proteína.</b> Quase não chega glicose. O piruvato vem dos aminoácidos (alanina) e o fígado o desvia: <b>piruvato carboxilase</b>, oxalacetato, <b>PEPCK</b> e glicose. Peça bruta, peça semipronta, produto final.", "<b>Mucha proteína.</b> Casi no llega glucosa. El piruvato viene de los aminoácidos (alanina) y el hígado lo desvía: <b>piruvato carboxilasa</b>, oxalacetato, <b>PEPCK</b> y glucosa. Pieza bruta, pieza semilista, producto final.") },
+        { id: "jej", r: T("Jejum", "Ayuno"), d: T("O acetil-CoA vem da <b>β-oxidação</b> dos ácidos graxos. Ele <b>inibe a PDH (–)</b> e <b>ativa a piruvato carboxilase (+)</b>: o piruvato é poupado para virar glicose. É mão única: o acetil-CoA da gordura não volta a piruvato nem vira glicose.", "El acetil-CoA viene de la <b>β-oxidación</b> de los ácidos grasos. <b>Inhibe la PDH (–)</b> y <b>activa la piruvato carboxilasa (+)</b>: el piruvato se ahorra para volverse glucosa. Es mano única: el acetil-CoA de la grasa no vuelve a piruvato ni se vuelve glucosa.") },
+        { id: "tudo", r: T("Tudo", "Todo"), d: T("Três destinos do piruvato: energia (Krebs), gordura (via citrato) ou oxalacetato (piruvato carboxilase), que pode seguir para glicose.", "Tres destinos del piruvato: energía (Krebs), grasa (vía citrato) u oxalacetato (piruvato carboxilasa), que puede seguir hacia glucosa.") }
+      ], { cap: CAPF });
+    },
+    /* 9.3 citrato e malonil-CoA */
+    citrato: () => {
+      const corpo = caixa(110, 8, 140, 40, "am", T("citrato alto", "citrato alto"), T("energia sobrando", "energía de sobra")) +
+        g("cit tudo", `<path class="ln k-rd" d="M130 50L72 92" marker-end="url(#tb-rd)"/>` + tx(84, 66, "–", { c: "t-rd" }) + caixa(8, 94, 120, 40, "sur", "PFK-1", T("glicólise freia", "glucólisis frena"))) +
+        g("cit mal hor tudo", seta("M230 50L272 92", "gr") + tx(262, 66, "+", { c: "t-gr" }) + caixa(212, 94, 140, 40, "gr", "ACC", T("acetil-CoA carboxilase", "acetil-CoA carboxilasa"))) +
+        g("mal hor def tudo", seta("M282 136V164", "gr") + caixa(222, 166, 120, 32, "vi", "malonil-CoA")) +
+        g("mal hor def tudo", `<path class="ln k-rd" d="M240 200L196 240" marker-end="url(#tb-rd)"/>` + tx(226, 230, "–", { c: "t-rd" }) +
+          caixa(90, 242, 120, 40, "rd", "CPT-1 (CAT I)", T("porta da mitocôndria", "puerta de la mitocondria"))) +
+        g("mal def tudo", seta("M150 284V306", "ink") + tx(150, 322, T("sem entrada de AG: sem β-oxidação", "sin entrada de AG: sin β-oxidación"), { a: "middle", c: "mut" })) +
+        g("hor tudo", tx(352, 222, T("insulina: malonil ↑", "insulina: malonil ↑"), { a: "end", c: "t-gr" }) + tx(352, 238, T("glucagon e", "glucagón y"), { a: "end", c: "t-rd" }) + tx(352, 254, T("adrenalina: malonil ↓", "adrenalina: malonil ↓"), { a: "end", c: "t-rd" }));
+      return U.estados(T("Citrato e malonil-CoA: um sinal, duas vias", "Citrato y malonil-CoA: una señal, dos vías"), svg(330, T("Citrato inibe a PFK-1 e ativa a ACC; o malonil-CoA inibe a CPT-1", "El citrato inhibe la PFK-1 y activa la ACC; el malonil-CoA inhibe la CPT-1"), corpo), [
+        { id: "cit", r: T("Citrato", "Citrato"), d: T("Citrato alto = despensa cheia. Ele <b>inibe a PFK-1</b> (para de comprar: a glicólise freia) e <b>ativa a ACC</b> (manda guardar o que sobrou como gordura). Um só sinal regula carboidrato e lipídio.", "Citrato alto = despensa llena. <b>Inhibe la PFK-1</b> (deja de comprar: la glucólisis frena) y <b>activa la ACC</b> (manda guardar lo que sobró como grasa). Una sola señal regula carbohidrato y lípido.") },
+        { id: "mal", r: "Malonil-CoA", d: T("O malonil-CoA, produto da ACC, <b>inibe a CPT-1</b>, a porta que leva os ácidos graxos longos à mitocôndria. Sem entrada, sem β-oxidação. Fabricar e queimar gordura ao mesmo tempo seria um ciclo fútil.", "El malonil-CoA, producto de la ACC, <b>inhibe la CPT-1</b>, la puerta que lleva los ácidos grasos largos a la mitocondria. Sin entrada, sin β-oxidación. Fabricar y quemar grasa al mismo tiempo sería un ciclo fútil.") },
+        { id: "hor", r: T("Hormônios", "Hormonas"), d: T("A <b>insulina aumenta</b> o malonil-CoA. O <b>glucagon e a adrenalina reduzem</b> o malonil-CoA e liberam a CPT-1.", "La <b>insulina aumenta</b> el malonil-CoA. El <b>glucagón y la adrenalina reducen</b> el malonil-CoA y liberan la CPT-1.") },
+        { id: "def", r: T("Falta de CPT-1", "Falta de CPT-1"), d: T("<b>Deficiência de CPT-1:</b> os ácidos graxos não entram na mitocôndria, a β-oxidação para, os corpos cetônicos ficam baixos ou indetectáveis (<b>hipoglicemia hipocetósica</b>) e pode haver triglicerídeo acumulado no fígado.", "<b>Deficiencia de CPT-1:</b> los ácidos grasos no entran en la mitocondria, la β-oxidación se detiene, los cuerpos cetónicos quedan bajos o indetectables (<b>hipoglucemia hipocetósica</b>) y puede acumularse triglicérido en el hígado.") },
+        { id: "tudo", r: T("Tudo", "Todo"), d: T("Verde com + = estimula. Vermelho com barra e – = inibe.", "Verde con + = estimula. Rojo con barra y – = inhibe.") }
+      ], { cap: CAPF });
+    },
+    /* 9.3 as duas tabelas do taller juntas, com modo Testar */
+    tabTaller: () => {
+      const nao = ["na", "∅", ""], cf = ["eq", "=", "?"], eq = ["eq", "=", ""];
+      return tabela(T("Depois de comer, tecido por tecido", "Después de comer, tejido por tejido"), [T("Fígado", "Hígado"), "Adiposo", T("Músculo", "Músculo"), "SNC", T("Hemácia", "Eritroc.")], [
+        ["Piruvato", v.up(), v.up(), v.up(), v.na(), v.up()],
+        ["Citrato", v.up(), v.up(), ["tx", "↑", T("pouco", "poco")], v.na(), nao],
+        ["Malonil-CoA", v.up(), v.up(), eq, v.na(), nao],
+        [T("Citrato liase", "Citrato liasa"), v.up(), v.up(), eq, cf, nao],
+        ["ACC", v.up(), v.up(), eq, cf, nao],
+        ["CPT-1 (CAT I)", v.dn(), v.dn(), v.dn(), cf, nao],
+        ["LHS", v.dn(), v.dn(), v.dn(), cf, nao]
+      ], T("Leia por coluna: o que cada tecido faz depois de comer?", "Lee por columna: ¿qué hace cada tejido después de comer?"),
+        T("↑ aumenta · ↓ diminui · = não muda · ? conferir · ∅ não ocorre (hemácia sem mitocôndria) · — não está nas tabelas estudadas.<br><b>Conferir com o gabarito:</b> no músculo o malonil-CoA 'não muda' e o citrato 'pode subir pouco' (o músculo tem uma forma própria da ACC); no SNC, se a resposta é 'não muda' ou 'não ocorre'.", "↑ aumenta · ↓ disminuye · = no cambia · ? verificar · ∅ no ocurre (eritrocito sin mitocondria) · — no está en las tablas estudiadas.<br><b>Verificar con el gabarito:</b> en el músculo el malonil-CoA 'no cambia' y el citrato 'puede subir poco' (el músculo tiene una forma propia de la ACC); en el SNC, si la respuesta es 'no cambia' o 'no ocurre'."), null, "c5");
+    },
+    /* 9.4 a van do NAD */
+    nadh: () => {
+      const van = (x, y, cheia, rot) => `<rect x="${x}" y="${y}" width="74" height="40" rx="8" class="${cheia ? "f-am" : "f-sur"}"/><rect x="${x + 74}" y="${y + 12}" width="22" height="28" rx="6" class="${cheia ? "f-am" : "f-sur"}"/>` +
+        `<circle cx="${x + 18}" cy="${y + 44}" r="7" class="f-sunk"/><circle cx="${x + 78}" cy="${y + 44}" r="7" class="f-sunk"/>` + tx(x + 37, y + 25, rot, { a: "middle" }) +
+        (cheia ? [0, 1, 2].map(i => `<circle cx="${x + 12 + i * 10}" cy="${y + 33}" r="3" fill="var(--am)"/>`).join("") : "");
+      const card = (x, id, cor, tit, l) => g(id + " ciclo", `<rect class="f-${cor}" x="${x}" y="150" width="168" height="136" rx="12"/>` + tx(x + 10, 172, tit) + l.map((s, i) => tx(x + 10, 196 + i * 18, s, { c: i > 2 ? "mut" : "" })).join(""));
+      const corpo = van(20, 40, false, "NAD") + van(240, 40, true, "NADH") +
+        g("ciclo alta", seta("M118 44Q180 4 236 44", "am") + tx(180, 20, T("oxidações enchem a van", "las oxidaciones llenan la van"), { a: "middle", c: "t-c" })) +
+        g("ciclo baixa", seta("M236 102Q180 140 118 102", "bl") + tx(180, 130, T("cadeia respiratória esvazia", "cadena respiratoria vacía"), { a: "middle", c: "mut" })) +
+        card(8, "alta", "am", T("NADH/NAD alta", "NADH/NAD alta"), [T("β-oxidação", "β-oxidación"), "Krebs", T("gliconeogênese", "gluconeogénesis"), T("jejum, glucagon alto", "ayuno, glucagón alto")]) +
+        card(184, "baixa", "bl", T("NADH/NAD baixa", "NADH/NAD baja"), [T("glicólise", "glucólisis"), T("cadeia respiratória", "cadena respiratoria"), "", T("muita glicose, insulina", "mucha glucosa, insulina")]);
+      return U.estados(T("NADH/NAD: a van de entrega", "NADH/NAD: la van de reparto"), svg(294, T("NAD recebe hidrogênios e vira NADH; a cadeia respiratória devolve NAD. Vias que precisam de relação alta ou baixa", "NAD recibe hidrógenos y se vuelve NADH; la cadena respiratoria devuelve NAD. Vías que necesitan relación alta o baja"), corpo), [
+        { id: "ciclo", r: T("A van", "La van"), d: T("O NAD é a van vazia: recebe hidrogênios e elétrons e vira <b>NADH</b> (van cheia). Glicose, ácidos graxos e o Krebs enchem a van. A <b>cadeia respiratória</b> esvazia: o NADH entrega elétrons, volta a NAD e bombeia prótons que geram ATP.", "El NAD es la van vacía: recibe hidrógenos y electrones y se vuelve <b>NADH</b> (van llena). Glucosa, ácidos grasos y el Krebs llenan la van. La <b>cadena respiratoria</b> la vacía: el NADH entrega electrones, vuelve a NAD y bombea protones que generan ATP.") },
+        { id: "alta", r: T("Relação alta", "Relación alta"), d: T("<b>Alta</b>: β-oxidação, Krebs e gliconeogênese sobem juntas. A gliconeogênese consome NADH, mas só anda com muito NADH disponível. Com NADH alto a glicólise freia: um sinal desliga uma via e liga a outra. Anda junto com glucagon alto e insulina baixa.", "<b>Alta</b>: β-oxidación, Krebs y gluconeogénesis suben juntas. La gluconeogénesis consume NADH, pero solo avanza con mucho NADH disponible. Con NADH alto la glucólisis frena: una señal apaga una vía y prende la otra. Va junto con glucagón alto e insulina baja.") },
+        { id: "baixa", r: T("Relação baixa", "Relación baja"), d: T("<b>Baixa</b>: a glicólise precisa de NAD livre para receber hidrogênios, e a cadeia respiratória descarrega o NADH. Com muita glicose sendo queimada, manda a insulina. (Simplificação do taller.)", "<b>Baja</b>: la glucólisis necesita NAD libre para recibir hidrógenos, y la cadena respiratoria descarga el NADH. Con mucha glucosa quemándose, manda la insulina. (Simplificación del taller.)") }
+      ], { cap: CAPF });
+    },
+    /* 9.5 do jejum curto à inanição: os estoques */
+    jejumTanques: () => {
+      const NIV = { curto: [.45, .95, 1], prol: [0, .55, .9], inan: [0, .06, .5] };
+      const tq = (x, i, cor, nome) => { let s = `<rect x="${x}" y="40" width="70" height="120" rx="10" class="f-sur"/>`;
+        for (const k in NIV) { const h = NIV[k][i] * 112; s += g("", `<rect x="${x + 4}" y="${156 - h}" width="62" height="${h}" rx="7" fill="var(--${cor})" opacity=".85"/>` + (NIV[k][i] === 0 ? tx(x + 35, 104, T("acabou", "se acabó"), { a: "middle", c: "t-rd" }) : ""), k); }
+        return s + tx(x + 35, 178, nome[0], { a: "middle" }) + tx(x + 35, 193, nome[1], { a: "middle", c: "mut" }); };
+      const lista = (id, l) => g("", l.map((s, i) => sd(16, 230 + i * 20, s[0], s[1])).join(""), id);
+      const corpo = ESTILO + tq(24, 0, "am", [T("glicogênio", "glucógeno"), T("do fígado", "del hígado")]) + tq(145, 1, "rs", [T("gordura", "grasa"), T("adiposo", "adiposo")]) + tq(266, 2, "bl", [T("proteína", "proteína"), T("músculo", "músculo")]) +
+        tx(180, 22, T("o que vai sendo gasto", "lo que se va gastando"), { a: "middle", c: "mut" }) +
+        lista("curto", [["↑", T("glicogenólise forte", "glucogenólisis fuerte")], ["↑", T("gliconeogênese, devagar (PEPCK)", "gluconeogénesis, lenta (PEPCK)")], ["↑", T("LHS e lipólise", "LHS y lipólisis")], ["=", T("cetogênese quase não muda", "cetogénesis casi no cambia")]]) +
+        lista("prol", [["↑", T("gliconeogênese forte", "gluconeogénesis fuerte")], ["↑", T("lipólise alta", "lipólisis alta")], ["↑", T("cetogênese e cetólise", "cetogénesis y cetólisis")], ["", T("cérebro usa corpos cetônicos", "cerebro usa cuerpos cetónicos")]]) +
+        lista("inan", [["↑", T("proteólise em grande escala", "proteólisis a gran escala")], ["", T("corpos cetônicos altos", "cuerpos cetónicos altos")], ["", T("enquanto houver gordura", "mientras haya grasa")]]);
+      return U.estados(T("Do jejum curto à inanição", "Del ayuno corto a la inanición"), svg(316, T("Estoques de glicogênio, gordura e proteína em cada fase do jejum", "Reservas de glucógeno, grasa y proteína en cada fase del ayuno"), corpo), [
+        { id: "curto", r: T("Curto (5 a 7 h)", "Corto (5 a 7 h)"), d: T("Insulina cai, glucagon sobe. A <b>glicogenólise</b> paga a conta (sacar da poupança) e a gliconeogênese só aquece: a PEPCK sobe devagar porque depende da transcrição do gene. O glicogênio do músculo não ajuda: sem glicose-6-fosfatase ele não solta glicose no sangue. Cetogênese: conferir com o gabarito se 'não muda' ou 'aumenta pouco'.", "Insulina baja, glucagón sube. La <b>glucogenólisis</b> paga la cuenta (sacar de los ahorros) y la gluconeogénesis solo calienta: la PEPCK sube lento porque depende de la transcripción del gen. El glucógeno del músculo no ayuda: sin glucosa-6-fosfatasa no libera glucosa a la sangre. Cetogénesis: verificar con el gabarito si 'no cambia' o 'aumenta poco'.") },
+        { id: "prol", r: T("Prolongado", "Prolongado"), d: T("O glicogênio do fígado <b>acabou</b>. Gliconeogênese forte e lipólise alta; <b>cetogênese e cetólise</b> sobem juntas e o cérebro passa a usar corpos cetônicos. Fontes de glicose nova: lactato, aminoácidos (alanina) e glicerol.", "El glucógeno del hígado <b>se acabó</b>. Gluconeogénesis fuerte y lipólisis alta; <b>cetogénesis y cetólisis</b> suben juntas y el cerebro pasa a usar cuerpos cetónicos. Fuentes de glucosa nueva: lactato, aminoácidos (alanina) y glicerol.") },
+        { id: "inan", r: T("Inanição", "Inanición"), d: T("A gordura se esgota e a <b>proteólise em grande escala</b> é o sinal. Jejum curto queima a lenha; prolongado, os móveis e a gordura; inanição, o assoalho (proteína).", "La grasa se agota y la <b>proteólisis a gran escala</b> es la señal. Ayuno corto quema la leña; prolongado, los muebles y la grasa; inanición, el piso (proteína).") }
+      ], { cap: T("Níveis ilustrativos, sem valores reais. ", "Niveles ilustrativos, sin valores reales. ") + H.AVISO });
+    },
+    /* 9.5 a gangorra do glicogênio */
+    gangorra: () => {
+      const enz = (x, nome, prod, onJ) => {
+        const lig = (st) => `<rect class="f-${st === "on" ? "gr" : "sur"}" x="${x}" y="96" width="150" height="56" rx="12"/>`;
+        return g("", lig(onJ ? "on" : "off") + `<circle cx="${x + 140}" cy="98" r="11" class="f-rd"/>` + tx(x + 140, 102.5, "P", { a: "middle" }) + tx(x + 12, 172, onJ ? T("LIGADA", "ENCENDIDA") : T("DESLIGADA", "APAGADA"), { c: onJ ? "t-gr" : "t-rd" }), "jej") +
+          g("", lig(onJ ? "off" : "on") + tx(x + 12, 172, onJ ? T("DESLIGADA", "APAGADA") : T("LIGADA", "ENCENDIDA"), { c: onJ ? "t-rd" : "t-gr" }), "com") +
+          tx(x + 75, 120, nome, { a: "middle" }) + tx(x + 75, 138, prod, { a: "middle", c: "mut" });
+      };
+      const corpo = g("", caixa(70, 10, 220, 40, "bl", T("glucagon → AMPc → PKA", "glucagón → AMPc → PKA"), T("coloca fosfato nas duas", "pone fosfato en las dos")) + seta("M120 52L90 92", "ink") + seta("M240 52L270 92", "ink"), "jej") +
+        g("", caixa(70, 10, 220, 40, "am", T("insulina", "insulina"), T("tira os fosfatos", "saca los fosfatos")) + seta("M120 52L90 92", "ink") + seta("M240 52L270 92", "ink"), "com") +
+        enz(6, T("glicogênio fosforilase", "glucógeno fosforilasa"), T("→ glicose-1-fosfato", "→ glucosa-1-fosfato"), true) +
+        enz(204, T("glicogênio sintase", "glucógeno sintasa"), T("→ guarda glicogênio", "→ guarda glucógeno"), false);
+      return U.estados(T("Glicogênio: a gangorra", "Glucógeno: el subibaja"), svg(186, T("O fosfato liga a fosforilase e desliga a sintase; a insulina inverte", "El fosfato prende la fosforilasa y apaga la sintasa; la insulina invierte"), corpo), [
+        { id: "jej", r: T("Jejum", "Ayuno"), d: T("O glucagon (AMPc e PKA) <b>fosforila as duas</b>: o fosfato <b>liga a fosforilase</b> (abre o cofre) e <b>desliga a sintase</b> (para de guardar). A fosforilase usa fosfato inorgânico e solta glicose-1-fosfato.", "El glucagón (AMPc y PKA) <b>fosforila las dos</b>: el fosfato <b>prende la fosforilasa</b> (abre la caja fuerte) y <b>apaga la sintasa</b> (deja de guardar). La fosforilasa usa fosfato inorgánico y libera glucosa-1-fosfato.") },
+        { id: "com", r: T("Depois de comer", "Después de comer"), d: T("A insulina <b>tira os fosfatos</b> e inverte: a sintase liga e a fosforilase desliga. Assim as duas não brigam.", "La insulina <b>saca los fosfatos</b> e invierte: la sintasa se prende y la fosforilasa se apaga. Así las dos no se pelean.") }
+      ], { cap: CAPF });
+    },
+    /* 9.6 quem precisa de insulina */
+    gluts: () => {
+      const cel = (x, y, nome, glut, cor) => `<rect class="f-sur" x="${x}" y="${y}" width="168" height="96" rx="16"/>` + tx(x + 12, y + 22, nome) + tx(x + 12, y + 40, glut, { c: "mut" });
+      const porta = (x, y, cor) => `<rect x="${x}" y="${y}" width="12" height="20" rx="3" class="f-${cor}"/>`;
+      let g4in = "", g4out = "";
+      [[0, 0], [184, 0]].forEach(([dx]) => { g4in += `<circle cx="${70 + dx}" cy="98" r="12" class="f-sunk"/>` + porta(64 + dx, 88, "am") + `<circle cx="${120 + dx}" cy="104" r="12" class="f-sunk"/>` + porta(114 + dx, 94, "am");
+        g4out += porta(84 + dx, 52, "am") + porta(112 + dx, 52, "am") + seta(`M${90 + dx} 38V52`, "gr") + seta(`M${118 + dx} 38V52`, "gr"); });
+      const corpo = cel(8, 50, T("Músculo", "Músculo"), "GLUT4", "am") + cel(192, 50, T("Adiposo", "Adiposo"), "GLUT4", "am") +
+        g("", g4in + tx(180, 168, T("GLUT4 guardado dentro da célula", "GLUT4 guardado dentro de la célula"), { a: "middle", c: "mut" }), "sem") +
+        g("", g4out + `<circle cx="180" cy="22" r="14" class="f-am"/>` + tx(180, 26.5, "ins", { a: "middle" }) + tx(180, 168, T("insulina chama: GLUT4 vai à membrana", "insulina llama: GLUT4 va a la membrana"), { a: "middle", c: "t-gr" }), "com") +
+        cel(8, 184, T("Fígado", "Hígado"), T("GLUT2 · sempre aberto", "GLUT2 · siempre abierto")) + porta(150, 176, "gr") +
+        tx(20, 248, T("capta sem insulina;", "capta sin insulina;"), { c: "mut" }) + tx(20, 264, T("usa com insulina", "usa con insulina"), { c: "mut" }) +
+        cel(192, 184, T("Cérebro e hemácia", "Cerebro y eritrocito"), "GLUT1 · GLUT3") + porta(334, 176, "gr") + tx(204, 248, T("alta afinidade,", "alta afinidad,"), { c: "mut" }) + tx(204, 264, T("sempre abertos", "siempre abiertos"), { c: "mut" });
+      return U.estados(T("Quem precisa de insulina para a glicose entrar", "Quién necesita insulina para que entre la glucosa"), svg(290, T("Músculo e adiposo usam GLUT4, que depende da insulina; fígado usa GLUT2; cérebro e hemácia usam GLUT1 e GLUT3", "Músculo y adiposo usan GLUT4, que depende de la insulina; hígado usa GLUT2; cerebro y eritrocito usan GLUT1 y GLUT3"), corpo), [
+        { id: "sem", r: T("Sem insulina", "Sin insulina"), d: T("No músculo e no adiposo o <b>GLUT4</b> fica guardado dentro da célula: a porta está trancada. Fígado, cérebro e hemácia continuam captando glicose.", "En el músculo y el adiposo el <b>GLUT4</b> queda guardado dentro de la célula: la puerta está cerrada. Hígado, cerebro y eritrocito siguen captando glucosa.") },
+        { id: "com", r: T("Com insulina", "Con insulina"), d: T("A insulina tem a chave: o GLUT4 vai à membrana e a glicose entra no músculo e no adiposo. O fígado não depende da insulina para captar (GLUT2, alta capacidade e baixa afinidade), mas depende dela para <b>usar</b>: ativa a glicoquinase e a glicogênio sintase.", "La insulina tiene la llave: el GLUT4 va a la membrana y la glucosa entra en el músculo y el adiposo. El hígado no depende de la insulina para captar (GLUT2, alta capacidad y baja afinidad), pero depende de ella para <b>usar</b>: activa la glucoquinasa y la glucógeno sintasa.") }
+      ], { cap: CAPF });
+    },
+    /* 9.6 a cascata da insulina */
+    cascata: () => {
+      const corpo = caixa(120, 6, 120, 32, "am", T("insulina", "insulina")) + seta("M180 40V54", "gr") +
+        caixa(110, 56, 140, 32, "vi", T("receptor", "receptor")) +
+        g("", seta("M180 90V104", "gr") + caixa(130, 106, 100, 32, "sur", "PI3K"), "glut glic tudo") +
+        g("", seta("M180 90V104", "gr") + caixa(130, 106, 100, 32, "sur", "PI3K") + `<path d="M126 102L234 142M234 102L126 142" stroke="var(--rd)" stroke-width="4" stroke-linecap="round"/>`, "ko") +
+        g("glut glic tudo", seta("M180 140V154", "gr") + caixa(120, 156, 120, 32, "sur", "PKB (Akt)"), "glut glic tudo") +
+        g("glut tudo", seta("M140 190L84 222", "gr") + caixa(8, 224, 150, 40, "am", T("GLUT4 vai à", "GLUT4 va a la"), T("membrana", "membrana")), "glut glic tudo") +
+        g("glic tudo", `<path class="ln k-rd" d="M220 190L262 218" marker-end="url(#tb-rd)"/>` + caixa(230, 222, 80, 30, "sur", "GSK3") +
+          `<path class="ln k-rd" d="M270 254V272" marker-end="url(#tb-rd)"/>` + caixa(200, 274, 150, 40, "gr", T("glicogênio sintase", "glucógeno sintasa"), T("ativa: faz glicogênio", "activa: hace glucógeno")), "glut glic tudo") +
+        g("", tx(180, 180, T("sem PI3K, depois de comer:", "sin PI3K, después de comer:"), { a: "middle" }) + tx(180, 200, T("glicólise e lipogênese ↓", "glucólisis y lipogénesis ↓"), { a: "middle", c: "t-rd" }) +
+          tx(180, 220, T("vias de jejum se mantêm", "vías de ayuno se mantienen"), { a: "middle", c: "mut" }), "ko");
+      return U.estados(T("A cascata da insulina", "La cascada de la insulina"), svg(320, T("Insulina, receptor, PI3K e PKB levam o GLUT4 à membrana e ativam a glicogênio sintase pela GSK3", "Insulina, receptor, PI3K y PKB llevan el GLUT4 a la membrana y activan la glucógeno sintasa a través de la GSK3"), corpo), [
+        { id: "tudo", r: T("Tudo", "Todo"), d: T("A insulina liga ao receptor da membrana e dispara uma cascata com <b>PI3K e PKB</b>. Dois resultados: o GLUT4 na membrana e a glicogênio sintase ativa.", "La insulina se une al receptor de membrana y dispara una cascada con <b>PI3K y PKB</b>. Dos resultados: el GLUT4 en la membrana y la glucógeno sintasa activa.") },
+        { id: "glut", r: "GLUT4", d: T("A cascata leva o <b>GLUT4</b>, o próprio transportador, até a membrana.", "La cascada lleva el <b>GLUT4</b>, el propio transportador, hasta la membrana.") },
+        { id: "glic", r: T("Glicogênio", "Glucógeno"), d: T("A PKB fosforila a <b>GSK3</b> e a inativa (–). Com a GSK3 inativa, a <b>glicogênio sintase</b> fica ativa e sintetiza glicogênio. Inibir quem inibe = ativar.", "La PKB fosforila la <b>GSK3</b> y la inactiva (–). Con la GSK3 inactiva, la <b>glucógeno sintasa</b> queda activa y sintetiza glucógeno. Inhibir a quien inhibe = activar.") },
+        { id: "ko", r: T("Rato sem PI3K", "Rata sin PI3K"), d: T("Em ratos <b>KO de PI3K</b>, depois de comer a insulina não funciona: glicólise e lipogênese ficam diminuídas e as vias de jejum se mantêm.", "En ratas <b>KO de PI3K</b>, después de comer la insulina no funciona: glucólisis y lipogénesis quedan disminuidas y las vías de ayuno se mantienen.") }
+      ], { cap: CAPF });
+    },
+    /* 9.6 a curva da glicose depois de comer (qualitativa, sem os trechos A, B e C) */
+    curva: () => {
+      const X0 = 40, X1 = 344, Yb = 170, f = u => Yb - 120 * Math.exp(-Math.pow((u - .3) / .14, 2)) + 22 * Math.exp(-Math.pow((u - .62) / .07, 2));
+      const ins = u => Yb + 10 - 90 * Math.exp(-Math.pow((u - .4) / .15, 2));
+      const path = (fn, a, b) => { let d = ""; for (let i = 0; i <= 40; i++) { const u = a + (b - a) * i / 40; d += (i ? "L" : "M") + (X0 + u * (X1 - X0)).toFixed(1) + " " + fn(u).toFixed(1); } return d; };
+      const corpo = `<path class="ln k-mut" d="M${X0} 30V${Yb + 44}H${X1 + 6}" marker-end="url(#ah-ink)" style="stroke-width:1.6"/>` +
+        `<path d="M${X0} ${Yb}H${X1}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>` + tx(X1, Yb - 6, "basal", { a: "end", c: "mut" }) +
+        tx(X0 + 6, 26, T("glicose no sangue", "glucosa en sangre"), { c: "mut" }) + tx(X1, Yb + 62, T("tempo depois de comer", "tiempo después de comer"), { a: "end", c: "mut" }) +
+        `<path d="${path(ins, 0, 1)}" fill="none" stroke="var(--am)" stroke-width="2" stroke-dasharray="5 5"/>` + tx(X0 + .5 * (X1 - X0), ins(.5) - 8, "insulina", { c: "t-c" }) +
+        g("sobe tudo", `<path class="ln k-ink" d="${path(f, 0, .3)}" style="stroke-width:3.5"/>`) +
+        g("desce tudo", `<path class="ln k-ink" d="${path(f, .3, .52)}" style="stroke-width:3.5"/>`) +
+        g("baixa tudo", `<path class="ln k-ink" d="${path(f, .52, 1)}" style="stroke-width:3.5"/>` + tx(X0 + .7 * (X1 - X0), Yb + 30, "glucagon", { c: "t-gr" })) +
+        g("sobe", tx(X0 + .1 * (X1 - X0), 70, T("absorção", "absorción"), { c: "t-c" })) +
+        g("desce", tx(X0 + .36 * (X1 - X0), 54, T("pico → insulina", "pico → insulina"), { c: "t-c" }));
+      return U.estados(T("A curva da glicose depois de comer", "La curva de la glucosa después de comer"), svg(240, T("Curva qualitativa: a glicose sobe com a absorção, o pico dispara a insulina e ela volta ao basal", "Curva cualitativa: la glucosa sube con la absorción, el pico dispara la insulina y vuelve al basal"), corpo), [
+        { id: "tudo", r: T("Curva", "Curva"), d: T("Glicose (linha cheia) e insulina (tracejada). Quem tira a glicose do sangue: <b>músculo</b> (maior massa), <b>fígado</b> (glicogênio) e <b>tecido adiposo</b> (triglicerídeo). Os trechos A, B e C da curva do taller ainda não foram estudados.", "Glucosa (línea llena) e insulina (punteada). Quién saca la glucosa de la sangre: <b>músculo</b> (mayor masa), <b>hígado</b> (glucógeno) y <b>tejido adiposo</b> (triglicérido). Los tramos A, B y C de la curva del taller todavía no se estudiaron.") },
+        { id: "sobe", r: T("Sobe", "Sube"), d: T("A glicose sobe com a <b>absorção</b>.", "La glucosa sube con la <b>absorción</b>.") },
+        { id: "desce", r: T("Pico", "Pico"), d: T("O pico dispara a <b>insulina</b>, e a glicose cai: músculo, fígado e adiposo guardam.", "El pico dispara la <b>insulina</b>, y la glucosa baja: músculo, hígado y adiposo guardan.") },
+        { id: "baixa", r: T("Volta", "Vuelve"), d: T("A glicose volta ao <b>basal</b>. Se cair demais, o <b>glucagon</b> entra.", "La glucosa vuelve al <b>basal</b>. Si baja demasiado, entra el <b>glucagón</b>.") }
+      ], { cap: H.QUAL + H.AVISO });
+    }
+  };
   const AV = T("Montado em 30/11/2026 a partir do taller de integração metabólica e da conversa de estudo. As respostas seguem o raciocínio da aula e ainda não foram conferidas com o gabarito. Confira com o livro e com o material da aula.",
     "Armado el 30/11/2026 a partir del taller de integración metabólica y de la conversación de estudio. Las respuestas siguen el razonamiento de la clase y todavía no se verificaron con el gabarito. Verificá con el libro y con el material de la clase.");
 
@@ -9,7 +204,7 @@ window.registrarUnidade("bioquimica", "integracao", 9, (T, U, H) => {
     { id: "pos", n: "9.1", nome: T("Depois de comer: estado alimentado", "Después de comer: estado alimentado"), curto: T("Pós-ingesta", "Posingesta"),
       sub: T("Insulina alta, glucagon baixo: guardar glicose e gordura", "Insulina alta, glucagón bajo: guardar glucosa y grasa"),
       aviso: AV,
-      estudado: "2026-11-30", figuras: [],
+      estudado: "2026-11-30", figuras: ["posTecidos"],
       chave: T("Depois de comer, a insulina sobe e o glucagon cai: o corpo guarda (glicólise, glicogênese, lipogênese) e freia a gliconeogênese, a lipólise e a cetogênese.",
         "Después de comer, la insulina sube y el glucagón baja: el cuerpo guarda (glucólisis, glucogenogénesis, lipogénesis) y frena la gluconeogénesis, la lipólisis y la cetogénesis."),
       resumo: [
@@ -59,7 +254,7 @@ window.registrarUnidade("bioquimica", "integracao", 9, (T, U, H) => {
     { id: "piruvato", n: "9.2", nome: T("Destinos do piruvato e do acetil-CoA", "Destinos del piruvato y del acetil-CoA"), curto: T("Piruvato", "Piruvato"),
       sub: T("Macarrão, bife com salada e jejum", "Pastas, bife con ensalada y ayuno"),
       aviso: AV,
-      estudado: "2026-11-30", figuras: [],
+      estudado: "2026-11-30", figuras: ["piruvato"],
       chave: T("O piruvato é uma encruzilhada: depois de carboidrato vira acetil-CoA (energia ou gordura); com pouca glicose vem dos aminoácidos e sobe para glicose; no jejum, o acetil-CoA da gordura poupa o piruvato para a gliconeogênese.",
         "El piruvato es una encrucijada: después de hidratos de carbono se vuelve acetil-CoA (energía o grasa); con poca glucosa viene de los aminoácidos y sube a glucosa; en el ayuno, el acetil-CoA de la grasa preserva el piruvato para la gluconeogénesis."),
       resumo: [
@@ -106,7 +301,7 @@ window.registrarUnidade("bioquimica", "integracao", 9, (T, U, H) => {
     { id: "citrato", n: "9.3", nome: T("Citrato e malonil-CoA: as tabelas do taller", "Citrato y malonil-CoA: las tablas del taller"), curto: T("Citrato", "Citrato"),
       sub: T("Regulação coordenada de glicose e gordura", "Regulación coordinada de glucosa y grasa"),
       aviso: AV,
-      estudado: "2026-11-30", figuras: [],
+      estudado: "2026-11-30", figuras: ["citrato", "tabTaller"],
       chave: T("O citrato alto diz 'estoque cheio': freia a glicólise (PFK-1) e ativa a ACC; o malonil-CoA que ela faz trava a CPT-1, para não queimar gordura enquanto se fabrica.",
         "El citrato alto dice 'depósito lleno': frena la glucólisis (PFK-1) y activa la ACC; el malonil-CoA que ella produce traba la CPT-1, para no quemar grasa mientras se fabrica."),
       resumo: [
@@ -158,7 +353,7 @@ window.registrarUnidade("bioquimica", "integracao", 9, (T, U, H) => {
     { id: "nadh", n: "9.4", nome: T("A relação NADH/NAD", "La relación NADH/NAD"), curto: "NADH/NAD",
       sub: T("Quem precisa de NADH alto e quem precisa de NAD", "Quién necesita NADH alto y quién necesita NAD"),
       aviso: AV,
-      estudado: "2026-11-30", figuras: [],
+      estudado: "2026-11-30", figuras: ["nadh"],
       chave: T("A relação NADH/NAD alta combina com o jejum (beta-oxidação, Krebs, gliconeogênese); a baixa combina com a glicólise e a cadeia respiratória.",
         "La relación NADH/NAD alta combina con el ayuno (beta-oxidación, Krebs, gluconeogénesis); la baja combina con la glucólisis y la cadena respiratoria."),
       resumo: [
@@ -201,7 +396,7 @@ window.registrarUnidade("bioquimica", "integracao", 9, (T, U, H) => {
     { id: "jejum", n: "9.5", nome: T("Jejum curto, prolongado e inanição", "Ayuno corto, prolongado e inanición"), curto: T("Jejum", "Ayuno"),
       sub: T("Vias e enzimas em cada fase", "Vías y enzimas en cada fase"),
       aviso: AV,
-      estudado: "2026-11-30", figuras: [],
+      estudado: "2026-11-30", figuras: ["jejumTanques", "gangorra"],
       chave: T("Jejum curto: a glicogenólise paga a conta e a gliconeogênese só aquece. Prolongado: gliconeogênese forte, lipólise, cetogênese e cetólise (o cérebro usa corpos cetônicos). Inanição: a gordura acaba e a proteólise assume.",
         "Ayuno corto: la glucogenólisis paga la cuenta y la gluconeogénesis solo calienta. Prolongado: gluconeogénesis fuerte, lipólisis, cetogénesis y cetólisis (el cerebro usa cuerpos cetónicos). Inanición: la grasa se agota y la proteólisis toma el relevo."),
       resumo: [
@@ -251,7 +446,7 @@ window.registrarUnidade("bioquimica", "integracao", 9, (T, U, H) => {
     { id: "glut", n: "9.6", nome: T("Tecidos, insulina e curva de glicose", "Tejidos, insulina y curva de glucosa"), curto: "GLUT",
       sub: T("Quem depende da insulina e como a glicemia volta ao basal", "Quién depende de la insulina y cómo la glucemia vuelve a la basal"),
       aviso: AV,
-      estudado: "2026-11-30", figuras: [],
+      estudado: "2026-11-30", figuras: ["gluts", "cascata", "curva"],
       chave: T("Só músculo e tecido adiposo dependem da insulina (GLUT4); o fígado usa GLUT2 e o cérebro e a hemácia usam GLUT1 e GLUT3. Depois de comer, músculo, fígado e adiposo guardam a glicose e a glicemia volta ao basal.",
         "Solo músculo y tejido adiposo dependen de la insulina (GLUT4); el hígado usa GLUT2 y el cerebro y el glóbulo rojo usan GLUT1 y GLUT3. Después de comer, músculo, hígado y adiposo guardan la glucosa y la glucemia vuelve a la basal."),
       resumo: [
