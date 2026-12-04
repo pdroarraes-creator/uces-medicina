@@ -2,7 +2,7 @@
    Só a administradora lê os nomes de quem está online; os outros veem apenas o número. As regras do Firestore garantem isso no servidor. */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs, serverTimestamp, Timestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyAVh4qo9fhmnKB0ezwzVuozlZ8nLDEAUfI",
@@ -47,6 +47,21 @@ async function pulso() {
   } catch (e) {}
   contar();
 }
+/* uso anônimo: só contagens por dia (visitas e temas abertos), sem uid, sem nome, sem horário. Conta uma vez por tema em cada sessão do navegador.
+   Quem lê é só o administrador (regras do Firestore, coleção "uso"). Se as regras negarem, falha em silêncio e nada quebra. */
+const vistos = new Set();
+function uso(h) {
+  if (!user || parado || !h) return;
+  const p = String(h).split("-");
+  const chave = p[0] === "t" && p[1] && p[2] ? "t_" + p[1] + "_" + p[2] : p[0] === "m" && p[1] ? "m_" + p[1] : /^[a-z]{3,20}$/.test(h) ? "s_" + h : "";
+  const dia = new Date(Date.now() - 3 * 3600000).toISOString().slice(0, 10);
+  const corpo = {};
+  if (!vistos.has("sessao_" + dia)) { vistos.add("sessao_" + dia); corpo.visitas = increment(1); }
+  if (chave && !vistos.has(dia + chave)) { vistos.add(dia + chave); corpo.abertos = { [chave.slice(0, 60)]: increment(1) }; }
+  if (!Object.keys(corpo).length) return;
+  corpo.dia = dia;
+  setDoc(doc(db, "uso", dia), corpo, { merge: true }).catch(() => {});
+}
 function sai() { if (!user) return; deleteDoc(doc(db, "online", user.uid)).catch(() => {}); deleteDoc(doc(db, "online_nomes", user.uid)).catch(() => {}); }
 
 onAuthStateChanged(auth, u => {
@@ -70,7 +85,7 @@ window.NUVEM = {
   async sair() { sai(); await signOut(auth); },
   async ler() { if (!user || user.isAnonymous) return null; const s = await getDoc(doc(db, "usuarios", user.uid)); return s.exists() ? s.data() : null; },
   async gravar(json, ts) { if (!user || user.isAnonymous) return false; await setDoc(doc(db, "usuarios", user.uid), { json, ts }); return true; },
-  presenca(o) { onde = o || "inicio"; },
+  presenca(o) { onde = o || "inicio"; uso(onde); },
   /* perfil compartilhado: só com aceite expresso; null apaga */
   async perfil(d) { if (!user || user.isAnonymous) return false; const r = doc(db, "perfis", user.uid); if (!d) { await deleteDoc(r); return true; }
     await setDoc(r, { nome: String(d.nome || "").slice(0, 40), tel: String(d.tel || "").slice(0, 20), inicio: d.inicio || null, interesse: String(d.interesse || "").slice(0, 40), destino: String(d.destino || "").slice(0, 10), seq: d.seq || 0, sem: d.sem || 0, media: d.media == null ? null : d.media, ts: serverTimestamp() }); return true; },
