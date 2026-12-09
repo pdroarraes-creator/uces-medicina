@@ -3,7 +3,7 @@
  Pedido e OK da Raquel em 06/12/2026. Tudo que não veio do material da professora está marcado em «aviso» como conferir com o livro ou com a professora.
  DESTINO: materias/2ano/bioquimica/enzimas_vias.js
  ANTES DE PUBLICAR: em materias/indice.js, na matéria bioquimica, acrescentar "materias/2ano/bioquimica/enzimas_vias.js" depois de transducao.js.
- Figuras (6 esquemas e 1 tabela) acrescentadas em 06/12/2026 e testadas no navegador. Cartões: só acrescentar no fim, nunca reordenar. */
+ Figuras (6 esquemas e 1 tabela) acrescentadas em 06/12/2026; tema 5.4 da versão 2 (06/12) e mais 3 esquemas e 1 tabela em 08/12/2026. Testado no navegador. Cartões: só acrescentar no fim, nunca reordenar. */
 window.registrarUnidade("bioquimica", "enzimas_vias", 5, (T, U, H) => {
  /* ===== figuras (esquemas próprios em SVG, só com o que está no resumo da unidade). Peças em _base.js (H). Acrescentadas em 06/12/2026. ===== */
  const { tx, g, caixa, seta, svg, tabela, v } = H;
@@ -157,7 +157,105 @@ window.registrarUnidade("bioquimica", "enzimas_vias", 5, (T, U, H) => {
  ["ACC", v.dn(T("inibida", "inhibida")), v.up(T("ativa", "activa"))],
  [T("Lipase hormônio-sensível", "Lipasa hormono-sensible"), v.up(T("ativa", "activa")), v.dn(T("inibida", "inhibida"))]
  ], T("Leia por coluna: com fosfato o fígado solta glicose e gordura; sem fosfato, guarda.", "Lee por columna: con fosfato el hígado libera glucosa y grasa; sin fosfato, guarda."),
- T("↑ ligada · ↓ desligada. A fosforilase recebe o fosfato da <b>fosforilase quinase</b>, que é a que a PKA fosforila. A insulina inibe a LHS; o mecanismo exato está no livro.", "↑ prendida · ↓ apagada. La fosforilasa recibe el fosfato de la <b>fosforilasa quinasa</b>, que es la que fosforila la PKA. La insulina inhibe la LHS; el mecanismo exacto está en el libro."))
+ T("↑ ligada · ↓ desligada. A fosforilase recebe o fosfato da <b>fosforilase quinase</b>, que é a que a PKA fosforila. A insulina inibe a LHS; o mecanismo exato está no livro.", "↑ prendida · ↓ apagada. La fosforilasa recibe el fosfato de la <b>fosforilasa quinasa</b>, que es la que fosforila la PKA. La insulina inhibe la LHS; el mecanismo exacto está en el libro.")),
+ /* 5.4 a porta da mitocôndria: diabetes tipo 1 x falta de CPT-1 */
+ portaCasos: () => {
+ const { no, xis } = H;
+ const notas = (st, cls, ls) => g("", ls.map((s, i) => tx(8, 162 + i * 17, s, { c: cls })).join(""), st);
+ const corpo = ESTILO +
+ caixa(8, 8, 124, 40, "rs", T("adipócito", "adipocito"), T("lipase (LHS) ativa", "lipasa (LHS) activa")) + seta("M70 50V100", "ink") +
+ no(70, 116, 110, "sur", T("ácido graxo", "ácido graso")) + seta("M126 116H144", "ink") +
+ `<rect class="f-sunk" x="160" y="66" width="192" height="184" rx="24"/>` + tx(344, 84, T("mitocôndria (fígado)", "mitocondria (hígado)"), { a: "end", c: "mut" }) +
+ tx(158, 88, "CPT-1", { a: "middle" }) +
+ g("", `<rect x="150" y="96" width="16" height="40" rx="4" class="f-gr"/>`, "dm") +
+ g("", `<rect x="150" y="96" width="16" height="40" rx="4" class="f-rd"/>` + xis(158, 116), "cpt") +
+ g("dm", seta("M168 116H200", "gr") + tx(184, 108, "β-ox", { a: "middle", c: "mut" }) +
+ no(246, 116, 92, "vi", "acetil-CoA") +
+ `<path class="ln k-mut" d="M272 129L296 162" stroke-dasharray="4 4"/>` + tx(296, 140, "Krebs", { c: "mut" }) +
+ no(302, 176, 88, "sur", T("oxalacetato", "oxalacetato")) + tx(302, 202, T("falta: foi", "falta: se fue"), { a: "middle", c: "t-rd" }) + tx(302, 216, T("para a glicose", "a la glucosa"), { a: "middle", c: "t-rd" }) +
+ seta("M232 129L214 162", "gr") + no(206, 176, 84, "am", T("cetonas", "cetonas")) + seta("M206 189V264", "gr")) +
+ notas("dm", "t-bl", [T("insulina ↓, glucagon ↑", "insulina ↓, glucagón ↑"), T("ACC parada", "ACC parada"), T("malonil-CoA ↓", "malonil-CoA ↓"), T("porta ABERTA", "puerta ABIERTA")]) +
+ notas("cpt", "t-rd", [T("a porta não abre:", "la puerta no abre:"), T("gordura fica fora,", "la grasa queda afuera,"), T("sem acetil-CoA e sem", "sin acetil-CoA y sin"), T("energia para fazer glicose", "energía para hacer glucosa")]) +
+ g("", caixa(8, 268, 344, 40, "rd", T("glicemia ↑ · cetonas ↑↑", "glucemia ↑ · cetonas ↑↑"), T("cetoacidose", "cetoacidosis")), "dm") +
+ g("", caixa(8, 268, 344, 40, "bl", T("glicemia ↓ · cetonas ↓", "glucemia ↓ · cetonas ↓"), T("hipoglicemia hipocetótica", "hipoglucemia hipocetósica")), "cpt");
+ return U.estados(T("A porta da mitocôndria: aberta ou trancada", "La puerta de la mitocondria: abierta o cerrada"), svg(316, T("No diabetes tipo 1 descompensado a CPT-1 fica aberta e sobra acetil-CoA, que vira cetona; na falta de CPT-1 o ácido graxo não entra e não há cetonas", "En la diabetes tipo 1 descompensada la CPT-1 queda abierta y sobra acetil-CoA, que se vuelve cetona; en la falta de CPT-1 el ácido graso no entra y no hay cetonas"), corpo), [
+ { id: "dm", r: T("Diabetes tipo 1", "Diabetes tipo 1"), d: T("Insulina baixa e glucagon alto: a lipase solta ácidos graxos, a <b>ACC para</b>, o malonil-CoA cai e a <b>CPT-1 abre</b>. A β-oxidação dispara, o oxalacetato foi desviado para a gliconeogênese, a acetil-CoA não entra no Krebs e vira <b>cetonas ácidas</b>: cetoacidose.", "Insulina baja y glucagón alto: la lipasa libera ácidos grasos, la <b>ACC se detiene</b>, el malonil-CoA cae y la <b>CPT-1 se abre</b>. La β-oxidación se dispara, el oxalacetato se desvió a la gluconeogénesis, la acetil-CoA no entra al Krebs y se vuelve <b>cetonas ácidas</b>: cetoacidosis.") },
+ { id: "cpt", r: T("Falta de CPT-1", "Falta de CPT-1"), d: T("A porta está <b>trancada</b>: o ácido graxo não entra, não há β-oxidação, nem acetil-CoA, nem cetonas. Falta energia para a gliconeogênese e vem <b>hipoglicemia sem cetonas</b>. Frase de bolso: no diabetes a porta está aberta, na falta de CPT-1 está trancada.", "La puerta está <b>cerrada</b>: el ácido graso no entra, no hay β-oxidación, ni acetil-CoA, ni cetonas. Falta energía para la gluconeogénesis y aparece <b>hipoglucemia sin cetonas</b>. Frase de bolsillo: en la diabetes la puerta está abierta, en la falta de CPT-1 está cerrada.") }
+ ], { cap: CAPF });
+ },
+ /* 5.4 ureia: o nitrogênio sai, o carbono vira glicose */
+ ureia: () => {
+ const { no, xis } = H;
+ const ciclo = `<circle cx="100" cy="190" r="34" fill="none" class="k-vi" stroke-width="3"/>` +
+ `<path class="ln k-vi" d="M66 186A34 34 0 0 1 96 156" marker-end="url(#ah-ink)"/><path class="ln k-vi" d="M134 194A34 34 0 0 1 104 224" marker-end="url(#ah-ink)"/>` +
+ tx(100, 187, T("ciclo da", "ciclo de la"), { a: "middle", c: "mut" }) + tx(100, 202, T("ureia", "urea"), { a: "middle" });
+ const corpo = ESTILO +
+ no(110, 26, 120, "sur", T("aminoácido", "aminoácido")) + tx(110, 56, T("(alanina, do músculo)", "(alanina, del músculo)"), { a: "middle", c: "mut" }) +
+ `<rect class="f-sunk" x="8" y="66" width="344" height="190" rx="24"/>` + tx(340, 86, T("fígado", "hígado"), { a: "end", c: "mut cap" }) +
+ seta("M40 39V104", "ink") + g("", no(76, 120, 112, "sur", T("NH₃ (amônia)", "NH₃ (amoníaco)")), "jej") + g("", no(76, 120, 112, "rd", T("NH₃ (amônia)", "NH₃ (amoníaco)")), "cir") +
+ seta("M80 133L92 154", "ink") + ciclo + g("", xis(100, 190), "cir") +
+ tx(146, 168, T("aspartato", "aspartato"), { c: "mut" }) + tx(146, 182, T("(2º N) →", "(2º N) →"), { c: "mut" }) +
+ seta("M134 208L146 214", "ink") + tx(150, 220, T("fumarato → Krebs", "fumarato → Krebs"), { c: "mut" }) +
+ seta("M136 26H262V104", "gr") + no(264, 120, 150, "sur", T("esqueleto carbonado", "esqueleto carbonado")) +
+ seta("M264 133V174", "gr") + tx(270, 156, T("gliconeogênese", "gluconeogénesis"), { c: "mut" }) +
+ no(264, 190, 84, "am", T("glicose", "glucosa")) + seta("M264 203V262", "gr") + no(264, 276, 124, "am", T("glicose → sangue", "glucosa → sangre")) +
+ g("jej", seta("M100 224V262", "gr") + no(100, 276, 80, "vi", T("ureia", "urea")) + tx(146, 280, T("→ rim", "→ riñón"), { c: "mut" })) +
+ g("", caixa(8, 298, 344, 40, "gr", T("o nitrogênio vira ureia; o carbono vira glicose", "el nitrógeno se vuelve urea; el carbono, glucosa"), T("no jejum, os dois ao mesmo tempo", "en el ayuno, los dos a la vez")), "jej") +
+ g("", caixa(8, 298, 344, 40, "rd", T("amônia ↑ · ureia ↓ no sangue", "amoníaco ↑ · urea ↓ en sangre"), T("confusão e sonolência: encefalopatia", "confusión y somnolencia: encefalopatía")), "cir");
+ return U.estados(T("Ureia: a estação de tratamento", "Urea: la planta de tratamiento"), svg(344, T("No fígado o nitrogênio do aminoácido vira ureia e o esqueleto carbonado vira glicose; na cirrose o ciclo falha, a amônia sobe e a ureia cai", "En el hígado el nitrógeno del aminoácido se vuelve urea y el esqueleto carbonado glucosa; en la cirrosis el ciclo falla, el amoníaco sube y la urea baja"), corpo), [
+ { id: "jej", r: T("Fígado normal", "Hígado normal"), d: T("Só o fígado faz ureia. O aminoácido se divide: o <b>nitrogênio</b> (amônia, tóxica para o cérebro) entra no ciclo da ureia, o <b>aspartato</b> traz o segundo nitrogênio e sai <b>fumarato</b>, que liga ao Krebs. O <b>esqueleto carbonado</b> vira glicose. A ureia vai ao rim.", "Solo el hígado hace urea. El aminoácido se divide: el <b>nitrógeno</b> (amoníaco, tóxico para el cerebro) entra al ciclo de la urea, el <b>aspartato</b> aporta el segundo nitrógeno y sale <b>fumarato</b>, que se une al Krebs. El <b>esqueleto carbonado</b> se vuelve glucosa. La urea va al riñón.") },
+ { id: "cir", r: T("Cirrose", "Cirrosis"), d: T("O fígado doente não fecha o ciclo: <b>amônia ALTA e ureia BAIXA</b> no sangue. A amônia chega ao cérebro e dá confusão e sonolência (encefalopatia hepática). A tóxica é a amônia, não a ureia.", "El hígado enfermo no cierra el ciclo: <b>amoníaco ALTO y urea BAJA</b> en sangre. El amoníaco llega al cerebro y da confusión y somnolencia (encefalopatía hepática). El tóxico es el amoníaco, no la urea.") }
+ ], { cap: T("Tema montado com conhecimento geral (conferir com o livro). ", "Tema armado con conocimiento general (confirmar con el libro). ") + CAPF });
+ },
+ /* 5.4 a G6P é uma encruzilhada */
+ g6p: () => {
+ const { no, xis } = H;
+ const corpo = ESTILO +
+ no(180, 150, 76, "am", "G6P") +
+ /* glicose livre */
+ no(50, 150, 80, "sur", T("glicose", "glucosa")) +
+ seta("M92 142H140", "bl") + tx(116, 134, "HK / GK", { a: "middle", c: "t-bl" }) +
+ g("tudo g6pd", seta("M140 158H92", "gr") + tx(116, 176, "G6Pase", { a: "middle", c: "t-gr" })) +
+ g("", `<path class="ln k-mut" d="M140 158H92" stroke-dasharray="4 4"/>` + xis(116, 158) + tx(116, 182, "G6Pase", { a: "middle", c: "t-rd" }), "g6pase") +
+ tx(50, 176, T("(só fígado)", "(solo hígado)"), { a: "middle", c: "mut" }) +
+ /* glicogênio */
+ no(180, 92, 58, "sur", "G1P") + seta("M174 137V106", "ink") + seta("M186 106V137", "ink") + tx(166, 120, T("mutase", "mutasa"), { a: "end", c: "mut" }) +
+ no(180, 34, 104, "sur", T("glicogênio", "glucógeno")) + seta("M174 79V48", "ink") + seta("M186 48V79", "ink") +
+ tx(166, 68, T("sintase", "sintasa"), { a: "end", c: "mut" }) + tx(196, 68, T("fosforilase", "fosforilasa"), { c: "mut" }) +
+ g("", tx(238, 30, T("acumula ↑", "se acumula ↑"), { c: "t-rd" }), "g6pase") +
+ /* glicólise */
+ seta("M180 163V198", "bl") + tx(170, 192, T("isomerase · PFK-1", "isomerasa · PFK-1"), { a: "end", c: "t-bl" }) +
+ no(180, 212, 84, "sur", "F1,6-BP") + `<path class="ln k-ink" d="M180 225V250" stroke-dasharray="4 4"/>` + no(180, 264, 90, "sur", T("piruvato", "piruvato")) +
+ /* pentoses */
+ g("tudo g6pase", seta("M218 150H250", "ink") + tx(234, 142, "G6PD", { a: "middle" }) + seta("M254 146L268 136", "ink") + seta("M254 154L268 164", "ink") +
+ no(306, 126, 74, "vi", "NADPH") + no(306, 174, 86, "sur", T("ribose 5-P", "ribosa 5-P"))) +
+ g("", `<path class="ln k-mut" d="M218 150H250" stroke-dasharray="4 4"/>` + xis(234, 150) + tx(234, 132, "G6PD", { a: "middle", c: "t-rd" }) +
+ `<rect class="f-sur" x="270" y="113" width="74" height="26" rx="13" stroke-dasharray="4 4"/>` + tx(306, 130.5, "NADPH ↓", { a: "middle", c: "t-rd" }), "g6pd") +
+ tx(352, 104, T("lipogênese · hemácia", "lipogénesis · eritrocito"), { a: "end", c: "mut" }) + tx(306, 200, T("nucleotídeos", "nucleótidos"), { a: "middle", c: "mut" }) +
+ g("", caixa(8, 288, 344, 40, "am", T("G6P: quatro saídas", "G6P: cuatro salidas"), T("glicólise · glicogênio · pentoses · glicose livre", "glucólisis · glucógeno · pentosas · glucosa libre")), "tudo") +
+ g("", caixa(8, 288, 344, 40, "rd", T("hemácia sem NADPH, sem glutation", "eritrocito sin NADPH, sin glutatión"), T("anemia hemolítica (remédio, infecção, fava)", "anemia hemolítica (fármaco, infección, habas)")), "g6pd") +
+ g("", caixa(8, 288, 344, 40, "rd", T("jejum: hipoglicemia", "ayuno: hipoglucemia"), T("glicogênio acumula: hepatomegalia", "el glucógeno se acumula: hepatomegalia")), "g6pase");
+ return U.estados(T("G6P: a encruzilhada", "G6P: la encrucijada"), svg(336, T("A glicose 6-fosfato pode seguir para glicólise, glicogênio, via das pentoses ou, no fígado, voltar a glicose livre pela G6Pase; falta de G6PD ou de G6Pase fecha uma saída", "La glucosa 6-fosfato puede seguir a glucólisis, glucógeno, vía de las pentosas o, en el hígado, volver a glucosa libre por la G6Pasa; la falta de G6PD o de G6Pasa cierra una salida"), corpo), [
+ { id: "tudo", r: T("As quatro saídas", "Las cuatro salidas"), d: T("A G6P é a encruzilhada: <b>glicólise</b> (isomerase e PFK-1), <b>glicogênio</b> (fosfoglicomutase), <b>pentoses</b> (G6PD, que entrega NADPH e ribose 5-fosfato) e, só no fígado, <b>glicose livre</b> pela G6Pase.", "La G6P es la encrucijada: <b>glucólisis</b> (isomerasa y PFK-1), <b>glucógeno</b> (fosfoglucomutasa), <b>pentosas</b> (G6PD, que entrega NADPH y ribosa 5-fosfato) y, solo en el hígado, <b>glucosa libre</b> por la G6Pasa.") },
+ { id: "g6pd", r: T("Sem G6PD", "Sin G6PD"), d: T("A hemácia fica sem <b>NADPH</b> e sem glutation reduzido. Com remédio oxidante, infecção ou fava, o peróxido rompe a hemácia: <b>anemia hemolítica</b>.", "El eritrocito queda sin <b>NADPH</b> y sin glutatión reducido. Con un fármaco oxidante, infección o habas, el peróxido rompe el eritrocito: <b>anemia hemolítica</b>.") },
+ { id: "g6pase", r: T("Sem G6Pase", "Sin G6Pasa"), d: T("O fígado não solta glicose livre, nem da glicogenólise nem da gliconeogênese: <b>hipoglicemia no jejum</b>. A G6P fica presa e vira glicogênio: <b>hepatomegalia</b>.", "El hígado no libera glucosa libre, ni de la glucogenólisis ni de la gluconeogénesis: <b>hipoglucemia en ayuno</b>. La G6P queda atrapada y se vuelve glucógeno: <b>hepatomegalia</b>.") }
+ ], { cap: CAPF });
+ },
+ /* 5.4 tabela dos casos de integração (modo Testar) */
+ casosTab: () => {
+ const na = v.na(), dd = s => ["tx", "", s];
+ return tabela(T("Casos de integração: o que esperar", "Casos de integración: qué esperar"), [T("Glicemia", "Glucemia"), T("Cetonas", "Cetonas"), T("A marca", "La marca")], [
+ [T("Falta de ACC", "Falta de ACC"), na, v.up(T("dedução", "deducción")), dd(T("β-ox sobe mesmo alimentado", "β-ox sube aun alimentado"))],
+ [T("Falta de G6Pase", "Falta de G6Pasa"), v.dn(T("no jejum", "en ayuno")), na, dd("hepatomegalia")],
+ [T("Falta de CPT-1", "Falta de CPT-1"), v.dn(), v.dn(), dd(T("hipocetótica", "hipocetósica"))],
+ [T("Diabetes tipo 1", "Diabetes tipo 1"), v.up(), v.up(), dd(T("cetoacidose", "cetoacidosis"))],
+ [T("Receptor de glucagon bloqueado", "Receptor de glucagón bloqueado"), v.dn(), na, dd(T("adrenalina β compensa", "adrenalina β compensa"))],
+ [T("Receptor de insulina bloqueado (fígado)", "Receptor de insulina bloqueado (hígado)"), v.up(T("após comer", "tras comer")), na, dd(T("gliconeogênese ↑", "gluconeogénesis ↑"))],
+ [T("Cirrose", "Cirrosis"), na, na, dd(T("amônia ↑ · ureia ↓", "amoníaco ↑ · urea ↓"))],
+ [T("Falta de G6PD", "Falta de G6PD"), na, na, dd(T("anemia hemolítica", "anemia hemolítica"))]
+ ], T("Treine: cubra tudo e diga, para cada caso, glicemia, cetonas e a marca.", "Practicá: cubrí todo y decí, para cada caso, glucemia, cetonas y la marca."),
+ T("↑ sobe · ↓ desce · — não é a marca do caso. A glicemia alta no DM1 é conhecimento geral; a cetona alta na falta de ACC é dedução. Tudo para conferir com a professora.", "↑ sube · ↓ baja · — no es la marca del caso. La glucemia alta en la DM1 es conocimiento general; la cetona alta en la falta de ACC es deducción. Todo para confirmar con la profesora."), null, "c5");
+ }
  };
 
  const temas = [
@@ -414,6 +512,87 @@ window.registrarUnidade("bioquimica", "enzimas_vias", 5, (T, U, H) => {
  termos: [["adrenalina", "adrenalina"], ["receptor adrenérgico", "receptor adrenérgico"], ["adenilato ciclase", "adenilato ciclasa"], ["fosfolipase C", "fosfolipasa C"]],
  erro: T("Achar que todo receptor de adrenalina usa AMPc, ou que o α2 aumenta o AMPc.", "Creer que todo receptor de adrenalina usa AMPc, o que el α2 aumenta el AMPc.")
  }
+ ,{
+ id: "ciclos", n: "5.4",
+ nome: T("Krebs, ureia, pentoses e casos de integração", "Krebs, urea, pentosas y casos de integración"),
+ curto: T("Ciclos e casos", "Ciclos y casos"),
+ sub: T("O que conecta os ciclos às vias, e os casos de falta de enzima que a professora pode pedir", "Lo que conecta los ciclos con las vías, y los casos de falta de enzima que la profesora puede pedir"),
+ estudado: "2026-12-06",
+ figuras: ["portaCasos", "ureia", "g6p", "casosTab"],
+ aviso: T(
+ "Tudo neste tema é conhecimento geral de bioquímica. O PDF Aminoácidos II só traz o ciclo da ureia em esquemas soltos, e os PDFs do Krebs e das pentoses não foram abertos. Os casos são o que costuma cair, não o que a professora disse que vai cair. Conferir com o livro, os talleres e as provas antigas.",
+ "Todo este tema es conocimiento general de bioquímica. El PDF Aminoácidos II solo trae el ciclo de la urea en esquemas sueltos, y los PDF de Krebs y pentosas no se abrieron. Los casos son lo que suele caer, no lo que la profesora dijo que caerá. Confirmar con el libro, los talleres y los exámenes anteriores."
+ ),
+ chave: T(
+ "Os ciclos se ligam às vias por poucos pontos: o oxalacetato decide se a acetil-CoA entra no Krebs ou vira cetona, o nitrogênio vira ureia no fígado enquanto o esqueleto carbonado vira glicose, e as pentoses entregam o NADPH da lipogênese.",
+ "Los ciclos se ligan a las vías por pocos puntos: el oxalacetato decide si la acetil-CoA entra al Krebs o se vuelve cetona, el nitrógeno se vuelve urea en el hígado mientras el esqueleto carbonado se vuelve glucosa, y las pentosas entregan el NADPH de la lipogénesis."
+ ),
+ resumo: [
+ [T("Krebs: a roda gigante", "Krebs: la rueda gigante"), [
+ T("A acetil-CoA só entra se houver oxalacetato: os dois formam citrato. Sai CO₂, NADH e FADH₂, que levam elétrons à cadeia respiratória.", "La acetil-CoA solo entra si hay oxalacetato: los dos forman citrato. Salen CO₂, NADH y FADH₂, que llevan electrones a la cadena respiratoria."),
+ T("NADH alto freia o ciclo. No jejum, a β-oxidação gera NADH e o oxalacetato é desviado para a gliconeogênese, então a acetil-CoA vai para as cetonas.", "NADH alto frena el ciclo. En el ayuno, la β-oxidación genera NADH y el oxalacetato se desvía a la gluconeogénesis, entonces la acetil-CoA va a las cetonas."),
+ T("Depois de comer, o excesso de citrato sai para o citosol e ativa a ACC.", "Después de comer, el exceso de citrato sale al citosol y activa la ACC.")
+ ]],
+ [T("Piruvato: dois destinos", "Piruvato: dos destinos"), [
+ T("Pós-ingesta: piruvato desidrogenase, piruvato vira acetil-CoA (Krebs ou lipogênese).", "Posprandial: piruvato deshidrogenasa, el piruvato se vuelve acetil-CoA (Krebs o lipogénesis)."),
+ T("Jejum: a acetil-CoA alta ativa a piruvato carboxilase, piruvato vira oxalacetato (gliconeogênese).", "Ayuno: la acetil-CoA alta activa la piruvato carboxilasa, el piruvato se vuelve oxalacetato (gluconeogénesis)."),
+ T("Sem piruvato carboxilase: a gliconeogênese a partir do piruvato e do lactato falha, hipoglicemia no jejum e lactato alto.", "Sin piruvato carboxilasa: falla la gluconeogénesis desde piruvato y lactato, hipoglucemia en ayuno y lactato alto.")
+ ]],
+ [T("Ureia: a estação de tratamento", "Urea: la planta de tratamiento"), [
+ T("Só no fígado. A amônia é tóxica para o cérebro e vira ureia, que o rim elimina. O aspartato traz o segundo nitrogênio e o ciclo solta fumarato (liga ao Krebs).", "Solo en el hígado. El amoníaco es tóxico para el cerebro y se vuelve urea, que el riñón elimina. El aspartato aporta el segundo nitrógeno y el ciclo libera fumarato (se une al Krebs)."),
+ T("Jejum: o nitrogênio vira ureia e o esqueleto carbonado vira glicose.", "Ayuno: el nitrógeno se vuelve urea y el esqueleto carbonado se vuelve glucosa."),
+ T("Cirrose: amônia ALTA e ureia BAIXA no sangue, confusão e sonolência (encefalopatia hepática). A tóxica é a amônia, não a ureia.", "Cirrosis: amoníaco ALTO y urea BAJA en sangre, confusión y somnolencia (encefalopatía hepática). La tóxica es el amoníaco, no la urea.")
+ ]],
+ [T("Pentoses: a oficina de duas encomendas", "Pentosas: el taller de dos encargos"), [
+ T("Parte da G6P. Enzima-chave: G6PD. Entrega NADPH (lipogênese e proteção da hemácia) e ribose 5-fosfato (nucleotídeos).", "Parte de la G6P. Enzima clave: G6PD. Entrega NADPH (lipogénesis y protección del eritrocito) y ribosa 5-fosfato (nucleótidos)."),
+ T("Falta de G6PD: a hemácia fica sem NADPH, sem glutation reduzido, e vem anemia hemolítica com certos remédios ou fava.", "Falta de G6PD: el eritrocito queda sin NADPH, sin glutatión reducido, y aparece anemia hemolítica con ciertos fármacos o habas."),
+ T("A G6P é a encruzilhada: glicólise (isomerase e PFK-1), glicogênio (fosfoglicomutase) e pentoses (G6PD).", "La G6P es la encrucijada: glucólisis (isomerasa y PFK-1), glucógeno (fosfoglucomutasa) y pentosas (G6PD).")
+ ]],
+ [T("Casos que costumam cair: gordura e cetonas", "Casos que suelen caer: grasa y cetonas"), [
+ T("Falta de CPT-1: não há β-oxidação, nem acetil-CoA, nem cetonas. Hipoglicemia hipocetótica, porque falta energia para a gliconeogênese.", "Falta de CPT-1: no hay β-oxidación, ni acetil-CoA, ni cetonas. Hipoglucemia hipocetósica, porque falta energía para la gluconeogénesis."),
+ T("Diabetes tipo 1 descompensado: insulina baixa e glucagon alto. A lipase libera ácidos graxos, a ACC fica inativa, o malonil-CoA cai, a CPT-1 libera, a β-oxidação sobe, o oxalacetato falta, a acetil-CoA vira cetonas e vem cetoacidose.", "Diabetes tipo 1 descompensada: insulina baja y glucagón alto. La lipasa libera ácidos grasos, la ACC queda inactiva, el malonil-CoA cae, la CPT-1 se libera, la β-oxidación sube, falta oxalacetato, la acetil-CoA se vuelve cetonas y aparece cetoacidosis."),
+ T("Frase de bolso: no diabetes a porta da mitocôndria está aberta, na falta de CPT-1 está trancada.", "Frase de bolsillo: en la diabetes la puerta de la mitocondria está abierta, en la falta de CPT-1 está cerrada.")
+ ]],
+ [T("Casos: receptores e glicose", "Casos: receptores y glucosa"), [
+ T("Receptor de glucagon bloqueado: sem Gs, AMPc e PKA, não há glicogenólise nem PEPCK, hipoglicemia. A adrenalina β compensa pela mesma cascata, porque o receptor dela está intacto.", "Receptor de glucagón bloqueado: sin Gs, AMPc y PKA, no hay glucogenólisis ni PEPCK, hipoglucemia. La adrenalina β compensa por la misma cascada, porque su receptor está intacto."),
+ T("Receptor de insulina bloqueado no fígado: sem IRS-1, PI3K, PIP3 e Akt, glicólise e glicogênese caem, gliconeogênese sobe, glicemia alta depois de comer.", "Receptor de insulina bloqueado en el hígado: sin IRS-1, PI3K, PIP3 y Akt, glucólisis y glucogénesis caen, gluconeogénesis sube, glucemia alta después de comer."),
+ T("Falta de G6Pase: hipoglicemia no jejum e hepatomegalia por glicogênio.", "Falta de G6Pasa: hipoglucemia en ayuno y hepatomegalia por glucógeno.")
+ ]]
+ ],
+ memo: [
+ ["PDH", ">", "acetil-CoA", T("(pós-ingesta)", "(posprandial)")],
+ ["PC", ">", T("oxalacetato", "oxalacetato"), T("(jejum)", "(ayuno)")],
+ [T("CPT-1: DM1 aberta, falta trancada", "CPT-1: DM1 abierta, falta cerrada")],
+ [T("Cirrose:", "Cirrosis:"), T("amônia alta, ureia baixa", "amoníaco alto, urea baja")]
+ ],
+ mapa: { c: T("Ciclos|e casos", "Ciclos|y casos"), r: [
+ { t: T("Krebs", "Krebs"), f: [T("Acetil-CoA + oxalacetato", "Acetil-CoA + oxalacetato"), T("NADH freia", "NADH frena"), T("Citrato ativa a ACC", "Citrato activa la ACC")] },
+ { t: T("Ureia", "Urea"), f: [T("Fígado, amônia", "Hígado, amoníaco"), T("Fumarato liga ao Krebs", "Fumarato se une al Krebs"), T("Cirrose: amônia alta", "Cirrosis: amoníaco alto")] },
+ { t: T("Pentoses", "Pentosas"), f: [T("G6PD", "G6PD"), T("NADPH", "NADPH"), T("Ribose 5-fosfato", "Ribosa 5-fosfato")] }
+ ] },
+ guiada: {
+ q: T("Por que, no diabetes tipo 1 descompensado, a cetogênese dispara e, na falta de CPT-1, não?", "¿Por qué, en la diabetes tipo 1 descompensada, la cetogénesis se dispara y, en la falta de CPT-1, no?"),
+ dicas: [
+ T("Pense na porta de entrada do ácido graxo na mitocôndria.", "Piensa en la puerta de entrada del ácido graso a la mitocondria."),
+ T("O que sobra ou falta de acetil-CoA em cada caso?", "¿Qué sobra o falta de acetil-CoA en cada caso?"),
+ T("Insulina baixa tira o freio da CPT-1 pelo malonil-CoA.", "La insulina baja quita el freno de la CPT-1 por el malonil-CoA.")
+ ],
+ r: T("No diabetes, a ACC fica inativa, o malonil-CoA cai e a CPT-1 libera: a β-oxidação sobe, sobra acetil-CoA (falta oxalacetato) e vira cetona. Na falta de CPT-1, a gordura não entra na mitocôndria, não há acetil-CoA e não há cetona.", "En la diabetes, la ACC queda inactiva, el malonil-CoA cae y la CPT-1 se libera: la β-oxidación sube, sobra acetil-CoA (falta oxalacetato) y se vuelve cetona. En la falta de CPT-1, la grasa no entra a la mitocondria, no hay acetil-CoA y no hay cetona.")
+ },
+ quiz: [
+ { q: T("Na cirrose avançada, o que se espera no sangue?", "En la cirrosis avanzada, ¿qué se espera en sangre?"),
+ o: [T("Amônia alta e ureia baixa", "Amoníaco alto y urea baja"), T("Amônia baixa e ureia alta", "Amoníaco bajo y urea alta"), T("Os dois altos", "Los dos altos"), T("Os dois baixos", "Los dos bajos")], c: 0,
+ e: T("A certa é a primeira: o fígado não faz ureia, então a amônia, tóxica para o cérebro, sobe.", "La correcta es la primera: el hígado no hace urea, entonces el amoníaco, tóxico para el cerebro, sube.") },
+ { q: T("Uma pessoa sem G6PD toma um remédio oxidante. O que acontece?", "Una persona sin G6PD toma un fármaco oxidante. ¿Qué ocurre?"),
+ o: [T("Anemia hemolítica, por falta de NADPH e de glutation reduzido", "Anemia hemolítica, por falta de NADPH y de glutatión reducido"), T("Hipoglicemia hipocetótica", "Hipoglucemia hipocetósica"), T("Hepatomegalia por glicogênio", "Hepatomegalia por glucógeno"), T("Cetoacidose", "Cetoacidosis")], c: 0,
+ e: T("A certa é a primeira. As outras são de CPT-1, G6Pase e diabetes.", "La correcta es la primera. Las otras son de CPT-1, G6Pasa y diabetes.") },
+ { q: T("No jejum, a acetil-CoA alta favorece qual enzima?", "En el ayuno, la acetil-CoA alta favorece ¿qué enzima?"),
+ o: [T("Piruvato desidrogenase", "Piruvato deshidrogenasa"), T("Piruvato carboxilase", "Piruvato carboxilasa"), T("Glicoquinase", "Glucoquinasa"), T("Glicogênio sintase", "Glucógeno sintasa")], c: 1, d: 1,
+ e: T("A certa é a segunda (conhecimento geral): a acetil-CoA ativa a piruvato carboxilase e desvia o piruvato para oxalacetato.", "La correcta es la segunda (conocimiento general): la acetil-CoA activa la piruvato carboxilasa y desvía el piruvato a oxalacetato.") }
+ ],
+ termos: [["oxalacetato", "oxalacetato"], ["hepatomegalia", "hepatomegalia"], ["hiperamonemia", "hiperamonemia"], ["cetoacidose", "cetoacidosis"]],
+ erro: T("Dizer que a ureia é a tóxica (é a amônia), ou trocar piruvato desidrogenase por piruvato carboxilase.", "Decir que la urea es la tóxica (es el amoníaco), o cambiar piruvato deshidrogenasa por piruvato carboxilasa.")
+ }
  ];
 
  const cartoes = [
@@ -431,6 +610,17 @@ window.registrarUnidade("bioquimica", "enzimas_vias", 5, (T, U, H) => {
  ["receptores_vias", 0, T("Qual cascata vai da insulina até a Akt?", "¿Qué cascada va de la insulina hasta la Akt?"), T("Receptor Tyr quinase, IRS-1, PI3K, PIP3, PDK1, Akt.", "Receptor Tyr quinasa, IRS-1, PI3K, PIP3, PDK1, Akt.")],
  ["receptores_vias", 0, T("Quais proteínas G usam os receptores α1, α2 e β da adrenalina?", "¿Qué proteínas G usan los receptores α1, α2 y β de la adrenalina?"), T("α1: Gq. α2: Gi. β: Gs. (conhecimento geral, conferir)", "α1: Gq. α2: Gi. β: Gs. (conocimiento general, confirmar)")],
  ["receptores_vias", 1, T("Como a adrenalina α1 ativa a glicogenólise sem AMPc?", "¿Cómo activa la adrenalina α1 la glucogenólisis sin AMPc?"), T("Gq, PLC, IP3, Ca²⁺, que ativa a fosforilase quinase.", "Gq, PLC, IP3, Ca²⁺, que activa la fosforilasa quinasa.")]
+ ,
+ ["ciclos", 0, T("O que decide se a acetil-CoA entra no Krebs ou vira cetona?", "¿Qué decide si la acetil-CoA entra al Krebs o se vuelve cetona?"), T("O oxalacetato. Sem ele (desviado para a gliconeogênese), a acetil-CoA vira cetona.", "El oxalacetato. Sin él (desviado a la gluconeogénesis), la acetil-CoA se vuelve cetona.")],
+ ["ciclos", 0, T("Pós-ingesta ou jejum: piruvato desidrogenase ou piruvato carboxilase?", "Posprandial o ayuno: ¿piruvato deshidrogenasa o piruvato carboxilasa?"), T("Pós-ingesta: desidrogenase, vira acetil-CoA. Jejum: carboxilase, vira oxalacetato.", "Posprandial: deshidrogenasa, se vuelve acetil-CoA. Ayuno: carboxilasa, se vuelve oxalacetato.")],
+ ["ciclos", 1, T("Falta de CPT-1: o que acontece com a glicemia e as cetonas?", "Falta de CPT-1: ¿qué ocurre con la glucemia y las cetonas?"), T("Hipoglicemia sem cetonas: não há β-oxidação, nem acetil-CoA, e falta energia para a gliconeogênese.", "Hipoglucemia sin cetonas: no hay β-oxidación, ni acetil-CoA, y falta energía para la gluconeogénesis.")],
+ ["ciclos", 1, T("Diabetes tipo 1 descompensado: cadeia até a cetoacidose?", "Diabetes tipo 1 descompensada: ¿cadena hasta la cetoacidosis?"), T("Insulina baixa, lipase ativa, ACC inativa, malonil-CoA cai, CPT-1 livre, β-oxidação sobe, acetil-CoA sobra sem oxalacetato, cetonas ácidas.", "Insulina baja, lipasa activa, ACC inactiva, malonil-CoA cae, CPT-1 libre, β-oxidación sube, acetil-CoA sobra sin oxalacetato, cetonas ácidas.")],
+ ["ciclos", 0, T("Na cirrose, amônia e ureia no sangue?", "En la cirrosis, ¿amoníaco y urea en sangre?"), T("Amônia alta e ureia baixa. A tóxica é a amônia.", "Amoníaco alto y urea baja. La tóxica es el amoníaco.")],
+ ["ciclos", 0, T("O que o jejum faz com o nitrogênio e com o esqueleto carbonado?", "¿Qué hace el ayuno con el nitrógeno y con el esqueleto carbonado?"), T("Nitrogênio vira ureia no fígado. Esqueleto carbonado vira glicose na gliconeogênese.", "El nitrógeno se vuelve urea en el hígado. El esqueleto carbonado se vuelve glucosa en la gluconeogénesis.")],
+ ["ciclos", 1, T("Enzima-chave das pentoses e seus dois produtos?", "¿Enzima clave de las pentosas y sus dos productos?"), T("G6PD. NADPH (lipogênese, proteção da hemácia) e ribose 5-fosfato (nucleotídeos).", "G6PD. NADPH (lipogénesis, protección del eritrocito) y ribosa 5-fosfato (nucleótidos).")],
+ ["ciclos", 1, T("Quinase ou fosfatase: quem põe e quem tira fosfato? Glicoquinase e G6Pase?", "Quinasa o fosfatasa: ¿quién pone y quién quita fosfato? ¿Glucoquinasa y G6Pasa?"), T("Quinase põe (glicoquinase faz G6P). Fosfatase tira (G6Pase solta glicose livre).", "Quinasa pone (glucoquinasa hace G6P). Fosfatasa quita (G6Pasa libera glucosa libre).")],
+ ["ciclos", 0, T("Receptor de glucagon quebrado: por que a adrenalina compensa?", "Receptor de glucagón roto: ¿por qué compensa la adrenalina?"), T("O receptor β dela é outro e intacto, e usa a mesma cascata: Gs, AMPc, PKA.", "Su receptor β es otro e intacto, y usa la misma cascada: Gs, AMPc, PKA.")],
+ ["ciclos", 1, T("Receptor de insulina bloqueado no fígado: glicólise, glicogênese, gliconeogênese e glicemia?", "Receptor de insulina bloqueado en el hígado: ¿glucólisis, glucogénesis, gluconeogénesis y glucemia?"), T("Glicólise baixa, glicogênese baixa, gliconeogênese alta, glicemia alta depois de comer.", "Glucólisis baja, glucogénesis baja, gluconeogénesis alta, glucemia alta después de comer.")]
  ];
 
  return {

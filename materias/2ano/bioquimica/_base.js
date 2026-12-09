@@ -7,6 +7,11 @@ window.registrarBase("bioquimica", (T, U) => {
   const caixa = (x, y, w, h, cor, l1, l2) => `<rect class="f-${cor}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>` +
     tx(x + w / 2, y + h / 2 + (l2 ? -2 : 4.5), l1, { a: "middle" }) + (l2 ? tx(x + w / 2, y + h / 2 + 13, l2, { a: "middle", c: "mut" }) : "");
   const seta = (d, cor, tr) => `<path class="ln k-${cor || "ink"}${tr ? " flow" : ""}" d="${d}" marker-end="url(#${cor === "rd" ? "tb-rd" : "ah-" + (cor || "ink")})"/>`;
+  /* pílula de metabólito (on = estados em que fica acesa), selo redondo, X de bloqueio, ficha de moeda (ATP, NADH...) */
+  const no = (x, y, w, cor, s, on) => g(on, `<rect class="f-${cor}" x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="13"/>` + tx(x, y + 4.5, s, { a: "middle" }));
+  const selo = (x, y, cor, s) => `<circle cx="${x}" cy="${y}" r="10" class="f-${cor}"/>` + tx(x, y + 4.5, s, { a: "middle" });
+  const xis = (x, y) => `<path d="M${x - 9} ${y - 9}L${x + 9} ${y + 9}M${x + 9} ${y - 9}L${x - 9} ${y + 9}" stroke="var(--rd)" stroke-width="4" stroke-linecap="round"/>`;
+  const ficha = (x, y, w, cor, s) => `<rect class="f-${cor}" x="${x}" y="${y}" width="${w}" height="22" rx="6"/>` + tx(x + w / 2, y + 15.5, s, { a: "middle" });
   const svg = (h, aria, corpo) => `<svg class="sv" viewBox="0 0 360 ${h}" role="img" aria-label="${aria}">${corpo}</svg>`;
   /* tabela comparativa com modo Testar (cobre as casas). linhas: [rótulo, célula, célula...]; célula: [classe, símbolo, texto] */
   const v = { up: s => ["up", "↑", s || ""], dn: s => ["down", "↓", s || ""], eq: s => ["eq", "=", s || T("não muda", "no cambia")],
@@ -24,5 +29,5 @@ window.registrarBase("bioquimica", (T, U) => {
     return U.el("figure", { class: "fig" }, U.el("style", null, ".cmp.c5 tbody th{width:23%;font-size:.64rem;overflow-wrap:normal;word-break:normal;hyphens:none}.cmp.c5 thead th{font-size:.66rem}.cmp.c5 .cel{min-height:40px}.cmp.c5 .cel span{font-size:.62rem}"), U.el("h3", null, titulo), seg, cont, U.el("div", { class: "cmpw" }, tb), nota ? U.el("div", { class: "desc", html: nota }) : null, U.el("figcaption", null, cap || AVISO));
   };
   return { nome: T("Bioquímica", "Bioquímica"), sub: T("Devlin, Bioquímica (4ª ed.), e o material do professor.", "Devlin, Bioquímica (4ª ed.), y el material del profesor."),
-    H: { AVISO, QUAL, tx, g, caixa, seta, svg, tabela, v } };
+    H: { AVISO, QUAL, tx, g, caixa, seta, svg, tabela, v, no, selo, xis, ficha } };
 });
