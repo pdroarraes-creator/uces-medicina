@@ -15,7 +15,7 @@ window.INDICE = {
       { id: "microbiologia", nome: ["Microbiologia", "Microbiología"], provas: [["p", "2026-11-18T14:30:00-03:00"], ["f", "2026-12-21T16:00:00-03:00"]],
         arquivos: ["materias/2ano/microbiologia/_base.js", "materias/2ano/microbiologia/virologia.js"] },
       { id: "bioquimica", nome: ["Bioquímica", "Bioquímica"], provas: [["f", "2026-12-09T19:00:00-03:00"]],
-        arquivos: ["materias/2ano/bioquimica/_base.js", "materias/2ano/bioquimica/transducao.js", "materias/2ano/bioquimica/enzimas_vias.js", "materias/2ano/bioquimica/saldo_atp.js", "materias/2ano/bioquimica/hemoglobina.js", "materias/2ano/bioquimica/integracao.js"] },
+        arquivos: ["materias/2ano/bioquimica/_base.js", "materias/2ano/bioquimica/transducao.js", "materias/2ano/bioquimica/enzimas_vias.js", "materias/2ano/bioquimica/saldo_atp.js", "materias/2ano/bioquimica/hemoglobina.js", "materias/2ano/bioquimica/jejum_ferro.js", "materias/2ano/bioquimica/integracao.js"] },
       { id: "ipc", nome: ["IPC", "IPC"], provas: [["f", "2026-12-11T15:00:00-03:00"]] },
       { id: "profissionalismo", nome: ["Profissionalismo Médico", "Profesionalismo Médico"], provas: [["fc", "2026-12-18T14:30:00-03:00"]] },
       { id: "inmunologia_basica", nome: ["Imunologia Básica", "Inmunología Básica"] },
