@@ -96,5 +96,27 @@ window.registrarBase("fisiologia", (T, U) => {
     ${n.map((x, i) => `<rect class="f-vi" x="105" y="${20 + i * 100}" width="150" height="44" rx="12"/><text x="180" y="${39 + i * 100}" text-anchor="middle">${x[0]}</text><text x="180" y="${55 + i * 100}" text-anchor="middle" class="mut">${x[1]}</text>`).join("")}
     <path class="ln k-gr" d="M180 64 V111" marker-end="url(#ah-gr)"/><path class="ln k-gr" d="M180 164 V211" marker-end="url(#ah-gr)"/>${extra}</svg>`;
   const FONTE = T("", "");
-  return { nome: T("Fisiologia", "Fisiología"), sub: T("Costanzo, Fisiología (6ª ed.).", "Costanzo, Fisiología (6ª ed.)."), H: { AVISO, QUAL, simples, EIXO_EST, SUPRA_EST, RG, RK, RC, RB, LOBO, cerebro, cadeia, FONTE } };
+
+  /* peças de figura para as unidades dos parciais (balanço interno, sangue/respiratório/cardiovascular, rim/digestivo) */
+  const tx = (x, y, s, o) => { o = o || {}; return `<text x="${x}" y="${y}"${o.a ? ` text-anchor="${o.a}"` : ""}${o.c ? ` class="${o.c}"` : ""}>${s}</text>`; };
+  const g = (on, s, sh) => `<g${on ? ` data-on="${on}"` : ""}${sh ? ` data-show="${sh}"` : ""}>${s}</g>`;
+  const caixa = (x, y, w, h, cor, l1, l2) => `<rect class="f-${cor}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>` + tx(x + w / 2, y + h / 2 + (l2 ? -2 : 4.5), l1, { a: "middle" }) + (l2 ? tx(x + w / 2, y + h / 2 + 13, l2, { a: "middle", c: "mut" }) : "");
+  const seta = (d, cor, tr) => `<path class="ln k-${cor || "ink"}${tr ? " flow" : ""}" d="${d}" marker-end="url(#${cor === "rd" ? "tb-rd" : "ah-" + (cor || "ink")})"/>`;
+  const svg = (h, aria, corpo) => `<svg class="sv" viewBox="0 0 360 ${h}" role="img" aria-label="${aria}">${corpo}</svg>`;
+  /* tabela comparativa com modo Testar (cobre as casas). linhas: [rótulo, célula, célula...]; célula: [classe, símbolo, texto] */
+  const v = { up: s => ["up", "↑", s || ""], dn: s => ["down", "↓", s || ""], eq: s => ["eq", "=", s || T("não muda", "no cambia")],
+    na: s => ["na", "", s || "—"], tx: s => ["tx", "", s] };
+  const tabela = (titulo, cols, linhas, leitura, nota, cap) => {
+    const cont = U.el("div", { class: "muted sm", "aria-live": "polite" }), cels = []; let teste = false;
+    const pinta = () => { let ab = 0; cels.forEach(c => { c.b.classList.toggle("cob", teste && !c.ab); c.b.setAttribute("aria-label", teste && !c.ab ? T("Coberta. Toque para ver.", "Cubierta. Toca para ver.") : c.t); if (c.ab) ab++; });
+      cont.textContent = teste ? ab + T(" de ", " de ") + cels.length + T(" casas abertas. Diga a resposta antes de tocar.", " casillas abiertas. Di la respuesta antes de tocar.") : leitura; };
+    const tb = U.el("table", { class: "cmp" }, U.el("thead", null, U.el("tr", null, U.el("td", null, ""), cols.map(n => U.el("th", { scope: "col" }, n)))),
+      U.el("tbody", null, linhas.map(l => U.el("tr", null, U.el("th", { scope: "row" }, l[0]), l.slice(1).map(x => { const c = { ab: false, t: (x[1] ? x[1] + " " : "") + x[2] };
+        c.b = U.el("button", { class: "cel " + x[0], onclick: () => { if (!teste) return; c.ab = !c.ab; pinta(); } }, x[1] ? U.el("b", null, x[1]) : null, U.el("span", null, x[2])); cels.push(c); return U.el("td", null, c.b); })))));
+    const seg = U.el("div", { class: "seg", role: "group", "aria-label": T("Modo", "Modo") });
+    const modo = t => { teste = t; cels.forEach(c => c.ab = false); [...seg.children].forEach((b, i) => b.setAttribute("aria-pressed", String(!!i === t))); pinta(); };
+    seg.append(U.el("button", { onclick: () => modo(false) }, T("Estudar", "Estudiar")), U.el("button", { onclick: () => modo(true) }, T("Testar: cobrir tudo", "Probar: cubrir todo"))); modo(false);
+    return U.el("figure", { class: "fig" }, U.el("h3", null, titulo), seg, cont, U.el("div", { class: "cmpw" }, tb), nota ? U.el("div", { class: "desc", html: nota }) : null, U.el("figcaption", null, cap || AVISO));
+  };
+  return { nome: T("Fisiologia", "Fisiología"), sub: T("Costanzo, Fisiología (6ª ed.).", "Costanzo, Fisiología (6ª ed.)."), H: { AVISO, QUAL, simples, EIXO_EST, SUPRA_EST, RG, RK, RC, RB, LOBO, cerebro, cadeia, FONTE, tx, g, caixa, seta, svg, v, tabela } };
 });
