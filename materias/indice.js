@@ -11,7 +11,7 @@ window.INDICE = {
     ] },
     { ano: 2, inicio: "2026-03-01", materias: [
       { id: "fisiologia", nome: ["Fisiologia", "Fisiología"], provas: [["p", "2026-11-13T18:00:00-03:00"], ["f", "2026-12-15T16:00:00-03:00"]],
-        arquivos: ["materias/2ano/fisiologia/_base.js", "materias/2ano/fisiologia/endo.js", "materias/2ano/fisiologia/repro.js", "materias/2ano/fisiologia/neuro.js", "materias/2ano/fisiologia/balance.js", "materias/2ano/fisiologia/cardiorresp.js", "materias/2ano/fisiologia/renal_dig.js"] },
+        arquivos: ["materias/2ano/fisiologia/_base.js", "materias/2ano/fisiologia/endo.js", "materias/2ano/fisiologia/repro.js", "materias/2ano/fisiologia/neuro.js", "materias/2ano/fisiologia/neuro2.js", "materias/2ano/fisiologia/balance.js", "materias/2ano/fisiologia/cardiorresp.js", "materias/2ano/fisiologia/renal_dig.js"] },
       { id: "microbiologia", nome: ["Microbiologia", "Microbiología"], provas: [["p", "2026-11-18T14:30:00-03:00"], ["f", "2026-12-21T16:00:00-03:00"]],
         arquivos: ["materias/2ano/microbiologia/_base.js", "materias/2ano/microbiologia/bacterias.js", "materias/2ano/microbiologia/virologia.js"] },
       { id: "bioquimica", nome: ["Bioquímica", "Bioquímica"], provas: [["f", "2026-12-09T19:00:00-03:00"]],
