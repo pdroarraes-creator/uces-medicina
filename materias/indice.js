@@ -10,10 +10,10 @@ window.INDICE = {
       { id: "introduccion_a_la_investigacion_medica", nome: ["Introdução à Pesquisa Médica", "Introducción a la Investigación Médica"] }
     ] },
     { ano: 2, inicio: "2026-03-01", materias: [
-      { id: "fisiologia", nome: ["Fisiologia", "Fisiología"], provas: [["p", "2026-11-13T18:00:00-03:00"], ["fc", "2026-12-18T08:00:00-03:00"]],
+      { id: "fisiologia", nome: ["Fisiologia", "Fisiología"], provas: [["p", "2026-11-13T18:00:00-03:00"], ["f", "2026-12-15T16:00:00-03:00"]],
         arquivos: ["materias/2ano/fisiologia/_base.js", "materias/2ano/fisiologia/endo.js", "materias/2ano/fisiologia/repro.js", "materias/2ano/fisiologia/neuro.js", "materias/2ano/fisiologia/balance.js", "materias/2ano/fisiologia/cardiorresp.js", "materias/2ano/fisiologia/renal_dig.js"] },
       { id: "microbiologia", nome: ["Microbiologia", "Microbiología"], provas: [["p", "2026-11-18T14:30:00-03:00"], ["f", "2026-12-21T16:00:00-03:00"]],
-        arquivos: ["materias/2ano/microbiologia/_base.js", "materias/2ano/microbiologia/virologia.js"] },
+        arquivos: ["materias/2ano/microbiologia/_base.js", "materias/2ano/microbiologia/bacterias.js", "materias/2ano/microbiologia/virologia.js"] },
       { id: "bioquimica", nome: ["Bioquímica", "Bioquímica"], provas: [["f", "2026-12-09T19:00:00-03:00"]],
         arquivos: ["materias/2ano/bioquimica/_base.js", "materias/2ano/bioquimica/transducao.js", "materias/2ano/bioquimica/enzimas_vias.js", "materias/2ano/bioquimica/saldo_atp.js", "materias/2ano/bioquimica/hemoglobina.js", "materias/2ano/bioquimica/jejum_ferro.js", "materias/2ano/bioquimica/integracao.js"] },
       { id: "ipc", nome: ["IPC", "IPC"], provas: [["f", "2026-12-11T15:00:00-03:00"]] },
