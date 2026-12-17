@@ -859,6 +859,11 @@ function vMateria(mid, abaIni) {
     avisoMudanca(c),
     abas("materia", lista, ini, id => marcaAba("m-" + mid, id)));
 }
+/* quiz: ordem das alternativas embaralhada de forma estável por pergunta (a resposta salva continua sendo o índice original) */
+function embaralhaFixo(n, chave) { let h = 2166136261; for (const ch of chave) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* as explicações antigas dizem "A certa é a primeira"; com a ordem embaralhada, a posição some */
+function semPosicao(e) { if (typeof e !== "string") return e; const r = e.replace(/^(A certa é a|La correcta es la) (primeira|segunda|terceira|quarta|primera|tercera|cuarta)[.:,]?\s*/, ""); return r === e ? e : r.charAt(0).toUpperCase() + r.slice(1); }
 function vTema(mid, tid, abaIni) {
   const m = M[mid], t = tema(mid, tid); if (!t) return vMateria(mid);
   if (PUBLICO && !(S.vistos || {})[mid + ":" + tid]) { (S.vistos = S.vistos || {})[mid + ":" + tid] = hoje(); save(); }
@@ -872,12 +877,13 @@ function vTema(mid, tid, abaIni) {
     const bHint = el("button", { class: "btn", onclick: () => { if (shown < 3) { hints.append(el("li", null, T("Dica ", "Pista ") + (shown + 1) + ": " + t.guiada.dicas[shown])); shown++; if (shown === 3) bHint.disabled = true; } } }, T("Pedir uma dica", "Pedir una pista"));
     const ta = el("textarea", { class: "ta", id: "ta-" + mid + "-" + tid, placeholder: T("Escreva ou fale a sua resposta antes de pedir dica", "Escribe o di tu respuesta antes de pedir una pista"), oninput: e => { S.draft[key] = e.target.value; save(); } });
     ta.value = S.draft[key] || "";
-    const quiz = t.quiz.map((q, qi) => { const qk = key + ":" + qi, exp = el("p", { class: "qe", hidden: true }, q.e);
-      const opts = q.o.map((o, oi) => el("button", { class: "qo", onclick: () => pick(oi) }, "ABCD"[oi] + ") " + o));
+    const quiz = t.quiz.map((q, qi) => { const qk = key + ":" + qi, exp = el("p", { class: "qe", hidden: true }, semPosicao(q.e));
+      const opts = q.o.map((o, oi) => el("button", { class: "qo", onclick: () => pick(oi) }, o)), ordem = embaralhaFixo(q.o.length, qk);
+      ordem.forEach((oi, pos) => opts[oi].prepend("ABCD"[pos] + ") "));
       function pick(oi, quiet) { opts.forEach((b, bi) => { b.disabled = true; if (bi === q.c) b.classList.add("good"); else if (bi === oi) b.classList.add("bad"); });
         exp.hidden = false; exp.prepend(el("b", null, oi === q.c ? T("Certo. ", "Correcto. ") : T("Ainda não. ", "Todavía no. "))); if (!quiet) { S.quiz[qk] = oi; save(); } }
       if (S.quiz[qk] != null) pick(S.quiz[qk], true);
-      return el("div", { class: "qz" }, el("span", { class: "lv" + (q.d ? " d" : "") }, q.d ? T("Desafio", "Desafío") : T("Base", "Base")), el("p", { class: "qq" }, q.q), opts, exp); });
+      return el("div", { class: "qz" }, el("span", { class: "lv" + (q.d ? " d" : "") }, q.d ? T("Desafio", "Desafío") : T("Base", "Base")), el("p", { class: "qq" }, q.q), ordem.map(oi => opts[oi]), exp); });
     return el("div", { class: "pgrid" },
       el("section", { class: "card rail" }, el("span", { class: "ct" }, T("Pergunta guiada", "Pregunta guiada")), el("p", { class: "qq" }, t.guiada.q), ta, hints,
         el("div", { class: "row" }, bHint, el("button", { class: "btn", onclick: () => { ans.hidden = false; } }, T("Ver a resposta", "Ver la respuesta"))), ans),
