@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fisiología parcial 1: balance interno</title>
+<meta name="claude:search" content="Página de estudio de fisiología con los once temas del primer parcial (balance interno): líquido intracelular y extracelular con los valores de los iones, osmolaridad, natremia y volemia, ósmosis, deshidratación, ley de Starling, aporte de oxígeno, hemoglobina, anemia, flujo convectivo y ley de Fick. Cada tema tiene un dibujo rotulado, tablas de valores normales y las preguntas clave del profesor. Tiene un modo práctica que oculta los valores para memorizarlos, una pestaña de preguntas clave y un quiz de opción múltiple que repite al final las erradas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo y clínico, como la ayudante de cátedra repasando la víspera del parcial.
+   IDEA: la lámina plastificada de fisiología del Costanzo, un tema por lámina, con sus killers al pie.
+   PICTURE: cada tema tiene su dibujo rotulado: compartimentos del agua, capilar de Starling, reposo y umbral, curva VO2/DO2, cuerpo que pierde calor.
+   COLOUR and TYPE: fondo blanco (noche: grafito), cada balance con su color cheno; Archivo en títulos, Atkinson Hyperlegible en el texto.
+   LAYOUT: cabecera con pestañas Mapa / Killers / Quiz, fila de temas, un tema por vez en una columna que se lee bien en el celular. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11161c);--ink:light-dark(#17212b,#e9eef3);--mut:light-dark(#566270,#a3b0bd);--line:light-dark(#e3e8ee,#26313c);--card:light-dark(#f5f7fa,#18202a);--ok:light-dark(#137a43,#5bd08c);--bad:light-dark(#b3261e,#ff8a80);--c:#2f3f5f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header.band{padding-bottom:14px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+.sub{color:var(--mut);margin:.4em 0 1em}
+.tabs{display:flex;gap:8px}
+.tabs a{flex:1;max-width:200px;text-align:center;text-decoration:none;color:var(--ink);font-weight:700;padding:11px 14px;border-radius:12px;border:2px solid var(--line);min-height:46px}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:4px 2px 10px;scrollbar-width:thin}
+.chip{flex:none;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--k)}
+.chip[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.chip[aria-pressed=true] i{background:#fff}
+button:focus-visible,a:focus-visible,summary:focus-visible,figure:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 4px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;min-height:44px}
+.sw input{width:22px;height:22px;accent-color:var(--ink)}
+.ghost{border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;padding:9px 14px;border-radius:12px;min-height:44px;cursor:pointer}
+.tec{--cc:light-dark(var(--c),color-mix(in srgb,var(--c) 55%,#fff));margin:18px 0 34px}
+.hd{background:var(--c);color:#fff;border-radius:18px 18px 0 0;padding:20px 20px 18px}
+.hd h2{font-size:clamp(26px,4.4vw,36px);font-weight:800}
+.hd p{margin:.35em 0 0;opacity:.92}
+.body{border:2px solid var(--c);border-top:0;border-radius:0 0 18px 18px;padding:18px clamp(12px,3vw,24px)}
+h3{font-size:19px;font-weight:800;margin:20px 0 10px;color:var(--cc)}
+.ideas{margin:0;padding-left:1.15em}.ideas li{margin:8px 0}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:0 5px;white-space:nowrap;border:1px solid currentColor;margin-left:3px}
+.tag.m{color:var(--ok)}.tag.g{color:var(--mut);border-style:dashed}.tag.c{color:var(--bad)}
+.fig{margin:6px 0 10px}.fig svg{width:100%;height:auto;display:block;max-width:600px;margin:0 auto}
+.fig figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.fig svg text.in{stroke:none}
+.tw{overflow-x:auto;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,sans-serif;font-size:14px;color:var(--mut)}
+td.v{white-space:nowrap}
+.tnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.ions{display:grid;gap:8px;margin:8px 0}
+.ion{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:center}
+.ion b{font-family:Archivo,sans-serif}
+.ion .pr{display:grid;gap:3px}
+.ion .r{display:grid;grid-template-columns:2.6em minmax(0,1fr) 6.6em;gap:6px;align-items:center;font-size:14px}
+.ion .r i{height:12px;border-radius:6px;background:var(--k);display:block;min-width:3px}
+.ion .r span{white-space:nowrap;text-align:right}
+.ion .r em{font-style:normal;color:var(--mut)}
+.kb{background:var(--card);border-radius:14px;padding:4px 16px 14px;margin-top:18px}
+.kb h3{color:var(--ink)}
+.kq{margin:12px 0 0}.kq strong{display:block;line-height:1.35}
+.kq .ans{display:block;margin-top:4px;color:var(--ink)}
+.kq small{color:var(--mut);font-weight:700;font-size:13px}
+.src{font-size:14px;color:var(--mut);margin:14px 0 0}
+.hint{display:none;font-size:13.5px;color:var(--mut);text-align:center}
+.treino .v:not(.on),.treino .ans:not(.on){filter:blur(7px);cursor:pointer;user-select:none}
+.treino .fig:not(.on) .lab{opacity:0}
+.treino .fig{cursor:pointer}
+.treino .fig:not(.on) .hint{display:block}
+/* killers */
+.kgrp{margin:22px 0}
+.kgrp h3{display:flex;align-items:center;gap:10px}
+.kgrp h3 i{width:14px;height:14px;border-radius:50%;background:var(--k);flex:none}
+details.kd{border:2px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}
+details.kd summary{cursor:pointer;padding:12px 14px;font-weight:700;min-height:48px;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.kd summary::-webkit-details-marker{display:none}
+details.kd summary::before{content:"+";font:800 18px/1.2 Archivo,sans-serif;color:var(--k);flex:none;width:16px}
+details.kd[open] summary::before{content:"–"}
+details.kd div{padding:0 14px 14px 40px}
+details.kd a{color:var(--k);font-weight:700}
+/* quiz */
+.qcard{border:2px solid var(--c);border-radius:18px;overflow:hidden;margin:18px 0}
+.qtop{background:var(--c);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px}
+.qbody{padding:18px clamp(14px,3vw,24px)}
+.qq{font:800 clamp(21px,3.4vw,26px)/1.2 Archivo,sans-serif;margin:0 0 16px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16.5px;padding:12px 14px;border-radius:14px;min-height:54px;cursor:pointer}
+.opt kbd{flex:none;width:28px;height:28px;border-radius:8px;background:var(--card);display:grid;place-items:center;font:700 14px Archivo,sans-serif}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--card)}
+.fb .v2{font:800 19px Archivo,sans-serif}
+.fb .v2.ok{color:var(--ok)}.fb .v2.no{color:var(--bad)}
+.fb p{margin:.4em 0 0}.fb small{color:var(--mut);display:block;margin-top:6px}
+.go{background:var(--ink);color:var(--bg);border:0;font:inherit;font-weight:700;padding:12px 22px;border-radius:12px;min-height:48px;cursor:pointer;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.big{font:800 clamp(44px,9vw,72px)/1 Archivo,sans-serif}
+.errs{padding-left:1.1em}.errs li{margin:10px 0}.errs span{color:var(--mut)}
+#quiz h2,#killers h2{font-size:clamp(24px,4vw,32px);margin-top:18px}
+.note{font-size:14.5px;color:var(--mut)}
+.prac{margin:4px 0 6px}
+.kb h3 small{font:700 13px "Atkinson Hyperlegible",sans-serif;color:var(--mut);margin-left:6px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14.5px}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 5px}td.v{white-space:normal}.ion{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.tec,.qcard{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Fisiología, parcial 1: balance interno</h1>
+<p class="sub">Final de Fisiología: 15/12, 16:00 h. Los 11 temas de tu lista "Balance interno", en tu orden, cada uno con su dibujo, sus valores y sus killers. Marcas: <span class="tag m">tu material</span> <span class="tag g">conocimiento general</span> <span class="tag c">confirmar con el profesor</span></p>
+<nav class="tabs" aria-label="Secciones"><a href="#mapa" id="t-mapa">Mapa</a><a href="#killers" id="t-killers">Killers</a><a href="#quiz" id="t-quiz">Quiz</a></nav>
+</div></header>
+
+<main id="mapa" class="band"><div class="wrap">
+<div class="scroll" id="chips" role="toolbar" aria-label="Temas"></div>
+<div class="bar">
+<label class="sw"><input type="checkbox" id="treino"> Modo práctica: ocultar los valores y los rótulos de los dibujos</label>
+<button class="ghost" id="reveal" hidden>Mostrar todo</button>
+</div>
+<p class="note" id="treinoNote" hidden>Decí en voz alta el valor y tocá para comprobar. Los nombres quedan a la vista. En los dibujos, tocá el dibujo para ver los rótulos.</p>
+<div id="tecs"></div>
+</div></main>
+
+<main id="killers" class="band" hidden><div class="wrap">
+<h2>Killers del profesor, parcial 1</h2>
+<p class="note">De "Cronograma y killers - 1a parte" (Drive), ordenados según tu lista. Leé la pregunta, respondela en voz alta y después abrila. Las respuestas son mías, armadas con tu material y conocimiento general: confirmalas con el Costanzo o con el profesor.</p>
+<div id="klist"></div>
+</div></main>
+
+<main id="quiz" class="band" hidden><div class="wrap">
+<section id="qstart">
+<h2>Quiz del parcial 1</h2>
+<p class="note">Una pregunta por vez. Las que falles vuelven al final de la ronda. Los temas vienen mezclados.</p>
+<h3 style="color:var(--ink)">Temas</h3>
+<div class="row" id="qchips"></div>
+<h3 style="color:var(--ink)">Cuántas preguntas</h3>
+<div class="row" id="qcount"></div>
+<button class="go" id="qgo">Empezar</button>
+</section>
+<section id="qrun" hidden></section>
+<section id="qend" hidden></section>
+</div></main>
+
+<footer class="band"><div class="wrap">
+<p>Fuentes: los temas y su orden salen de tu lista "Balance interno" (foto de tu cuaderno); los killers, de "Cronograma y killers - 1a parte" (clases 3, 4 y 7; Syllabus, Costanzo cap. 1, 4 y 6, Silverthorn 5 y 15). Lo marcado como <span class="tag m">tu material</span> sale de tu carpeta FISIOLOGIA y Material final del Drive: Clase 1 (Prof. Borges), "Balance energético", el PDF de deshidratación de FACMED UNAM, tu "Guia Completo de Fisiologia - Costanzo (UCES)" y tus resúmenes de Gemini ("Integração e Equilíbrio Hídrico" y "Fisiologia da Anemia"; son material hecho con IA, no el libro). Lo marcado como <span class="tag g">conocimiento general</span> no está en esos apuntes: son valores y definiciones de libro (Costanzo, Guyton) que no pude abrir desde el Drive, así que conferilos. Los rangos normales cambian un poco entre laboratorios. Lo marcado <span class="tag c">confirmar con el profesor</span> tiene datos que no coinciden entre fuentes. Voltaje, pH, combustibles, calor y los 5 balances salieron de esta página porque no están en tu lista; quedaron guardados para cuando me digas dónde van.</p>
+</div></footer>
+
+<script>
+{
+const T = [
+{id:'lic',c:'#1d4f9c',n:'1 · Intracelular (LIC)',chip:'1 Intracelular',sub:'Tu lista: Balance interno, tema 1 · líquido intracelular, sus iones y cómo se mantiene',fig:'lic',ions:true,
+tables:[{h:'Cómo se divide el agua (hombre de 70 kg)',cols:['Compartimento','Fracción','Litros','% del peso'],rows:[['Agua corporal total (ACT)','todo','42 L','60%'],['LIC (adentro de las células)','2/3 del ACT','28 L','40%'],['LEC (afuera de las células)','1/3 del ACT','14 L','20%'],['↳ Intersticial (entre las células, fuera de los vasos)','3/4 del LEC','10,5 L','15%'],['↳ Plasma (intravascular, en la sangre)','1/4 del LEC','3,5 L','5%']],note:'Las fracciones 2/3 y 1/3, y 3/4 y 1/4 del LEC, salen de tu resumen de Gemini "Integração e Equilíbrio Hídrico" <span class="tag m">tu material</span>; los litros y porcentajes, de tu PDF de FACMED, que redondea el intersticial en 11 L y el plasma en 3 L <span class="tag m">tu material</span>. El plasma es la parte líquida de la sangre: la volemia (~5 L) es plasma más glóbulos.'}],
+
+ideas:['El LIC es el agua que está adentro de las células: ~40% del peso corporal y 2/3 del agua corporal total (ACT). [g]',
+'Agua corporal total: ~60% del peso en el hombre adulto, ~50% en la mujer (tiene más grasa, que casi no tiene agua) y 70 a 75% en el recién nacido. [m:PDF FACMED]',
+'Hombre de 70 kg: ACT 42 L, de los cuales el LIC son ~28 L. [m:PDF FACMED]',
+'Iones del LIC: predominan el K⁺ (~120 mEq/L), el Mg²⁺, los fosfatos y las proteínas (que son aniones). El Na⁺ y el Cl⁻ están bajos. [m:PDF FACMED] [g]',
+'Lo separa del LEC la membrana celular: deja pasar el agua (acuaporinas) pero no la mayoría de los iones. [m:PDF FACMED]',
+'La bomba Na⁺/K⁺ ATPasa saca 3 Na⁺ y mete 2 K⁺ por cada ATP: así mantiene el K⁺ alto adentro y el Na⁺ bajo. Sin ATP (sin O₂) la bomba falla, entra Na⁺ y agua y la célula se hincha. [g]',
+'El volumen de la célula depende de la osmolaridad del LEC: si el LEC se concentra, sale agua de la célula; si se diluye, entra agua. [m:PDF FACMED]',
+'pH intracelular ~7,1 (más ácido que el plasma, 7,4). La osmolaridad es la misma adentro y afuera: ~290 mOsm/L. [g]'],
+killers:[['Clase 3','Esquema del ACT con los valores de LIC, LEC, intersticial (Ic) e intravascular (IV).','En 70 kg: ACT 60% = 42 L. LIC 40% = 28 L (2/3). LEC 20% = 14 L (1/3): intersticial 15% ≈ 10,5 L (3/4 del LEC) e intravascular 5% ≈ 3,5 L (1/4). Mirá el dibujo de barras.']],
+src:'PDF "Deshidratación en el paciente adulto" (FACMED UNAM, en tu carpeta), tu resumen de Gemini "Integração e Equilíbrio Hídrico" (LIC 2/3, LEC 1/3) y el cronograma (clase 3: Syllabus 2, Costanzo 1, Silverthorn 5). La tabla de iones son los valores típicos de la tabla 1-1 del Costanzo, citados de memoria: conferilos en el libro.'},
+
+{id:'lec',c:'#0f7c80',n:'2 · Extracelular (LEC)',chip:'2 Extracelular',sub:'Tu lista: Balance interno, tema 2 · intersticio, plasma, volemia y valores de los iones en plasma',fig:'lec',ions:true,
+ideas:['El LEC es el agua que está afuera de las células: ~20% del peso y 1/3 del ACT. En 70 kg son ~14 L. [m:PDF FACMED]',
+'Se reparte en intersticial (3/4, ~10,5 L, el agua que baña las células) e intravascular o plasma (1/4, ~3,5 L). Tu PDF redondea en 11 L y 3 L. [m:PDF FACMED]',
+'Transcelular (LCR, sinovial, pleural, pericárdico, peritoneal): 1 a 2 L, se cuenta como LEC. [m:PDF FACMED]',
+'La pared capilar separa plasma de intersticio: deja pasar agua e iones, pero no proteínas. Por eso plasma e intersticio tienen casi los mismos iones, pero el plasma tiene más proteínas (albúmina). [m:PDF FACMED]',
+'Iones del LEC: predominan el Na⁺ (~140 mEq/L), el Cl⁻ (~105) y el HCO₃⁻ (~24). El K⁺ está bajo (~4). [g]',
+'El Na⁺ total del cuerpo define el tamaño del LEC: más Na⁺ total, más volumen (edema); menos Na⁺, menos volumen. [m:tu Clase 1]',
+'En tu clase 1: el LEC tiene una parte intersticial y otra intravascular, y la intravascular es la más importante; ADH y SRAA corrigen el volumen. [m:tu Clase 1]',
+'Volemia: el volumen de sangre que circula, ~7 a 8% del peso, ~5 L en 70 kg (plasma + glóbulos). Hematocrito: hombre 42 a 52%, mujer 37 a 47%. [m:tu guía Costanzo UCES]',
+'Hipovolemia (falta volumen en los vasos): taquicardia, hipotensión (sobre todo al pararse), pulso débil, piel fría, relleno capilar lento, yugulares planas, oliguria. [g]',
+'Hipervolemia (sobra volumen): edemas, yugulares ingurgitadas, hipertensión, crepitantes en los pulmones, aumento de peso. [g]'],
+tables:[{h:'Valores normales en plasma (para memorizar)',cols:['Ion o dato','Valor normal','Bajo / alto'],rows:[['Na⁺ (natremia)','135 a 145 mEq/L','hipo &lt;135 · hiper &gt;145'],['K⁺ (kalemia)','3,5 a 5,0 mEq/L','hipo &lt;3,5 · hiper &gt;5,0'],['Cl⁻ (cloremia)','98 a 106 mEq/L','—'],['HCO₃⁻','22 a 26 mEq/L','ver pH'],['Ca²⁺ total','8,5 a 10,5 mg/dL','hipo &lt;8,5 · hiper &gt;10,5'],['Ca²⁺ iónico','4,5 a 5,3 mg/dL (1,1 a 1,3 mmol/L)','es el que actúa'],['Mg²⁺','1,7 a 2,4 mg/dL','hipo &lt;1,7 · hiper &gt;2,4'],['Fosfato','2,5 a 4,5 mg/dL','—'],['Glucosa (ayunas)','70 a 100 mg/dL','entra en la osmolaridad'],['BUN / urea','7 a 20 / 15 a 45 mg/dL','entra en la osmolaridad'],['Osmolaridad','285 a 295 mOsm/L','tu PDF FACMED'],['Albúmina','3,5 a 5,0 g/dL','da la presión oncótica'],['Volemia','~5 L (7 a 8% del peso)','tu guía Costanzo UCES']],note:'Conocimiento general salvo la osmolaridad (PDF FACMED) y la albúmina y la volemia (tu guía Costanzo UCES). Cada laboratorio tiene su rango.'}],
+killers:[],
+src:'PDF de FACMED, tu Clase 1, tu "Guia Completo de Fisiologia - Costanzo (UCES)" (volemia, hematocrito, albúmina) y el cronograma (clase 3). Iones en LEC y LIC: tabla 1-1 del Costanzo citada de memoria, conferila.'},
+
+{id:'osm',c:'#0b6e5a',n:'3 · Osmolaridad',chip:'3 Osmolaridad',sub:'Tu lista: Balance interno, tema 3 · osmolaridad, natremia y volemia, ADH y SRAA',fig:'osm3',
+ideas:['Osmolaridad: cantidad de partículas disueltas por litro de solución (mOsm/L). Osmolalidad: por kg de agua. En el plasma son casi iguales. [g]',
+'Osmolaridad plasmática normal: 285 a 295 mOsm/L. [m:PDF FACMED]',
+'Fórmula completa (osmolaridad plasmática): 2 × Na⁺ + glucosa/18 + urea/6, con la urea como en el Costanzo. Ejemplo: Na⁺ 140, glucosa 90, urea 30 → 280 + 5 + 5 = 290 mOsm/L. [m:tu guía Costanzo UCES]',
+'Fórmula sin urea (osmolaridad efectiva o tonicidad): 2 × Na⁺ + glucosa/18. Con el mismo ejemplo: 280 + 5 = 285 mOsm/L. Se saca la urea porque cruza libremente las membranas: no arrastra agua entre el LIC y el LEC (es un osmol ineficaz). Vos recordás que el profesor la cortaba. [g] [c]',
+'El Na⁺ se multiplica por 2 porque va acompañado de sus aniones (Cl⁻ y HCO₃⁻). [m:tu resumen Gemini "Integração"]',
+'El Na⁺ hace casi toda la osmolaridad del LEC; el K⁺ hace la del LIC. [g]',
+'Natremia es concentración: habla del agua (la osmolaridad). El Na⁺ corporal total es cantidad: define el volumen del LEC. [m:tu Clase 1]',
+'Volemia es volumen: cuánta sangre circula. Se mide con la clínica (presión, frecuencia, relleno capilar, yugulares, diuresis), no con la natremia. [g]',
+'Por eso se puede tener natremia baja con volumen alto (insuficiencia cardíaca: mucho Na⁺ total, pero más agua todavía) o natremia normal con volumen bajo (deshidratación isotónica). [m:tu resumen Gemini "Integração"] [g]',
+'Osmolaridad alta → osmorreceptores del hipotálamo → ADH (acuaporina 2 en el túbulo colector) y sed: se retiene agua y baja la natremia. [m:PDF FACMED]',
+'Volumen bajo → barorreceptores y aparato yuxtaglomerular → SRAA (la aldosterona retiene Na⁺ y agua) y ADH. [m:PDF FACMED]',
+'SIHAD: exceso de ADH → retiene agua libre → hiponatremia con orina concentrada y volemia casi normal. [g]'],
+tables:[{h:'La fórmula de dos maneras',cols:['Cuál','Fórmula','Con Na⁺ 140, glucosa 90, urea 30','Para qué sirve'],rows:[['Completa (osmolaridad plasmática)','2 × Na⁺ + glucosa/18 + urea/6','280 + 5 + 5 = 290 mOsm/L','la que se mide en el laboratorio; normal 285 a 295'],['Sin urea (osmolaridad efectiva o tonicidad)','2 × Na⁺ + glucosa/18','280 + 5 = 285 mOsm/L','la que mueve agua entre LIC y LEC']],note:'La completa, con urea/6, sale de tu guía Costanzo UCES <span class="tag m">tu material</span>. La versión sin urea no está en tu material: es conocimiento general <span class="tag g">conocimiento general</span>; confirmá con el profesor cuál pide en el final <span class="tag c">confirmar con el profesor</span>.'},{h:'Natremia vs volemia',cols:['','Qué mide','Normal','Qué la cambia'],rows:[['Natremia','concentración de Na⁺ en plasma: refleja el agua','135 a 145 mEq/L','el agua (ADH, sed)'],['Na⁺ corporal total','cantidad de Na⁺: define el volumen del LEC','—','aldosterona, ingesta, riñón'],['Volemia','volumen de sangre circulante','~5 L (7 a 8% del peso)','Na⁺ total, hemorragias, pérdidas']],note:'Natremia: conocimiento general. Volemia: tu guía Costanzo UCES.'},
+{h:'Natremia combinada con volemia',cols:['Natremia','Hipovolemia','Euvolemia','Hipervolemia'],rows:[['Baja (hiponatremia)','diuréticos, vómitos o diarrea repuestos con agua, insuficiencia suprarrenal','SIHAD','insuficiencia cardíaca, cirrosis, síndrome nefrótico'],['Alta (hipernatremia)','sudor, diarrea, diuresis osmótica sin tomar agua','diabetes insípida','NaCl hipertónico, exceso de aldosterona']],note:'Conocimiento general. <span class="tag c">confirmar con el profesor</span>'}],
+killers:[['Clase 4','Calcular la osmolaridad plasmática.','2 × Na⁺ + glucosa/18 + urea/6. Normal 285 a 295 mOsm/L. Con Na⁺ 140, glucosa 90 y urea 30: 290.'],
+['Clase 4','Natremia (osmolaridad) vs Na⁺ corporal total (volumen).','La natremia es una concentración y depende del agua: sube si falta agua, baja si sobra. El Na⁺ total es una cantidad y define el volumen del LEC: más Na⁺ total, más volumen (edema); menos, deshidratación. Se puede tener natremia normal con el volumen bajo (deshidratación isotónica).']],
+src:'PDF de FACMED, tu Clase 1, tu resumen de Gemini "Integração e Equilíbrio Hídrico" y el cronograma (clase 4: Costanzo cap. 1 y cap. 6 hasta SIHAD).'},
+
+{id:'osmo',c:'#2a7fa8',n:'4 · Ósmosis',chip:'4 Ósmosis',sub:'Tu lista: Balance interno, tema 4 · movimiento del agua, presión osmótica y tonicidad',fig:'osmo',
+ideas:['Ósmosis: el agua pasa por una membrana semipermeable desde donde hay menos partículas (menor osmolaridad) hacia donde hay más. [g]',
+'El agua cruza libre entre LIC y LEC hasta igualar las osmolaridades; los solutos casi no cruzan la membrana celular. [m:PDF FACMED]',
+'Presión osmótica: la presión que habría que hacer para frenar la ósmosis. Van’t Hoff: π = g · C · σ · RT. Más partículas, más presión osmótica. [g]',
+'Coeficiente de reflexión (σ): de 0 a 1. σ = 1 si el soluto no cruza la membrana (hace ósmosis eficaz, como el Na⁺ o la albúmina en el capilar); σ = 0 si cruza libre (como la urea en la membrana celular). [g]',
+'Osmolaridad efectiva o tonicidad: solo cuentan los solutos que no cruzan. La urea sube la osmolaridad, pero no mueve agua entre LIC y LEC. [g]',
+'Isoosmótica no siempre es isotónica: la glucosa al 5% entra con 278 mOsm/L, pero la célula la usa y queda agua libre: se comporta como hipotónica. [g] [c]',
+'Glóbulo rojo en solución hipotónica (agua destilada): entra agua, se hincha y puede romperse (hemólisis). En isotónica (NaCl 0,9%, 308 mOsm/L): no cambia. En hipertónica (NaCl 3%): sale agua y se arruga (crenación). [m:PDF FACMED, tabla 2] [g]',
+'Presión oncótica (coloidosmótica): la presión osmótica de las proteínas del plasma, sobre todo la albúmina, ~25 mmHg. Es la que sostiene el agua dentro del capilar (Starling, tema 6). [m:tu guía Costanzo UCES]'],
+tables:[{h:'Soluciones y qué le pasa a la célula',cols:['Solución','Osmolaridad','Tonicidad','La célula'],rows:[['Agua destilada','0','hipotónica','se hincha, hemólisis'],['NaCl 0,45%','154 mOsm/L','hipotónica','se hincha'],['NaCl 0,9% (fisiológica)','308 mOsm/L','isotónica','no cambia'],['Glucosa 5%','278 mOsm/L','isoosmótica, pero actúa como hipotónica','se hincha cuando se usa la glucosa'],['NaCl 3%','1026 mOsm/L','hipertónica','se arruga (crenación)']],note:'El 0,9% (308) sale de la tabla 2 de tu PDF de FACMED; lo demás es conocimiento general.'}],
+killers:[],
+prac:[['¿Hacia dónde va el agua en la ósmosis?','Hacia el lado con más partículas (mayor osmolaridad), hasta igualar.'],['¿Por qué la urea no deshidrata la célula?','Porque cruza la membrana (σ ≈ 0): sube la osmolaridad, pero no la tonicidad.']],
+src:'PDF de FACMED (el agua cruza libre; NaCl 0,9% = 308 mOsm/L), tu guía Costanzo UCES (presión oncótica ~25 mmHg) y conocimiento general (Costanzo cap. 1: ósmosis, presión osmótica y coeficiente de reflexión). En tu cronograma la ósmosis entra en la clase 4.'},
+
+{id:'desh',c:'#8a5a12',n:'5 · Deshidratación',chip:'5 Deshidratación',sub:'Tu lista: Balance interno, tema 5 · los tres tipos, causas, clínica y sobrehidratación',fig:'desh',
+ideas:['Deshidratación: se pierde más agua (y sal) de la que entra. Se clasifica por la tonicidad, o sea por la natremia: isotónica, hipertónica e hipotónica. [m:PDF FACMED]',
+'Isotónica (Na⁺ 130 a 150 según tu PDF): se pierden agua y Na⁺ en la misma proporción. Baja el LEC, el LIC queda igual (no cambia la osmolaridad, el agua no se mueve). Causas: diarrea, vómitos, hemorragia, quemaduras. [m:PDF FACMED] [m:tu resumen Gemini "Integração"]',
+'Hipertónica (Na⁺ &gt;150): se pierde más agua que Na⁺. Sube la osmolaridad del LEC y sale agua de la célula: bajan LEC y LIC. Causas: sudor, fiebre, no tomar agua, diabetes insípida, diuresis osmótica. [m:PDF FACMED] [m:tu resumen Gemini "Integração"]',
+'Hipotónica (Na⁺ &lt;130): se pierde más Na⁺ que agua (o se repone solo con agua). Baja la osmolaridad del LEC y entra agua a la célula: el LEC baja mucho y el LIC aumenta. Causas: diuréticos, insuficiencia suprarrenal, pérdidas repuestas con agua sola. [m:PDF FACMED] [m:tu resumen Gemini "Integração"]',
+'Si se pierde 1 L de agua pura, ~670 ml salen del LIC y solo ~80 ml del intravascular: por eso la pérdida de agua pura casi no baja la presión. [m:PDF FACMED]',
+'Clínica general: sed, mucosas secas, pliegue positivo, taquicardia, hipotensión, oliguria con orina concentrada, pérdida de peso. [m:tu Clase 1] [g]',
+'La hipotónica da más hipotensión (el LEC baja más) y síntomas neurológicos por edema cerebral (cefalea, confusión, convulsiones). La hipertónica da mucha sed, fiebre y confusión porque la neurona se deshidrata. [g] [c]',
+'Caso de tu clase 1: mujer de 45 años, 56 kg, diarrea de 2 días, pliegue positivo, boca seca, FC 106, TA 90/60 → deshidratación isotónica con orina poca y concentrada. [m:tu Clase 1]',
+'Lo contrario, sobrehidratación: isotónica (mucha solución fisiológica: sube el LEC, LIC igual), hipotónica (agua o SIHAD: suben LEC y LIC), hipertónica (NaCl hipertónico: sube el LEC, baja el LIC). [g]'],
+tables:[{h:'Tipos de deshidratación según la tonicidad',cols:['Tipo','Na⁺','LEC','LIC','Qué pasa','Causas'],rows:[['Isotónica','130 a 150 mEq/L','disminuido','mantenido','pierde agua y Na⁺ en la misma proporción','diarrea, vómitos, hemorragia'],['Hipertónica','&gt;150 mEq/L','disminuido','disminuido','pierde más agua que Na⁺; el agua sale de la célula','sudor, fiebre, diabetes insípida'],['Hipotónica','&lt;130 mEq/L','muy disminuido','aumentado','pierde más Na⁺ que agua; el agua entra a la célula','diuréticos, insuficiencia suprarrenal']],note:'Tabla del PDF de FACMED (cuadro 2); las causas, de tu resumen de Gemini. Ese PDF usa 130 a 150 como isotónica; el rango normal de laboratorio es 135 a 145. Tu resumen de Gemini clasifica por osmolaridad (285 a 295). <span class="tag c">confirmar con el profesor</span>'}],
+killers:[['Clase 4','Tipos de deshidratación según la tonicidad (hiper, iso, hipo).','Isotónica: Na⁺ normal, baja el LEC, LIC igual. Hipertónica: Na⁺ &gt;150, bajan LEC y LIC (el agua sale de la célula). Hipotónica: Na⁺ &lt;130, el LEC baja mucho y el LIC aumenta (el agua entra a la célula).']],
+src:'PDF de FACMED, tu Clase 1, tu resumen de Gemini "Integração e Equilíbrio Hídrico" (causas) y el cronograma (clase 4).'},
+
+{id:'sta',c:'#3b4fb0',n:'6 · Ley de Starling',chip:'6 Starling',sub:'Tu lista: Balance interno, tema 6 · fuerzas del capilar, filtración, reabsorción y edema',fig:'sta',
+ideas:['Starling: Jv = Kf [(Pc − Pi) − σ (πc − πi)]. Jv es el agua que sale (+) o entra (−) al capilar. [g]',
+'Pc, presión hidrostática del capilar: empuja el agua hacia afuera. πc, presión oncótica del plasma (proteínas, sobre todo albúmina): la sostiene adentro. Las dos del intersticio (Pi y πi) suelen ser casi cero. [m:tu resumen Gemini "Integração"]',
+'En el extremo arterial gana la presión hidrostática y filtra; en el venoso gana la oncótica y reabsorbe; lo que sobra vuelve por la linfa. [g]',
+'Albúmina normal 3,5 a 5 g/dL: la hace el hígado y da la presión oncótica (~25 mmHg). [m:tu guía Costanzo UCES]',
+'Kf: cuánto deja pasar la pared (área y permeabilidad). σ: cuánto refleja las proteínas (1 = no pasan). [g]',
+'Edema: sube la Pc (insuficiencia cardíaca, retención de Na⁺, trombosis venosa), baja la πc (hipoalbuminemia: cirrosis, síndrome nefrótico, desnutrición), sube el Kf (inflamación, quemaduras, sepsis) o se bloquea la linfa. [g]'],
+tables:[{h:'Fuerzas de Starling, valores típicos de libro',cols:['Fuerza','Valor','Empuja el agua'],rows:[['Pc, presión hidrostática capilar','35 → 15 mmHg','hacia afuera'],['πc, presión oncótica capilar','~25 mmHg','hacia adentro'],['Pi, hidrostática intersticial','~0 mmHg','hacia adentro si es positiva'],['πi, oncótica intersticial','~3 mmHg','hacia afuera']],note:'Conocimiento general: los números cambian un poco entre libros; lo que se toma es la dirección de cada fuerza. La πc de 25 mmHg coincide con tu guía Costanzo UCES.'}],
+killers:[['Clase 3','Dibujar el equilibrio de Starling.','Capilar con el extremo arterial a la izquierda (Pc ~35 mmHg mayor que πc ~25: filtra) y el venoso a la derecha (Pc ~15 menor que πc: reabsorbe). La diferencia (lo filtrado de más) vuelve por los linfáticos.']],
+src:'Tu resumen de Gemini "Integração e Equilíbrio Hídrico", tu guía Costanzo UCES (albúmina y presión oncótica) y el cronograma (clase 3: Costanzo cap. 1 y 4).'},
+
+{id:'do2',c:'#c62f3a',n:'7 · DO₂ (aporte de O₂)',chip:'7 DO₂',sub:'Tu lista: Balance interno, tema 7 · DO₂ = GC × CaO₂, relación con el VO₂ y la perfusión',fig:'do2',
+ideas:['DO₂ (delivery de O₂): el O₂ que llega a los tejidos por minuto. DO₂ = GC × CaO₂. Para un buen DO₂ tienen que funcionar corazón, pulmón y hemoglobina. [m:tu apunte Balance energético]',
+'GC = VS × FC ≈ 5 L/min. En tu apunte quedó escrito "GC = Vs + Fc": es una multiplicación. [m:tu apunte] [g]',
+'CaO₂ = 1,34 × Hb × SaO₂ + 0,003 × PaO₂ ≈ 20 ml O₂/dL. Con Hb 15 y SaO₂ 98%: 19,7 + 0,3 = 20. [m:tu guía Costanzo UCES]',
+'DO₂ ≈ 5 L/min × 200 ml/L ≈ 1000 ml/min: unas 4 veces el VO₂ ("el delivery es 4 veces el gasto"). La extracción (VO₂/DO₂) es ~25%. [m:tu apunte]',
+'Si sube el consumo, tiene que subir el delivery: si el GC aumentó es porque aumentó el consumo. [m:tu apunte]',
+'Mientras el DO₂ está por encima del DO₂ crítico, el VO₂ no cambia porque sube la extracción. Por debajo, el VO₂ cae junto con el DO₂: anaerobiosis, lactato y acidosis (shock). [m:tu resumen Gemini "Integração"] [g]',
+'DO₂ y perfusión periférica: si el DO₂ no alcanza aparecen relleno capilar lento (&gt;2 s), piel fría y pálida, oliguria, confusión, taquicardia y lactato alto. [g]',
+'El DO₂ baja si baja el GC (hemorragia, insuficiencia cardíaca), la SaO₂ (hipoxemia) o la Hb (anemia, tema 9). [g]'],
+tables:[{h:'Valores de referencia',cols:['Variable','Valor'],rows:[['DO₂','≈ 1000 ml/min'],['GC','≈ 5 L/min'],['CaO₂','≈ 20 ml O₂/dL'],['VO₂ en reposo','≈ 250 a 300 ml/min'],['Extracción de O₂','≈ 25%'],['SaO₂','95 a 100%']],note:'Tu apunte da VO₂ 300 ml/min y GC 5 L/min; CaO₂ de tu guía Costanzo UCES; lo demás es conocimiento general.'}],
+killers:[['Clase 7','Relación VO₂/DO₂.','El DO₂ es ~4 veces el VO₂. Por encima del DO₂ crítico, el VO₂ es independiente (sube la extracción); por debajo, el VO₂ cae con el DO₂ y aparece lactato.'],
+['Clase 7','Relación DO₂ y perfusión periférica.','Perfusión = cómo llega el DO₂ a los tejidos. Con DO₂ bajo: relleno capilar lento, piel fría, oliguria, confusión, lactato alto.']],
+src:'Tu apunte "Balance energético", tu guía Costanzo UCES (CaO₂) y el cronograma (clase 7: Costanzo cap. 4, Silverthorn 15).'},
+
+{id:'hb',c:'#a4243b',n:'8 · Hemoglobina',chip:'8 Hemoglobina',sub:'Tu lista: Balance interno, tema 8 · estructura, transporte de O₂, curva de disociación y ciclo',fig:'hb',
+ideas:['La Hb es un tetrámero: 4 cadenas de globina, cada una con un grupo hemo que tiene un Fe²⁺. Cada Hb lleva hasta 4 O₂. [m:tu guía Costanzo UCES]',
+'Tipos en el adulto: HbA (α2β2) 95 a 98%, HbA2 (α2δ2) 1,5 a 3,5%, HbF (α2γ2) &lt;1%. La HbS es la de la anemia falciforme (valina en lugar de ácido glutámico en la cadena β). [m:tu guía Costanzo UCES]',
+'Valores normales: mujer 12 a 16 g/dL, hombre 13 a 18 g/dL. [m:resumen Gemini de anemia] (otros libros dan 13,5 a 17,5 en el hombre [g])',
+'El hierro tiene que estar como Fe²⁺ (ferroso) para llevar O₂. Si se oxida a Fe³⁺ es metahemoglobina y no lleva O₂. [m:tu guía Costanzo UCES]',
+'El O₂ viaja de dos formas: unido a la Hb (casi todo; 1,34 ml O₂ por g de Hb) y disuelto (0,003 ml/dL por mmHg: solo 0,3 ml/dL con PaO₂ 100). [m:tu guía Costanzo UCES]',
+'CaO₂ = 1,34 × Hb × SaO₂ + 0,003 × PaO₂ ≈ 20 ml O₂/dL. Si la Hb baja a la mitad, el CaO₂ baja casi a la mitad aunque la PaO₂ y la SaO₂ sean normales. [m:tu guía Costanzo UCES]',
+'Curva de disociación: tiene forma de S (sigmoidea) por la cooperatividad (cuando se une un O₂ es más fácil unir el siguiente). P50 = la PO₂ con la que la Hb está saturada al 50%: ~27 mmHg. [m:tu guía Costanzo UCES]',
+'Desvío a la derecha (la Hb suelta más O₂, sube la P50): ↑ H⁺ (acidosis), ↑ PCO₂ (efecto Bohr), ↑ temperatura, ↑ 2,3-BPG (altura, anemia). [m:tu guía Costanzo UCES]',
+'Desvío a la izquierda (la Hb retiene el O₂, baja la P50): alcalosis, ↓ PCO₂, frío, ↓ 2,3-BPG, HbF y CO. [m:tu guía Costanzo UCES]',
+'El glóbulo rojo no tiene núcleo ni mitocondrias: vive de la glucólisis (2 ATP). De esa vía sale el 2,3-BPG. Vive ~120 días. [m:tu guía Costanzo UCES]',
+'CO: se une a la Hb 250 veces más que el O₂; la PaO₂ queda normal y el oxímetro marca bien, pero el CaO₂ cae y la curva se va a la izquierda. [m:tu guía Costanzo UCES]',
+'Cuando el glóbulo rojo muere (baño y bazo), la Hb se separa en globina (aminoácidos), hierro (vuelve con la transferrina) y hemo → biliverdina → bilirrubina indirecta → el hígado la conjuga (directa) → bilis. [m:tu guía Costanzo UCES] [m:resumen Gemini de anemia]',
+'Producción: si baja el O₂ en el riñón, las células peritubulares hacen EPO (~90% renal), que estimula la médula a fabricar glóbulos rojos. [m:tu guía Costanzo UCES] [m:resumen Gemini de anemia]'],
+tables:[{h:'Valores para memorizar',cols:['Dato','Valor'],rows:[['Hb mujer','12 a 16 g/dL'],['Hb hombre','13 a 18 g/dL'],['Hematocrito mujer / hombre','37 a 47% / 42 a 52%'],['O₂ por gramo de Hb','1,34 ml'],['CaO₂','≈ 20 ml O₂/dL'],['P50','~27 mmHg'],['SaO₂ arterial','95 a 100%'],['Vida del glóbulo rojo','~120 días'],['HbA / HbA2 / HbF','95 a 98% / 1,5 a 3,5% / &lt;1%']],note:'Hb: resumen Gemini de tu carpeta (conferir con el Guyton). El resto: tu guía Costanzo UCES.'}],
+killers:[],
+prac:[['¿Qué le pasa a la curva de la Hb en la anemia y para qué sirve?','Sube el 2,3-BPG y la curva se va a la derecha: la Hb suelta más fácil el poco O₂ que lleva a los tejidos.'],['Paciente con CO: PaO₂ 100 mmHg y oxímetro 100%. ¿Está bien oxigenado?','No: la Hb está ocupada por CO, el CaO₂ cae y la curva se va a la izquierda (no suelta el O₂).']],
+src:'Tu "Guia Completo de Fisiologia - Costanzo (UCES)" (módulo 1 y transporte de gases) y tu resumen de Gemini "Fisiologia da Anemia" en Material final. Tu apunte "Balance energético" dejaba pendiente hemoglobina y anemia: está acá.'},
+
+{id:'ane',c:'#8e3b6e',n:'9 · Anemia',chip:'9 Anemia',sub:'Tu lista: Balance interno, tema 9 · definición, índices, tipos y la relación con el DO₂',fig:'ane',
+ideas:['Anemia: baja la Hb (o la masa de glóbulos rojos) y con eso la capacidad de llevar O₂: hipoxia de los tejidos. Corte: Hb &lt;13 g/dL en el hombre y &lt;12 g/dL en la mujer. [m:tu guía Costanzo UCES] [m:resumen Gemini de anemia]',
+'Anemia y DO₂: DO₂ = GC × CaO₂ y el CaO₂ depende de la Hb. Si la Hb baja, baja el CaO₂ y el DO₂, aunque la PaO₂ y la SaO₂ sean normales (el pulmón anda bien). [m:tu guía Costanzo UCES] [g]',
+'Compensaciones: sube el GC (taquicardia; la sangre es menos viscosa, vuelve más rápido y puede haber soplos), sube la extracción de O₂, sube el 2,3-BPG (curva a la derecha) y el riñón hace más EPO. [m:resumen Gemini de anemia] [m:tu guía Costanzo UCES]',
+'Índices: VCM (tamaño) 80 a 100 fL; HCM (color) 27 a 33 pg; CHCM 32 a 36 g/dL; RDW (si los glóbulos son de tamaños distintos) 11,5 a 14,5%; reticulocitos 0,5 a 2%. [m:tu guía Costanzo UCES] [m:resumen Gemini de anemia]',
+'Por tamaño (VCM): microcítica &lt;80 (ferropénica, talasemia, enfermedad crónica, sideroblástica); normocítica 80 a 100 (hemorragia aguda, hemolíticas, aplásica, enfermedad crónica); macrocítica &gt;100 (megaloblástica por B12 o folato; alcohol, hígado, hipotiroidismo). [m:tu guía Costanzo UCES]',
+'Por mecanismo: regenerativa (la médula responde, reticulocitos altos, IPR ≥2): hemorragia aguda y hemólisis. No regenerativa (reticulocitos bajos, IPR &lt;2): falta materia prima (hierro, B12, folato), falta EPO (riñón) o falla la médula (aplásica). [m:tu guía Costanzo UCES] [m:resumen Gemini de anemia]',
+'Ferropénica (la más común): sangrado crónico (menstruación, digestivo) o falta de ingesta. Microcítica e hipocrómica, RDW alto, ferritina baja (&lt;15 ng/mL), hierro bajo, transferrina (TIBC) alta. [m:tu guía Costanzo UCES] [m:resumen Gemini de anemia]',
+'Megaloblástica (B12 o folato): falla la síntesis de ADN, la célula crece pero no se divide: macrocitos y neutrófilos hipersegmentados. Solo la falta de B12 da síntomas neurológicos (sube el ácido metilmalónico). La B12 necesita el factor intrínseco del estómago. [m:resumen Gemini de anemia] [m:tu guía Costanzo UCES]',
+'Enfermedad crónica (inflamación): la IL-6 sube la hepcidina, que bloquea la ferroportina y deja el hierro atrapado. Ferritina normal o alta, hierro bajo, TIBC baja. [m:tu guía Costanzo UCES]',
+'Hemolítica: los glóbulos rojos se destruyen antes de tiempo. Reticulocitos altos, bilirrubina indirecta alta (ictericia), haptoglobina baja, LDH alta. Ejemplos: esferocitosis, falciforme, déficit de G6PD, autoinmune. [m:tu guía Costanzo UCES] [m:resumen Gemini de anemia]',
+'Talasemia: falta una cadena de globina (α o β). Microcítica, VCM muy bajo con glóbulos rojos normales o altos, ferritina normal, RDW normal; en la β-talasemia la HbA2 sube (&gt;3,5%). No dar hierro. [m:resumen Gemini de anemia] [m:tu guía Costanzo UCES]',
+'Aplásica: falla la médula (fármacos, radiación, autoinmune): pancitopenia y reticulocitos muy bajos. [m:tu guía Costanzo UCES]',
+'Hemorragia aguda: al principio los índices son normales (se pierde sangre entera); el plasma se repone en 1 a 3 días y la Hb baja; la médula tarda; a las 48 a 72 h suben los reticulocitos. [m:tu guía Costanzo UCES] [m:resumen Gemini de anemia]',
+'Tu tabla de Drive "Tabla de Anemias: Diagnóstico Diferencial" tiene algunas columnas corridas (por ejemplo, en la ferropénica dice hierro sérico ↑ y transferrina ↓, y es al revés). Acá usé tu guía y tu resumen de Gemini. [c]'],
+tables:[{h:'Tipos de anemia: qué cambia en el laboratorio',cols:['Tipo','VCM','Reticulocitos','Ferritina','Hierro / TIBC','Pista'],rows:[['Ferropénica','↓','↓','↓','↓ / ↑','RDW ↑, sangrado crónico'],['Enfermedad crónica','normal o ↓','↓','normal o ↑','↓ / ↓','hepcidina ↑, inflamación'],['Talasemia','↓↓','normal o ↑','normal o ↑','normal','glóbulos rojos normales o ↑, HbA2 ↑'],['Megaloblástica','↑↑','↓','normal','normal','B12 o folato ↓, neutrófilos hipersegmentados'],['Hemolítica','normal','↑↑','normal o ↑','normal','bilirrubina indirecta ↑, haptoglobina ↓'],['Aplásica','normal','↓↓','normal o ↑','normal','pancitopenia'],['Hemorragia aguda','normal','↑ a las 48 a 72 h','normal','normal','al principio la Hb puede estar normal']],note:'Armada con tu guía Costanzo UCES y tu resumen de Gemini de anemia (material hecho con IA: conferí con el Guyton y el profesor).'},
+{h:'Valores normales de anemia',cols:['Dato','Valor'],rows:[['Hb mujer / hombre','12 a 16 / 13 a 18 g/dL'],['VCM','80 a 100 fL'],['HCM','27 a 33 pg'],['CHCM','32 a 36 g/dL'],['RDW','11,5 a 14,5%'],['Reticulocitos','0,5 a 2%'],['Ferritina','15 a 300 ng/mL'],['Hierro sérico','60 a 170 µg/dL'],['Saturación de transferrina','20 a 50%'],['B12 / folato','200 a 900 pg/mL / 3 a 17 ng/mL'],['Bilirrubina total / indirecta','hasta 1,2 / hasta 0,8 mg/dL']],note:'De tu resumen de Gemini (salvo CHCM, de tu guía; tu guía da HCM hasta 33 y Gemini hasta 32). Cada laboratorio cambia un poco.'}],
+killers:[],
+prac:[['Hb 8,8; VCM 71; RDW 18,5; reticulocitos 1%; ferritina 6. ¿Qué anemia y es regenerativa?','Ferropénica (micro e hipocrómica, ferritina muy baja, RDW alto), no regenerativa (IPR ≈ 0,4). Es el caso de tu guía.'],['VCM 115 con parestesias y glositis en un paciente con gastritis crónica.','Megaloblástica por falta de B12 (falta factor intrínseco): da síntomas neurológicos, el folato no.'],['VCM 68 con ferritina normal y glóbulos rojos altos.','Pensar en talasemia menor (pedir electroforesis: HbA2 &gt;3,5%). No dar hierro.'],['¿Por qué un anémico tiene taquicardia?','Para subir el GC y sostener el DO₂ con un CaO₂ bajo; además la sangre es menos viscosa.']],
+src:'Tu "Guia Completo de Fisiologia - Costanzo (UCES)" (módulo 1: clasificación, índices, IPR y caso clínico), tu resumen de Gemini "Fisiologia da Anemia" (casos, valores y compensaciones; es material de IA, no el libro) y tu tabla "Tabla de Anemias" (revisala). Conferí con el Guyton (cap. de hemáticas, anemia y policitemia) y con el profesor.'},
+
+{id:'conv',c:'#5a4fa8',n:'10 · Flujo convectivo',chip:'10 Convectivo',sub:'Tu lista: Balance interno, tema 10 · flujo por diferencia de presión, Poiseuille, viscosidad',fig:'conv',
+ideas:['Flujo convectivo (masivo): lo mueve una diferencia de presión y lleva todo junto (agua, solutos, células) en distancias largas: la sangre en los vasos y el aire en la vía aérea. [m:tu resumen Gemini "Integração"]',
+'Q = ΔP / R: el flujo es la diferencia de presión dividida la resistencia. En la circulación: GC = (PAM − PVC) / RVS. [g]',
+'Poiseuille: R = 8 η L / π r⁴, o sea Q = ΔP · π r⁴ / (8 η L). El radio manda a la cuarta potencia: si el radio baja a la mitad, el flujo cae a 1/16. [g]',
+'Más viscosidad (η), más resistencia y menos flujo. La viscosidad de la sangre depende sobre todo del hematocrito: en la anemia la sangre es menos viscosa y circula más rápido; en la policitemia, al revés. [m:tu guía Costanzo UCES] [m:resumen Gemini de anemia]',
+'Flujo laminar (en capas, silencioso) vs turbulento (remolinos, hace ruido: soplos). Número de Reynolds = ρ · D · v / η: &lt;2000 laminar, &gt;3000 turbulento. La anemia baja la viscosidad y sube la velocidad, y por eso puede dar soplos funcionales. [m:tu guía Costanzo UCES]',
+'Resistencias en serie se suman; en paralelo, se suma la inversa (por eso los órganos en paralelo bajan la resistencia total). [g]',
+'El convectivo lleva el O₂ y los nutrientes cerca de la célula; el último tramo (capilar → célula) lo hace la difusión (Fick, tema 11). [g]'],
+killers:[['Clase 3','Flujo convectivo vs difusivo, y las leyes de cada uno.','Convectivo: por diferencia de presión, en bloque, distancias largas (circulación, ventilación); Poiseuille Q = ΔP·πr⁴/8ηL. Difusivo: por diferencia de concentración, molécula a molécula, distancias cortas; Fick J = D·A·ΔC/Δx.']],
+src:'Tu resumen de Gemini "Integração e Equilíbrio Hídrico", tu archivo FISIOLOGIA.docx (flujos), tu guía Costanzo UCES (Reynolds y anemia) y el cronograma (clase 3: Costanzo cap. 1 y 4).'},
+
+{id:'fick',c:'#2f7d4f',n:'11 · Ley de Fick',chip:'11 Fick',sub:'Tu lista: Balance interno, tema 11 · difusión por diferencia de concentración',fig:'fick',
+ideas:['Flujo difusivo: lo mueve una diferencia de concentración; las moléculas van de donde hay más a donde hay menos, una por una. Sirve en distancias cortas (membranas, alvéolo y capilar). [m:tu resumen Gemini "Integração"]',
+'Ley de Fick: J = D · A · ΔC / Δx. J: cuánto pasa por unidad de tiempo; D: coeficiente de difusión (tamaño de la molécula, liposolubilidad, temperatura); A: área; ΔC: diferencia de concentración (en gases, de presión parcial); Δx: espesor de la membrana. [g]',
+'Difunde más si: aumenta el área, aumenta la diferencia de concentración o se adelgaza la membrana. Difunde menos si: se engrosa (fibrosis, edema pulmonar) o se pierde área (enfisema, neumonectomía). [g]',
+'El tiempo de difusión crece con el cuadrado de la distancia: por eso la difusión sirve para micrómetros y no para centímetros. Para las distancias largas está el convectivo (tema 10). [g]',
+'En el pulmón: el O₂ pasa del alvéolo (PO₂ ~100 mmHg) a la sangre venosa (PO₂ ~40 mmHg) por la membrana alvéolo-capilar, que es muy fina y tiene un área enorme. [g]',
+'Los gases liposolubles (O₂, CO₂) cruzan las membranas por difusión simple. El CO₂ difunde unas 20 veces más rápido que el O₂ porque es mucho más soluble. [g]',
+'Difusión facilitada (con transportador, como la glucosa por GLUT): también va a favor del gradiente, pero se satura. No gasta ATP. [g]',
+'El CO es un gas que se usa para medir la difusión del pulmón: se une tan fuerte a la Hb que su presión en el plasma no sube y el gradiente se mantiene. [m:tu guía Costanzo UCES]'],
+killers:[],
+prac:[['Fibrosis pulmonar: ¿qué término de Fick cambia?','Aumenta el espesor (Δx): baja la difusión.'],['Enfisema: ¿qué término de Fick cambia?','Disminuye el área (A): baja la difusión.']],
+src:'Tu resumen de Gemini "Integração e Equilíbrio Hídrico", tu archivo FISIOLOGIA.docx (flujos), tu guía Costanzo UCES (difusión del CO) y conocimiento general (Costanzo cap. 1 y 5). En tu cronograma es parte del killer de la clase 3.'}
+];
+
+const Q = [
+['lic','Agua corporal total en un hombre adulto:',['~60% del peso','~40% del peso','~20% del peso','~80% del peso'],'Regla 60-40-20.'],
+['lic','En la mujer el ACT es ~50% del peso porque:',['Tiene más grasa, que tiene poca agua','Tiene más músculo','Toma menos agua','Tiene más LIC'],'PDF de FACMED.'],
+['lic','LIC en un hombre de 70 kg:',['~28 L (40% del peso)','~14 L','~42 L','~3,5 L'],'2/3 del ACT.'],
+['lic','Ion principal del LIC:',['K⁺ (~120 mEq/L)','Na⁺','Cl⁻','HCO₃⁻'],'Costanzo tabla 1-1.'],
+['lic','Na⁺ en el LIC:',['~14 mEq/L','~140 mEq/L','~4 mEq/L','~120 mEq/L'],'Costanzo tabla 1-1: 140 afuera, 14 adentro.'],
+['lic','K⁺ en el LIC:',['~120 mEq/L','~4 mEq/L','~14 mEq/L','~140 mEq/L'],'Costanzo tabla 1-1: 4 afuera, 120 adentro.'],
+['lic','Cl⁻ en el LIC:',['~10 mEq/L','~105 mEq/L','~24 mEq/L','~140 mEq/L'],'Costanzo tabla 1-1.'],
+['lic','HCO₃⁻ en el LIC:',['~10 mEq/L','~24 mEq/L','~105 mEq/L','~40 mEq/L'],'Costanzo tabla 1-1.'],
+['lic','Ca²⁺ libre en el LIC:',['~0,0001 mmol/L (casi nada)','~2,5 mEq/L','~10 mg/dL','~120 mEq/L'],'El Ca²⁺ es unas 10.000 veces más bajo adentro.'],
+['lic','¿Cuál de estos predomina dentro de la célula?',['Mg²⁺ y fosfatos','Na⁺ y Cl⁻','HCO₃⁻ y Cl⁻','Ca²⁺ libre'],'PDF de FACMED.'],
+['lic','pH intracelular aproximado:',['~7,1','~7,4','~6,1','~7,8'],'Costanzo tabla 1-1.'],
+['lic','Osmolaridad del LIC comparada con la del LEC:',['Igual, ~290 mOsm/L','Mucho mayor','Mucho menor','La mitad'],'El agua iguala las osmolaridades.'],
+['lic','La bomba Na⁺/K⁺ ATPasa por cada ATP:',['Saca 3 Na⁺ y mete 2 K⁺','Saca 2 Na⁺ y mete 3 K⁺','Mete 3 Na⁺ y saca 2 K⁺','Saca 1 Na⁺ y mete 1 K⁺'],'Conocimiento general.'],
+['lic','Sin O₂ falla la bomba Na⁺/K⁺. La célula:',['Se hincha: entra Na⁺ y agua','Se arruga','No cambia','Pierde Na⁺'],'Conocimiento general.'],
+['lec','Plasma en un hombre de 70 kg:',['~3,5 L (5% del peso)','~10,5 L','~14 L','~1 L'],'1/4 del LEC.'],
+['lec','¿Cómo se reparte el LEC?',['3/4 intersticial y 1/4 plasma','Mitad y mitad','1/4 intersticial y 3/4 plasma','2/3 intersticial y 1/3 plasma'],'Regla 60-40-20.'],
+['lec','¿Qué separa el plasma del intersticio?',['La pared capilar: pasa agua e iones, no proteínas','La membrana celular','Nada, son el mismo espacio','La membrana basal del glomérulo'],'PDF de FACMED.'],
+['lec','Ion principal del LEC:',['Na⁺ (~140 mEq/L)','K⁺','Mg²⁺','Fosfato'],'Costanzo tabla 1-1.'],
+['lec','Natremia normal:',['135 a 145 mEq/L','3,5 a 5,0 mEq/L','98 a 106 mEq/L','22 a 26 mEq/L'],'Rango habitual de laboratorio.'],
+['lec','Kalemia normal:',['3,5 a 5,0 mEq/L','135 a 145 mEq/L','8,5 a 10,5 mEq/L','1,7 a 2,4 mEq/L'],'Rango habitual de laboratorio.'],
+['lec','Calcemia total normal:',['8,5 a 10,5 mg/dL','3,5 a 5 mg/dL','1,7 a 2,4 mg/dL','70 a 100 mg/dL'],'Rango habitual de laboratorio.'],
+['lec','Magnesemia normal:',['1,7 a 2,4 mg/dL','8,5 a 10,5 mg/dL','3,5 a 5 mg/dL','22 a 26 mg/dL'],'Rango habitual de laboratorio.'],
+['lec','Cloremia normal:',['98 a 106 mEq/L','135 a 145 mEq/L','22 a 26 mEq/L','3,5 a 5 mEq/L'],'Rango habitual de laboratorio.'],
+['lec','Na⁺ en el LEC (plasma):',['~140 mEq/L','~14 mEq/L','~120 mEq/L','~4 mEq/L'],'Costanzo tabla 1-1.'],
+['lec','K⁺ en el LEC (plasma):',['~4 mEq/L','~120 mEq/L','~14 mEq/L','~40 mEq/L'],'Costanzo tabla 1-1.'],
+['lec','Cl⁻ en el LEC (plasma):',['~105 mEq/L','~10 mEq/L','~24 mEq/L','~140 mEq/L'],'Costanzo tabla 1-1.'],
+['lec','HCO₃⁻ en el LEC (plasma):',['~24 mEq/L','~10 mEq/L','~105 mEq/L','~4 mEq/L'],'Costanzo tabla 1-1.'],
+['lec','Ca²⁺ iónico en el LEC:',['~2,5 mEq/L (1,25 mmol/L)','~0,0001 mmol/L','~24 mEq/L','~14 mEq/L'],'Costanzo tabla 1-1.'],
+['lec','Bicarbonato normal en plasma:',['22 a 26 mEq/L','98 a 106 mEq/L','3,5 a 5 mEq/L','135 a 145 mEq/L'],'Rango habitual de laboratorio.'],
+['lec','Fosfato normal en plasma:',['2,5 a 4,5 mg/dL','8,5 a 10,5 mg/dL','1,7 a 2,4 mg/dL','70 a 100 mg/dL'],'Rango habitual de laboratorio.'],
+['lec','Volemia de un adulto de 70 kg:',['~5 L (7 a 8% del peso)','~14 L','~3,5 L','~42 L'],'Tu guía Costanzo UCES.'],
+['lec','Signo de hipovolemia:',['Taquicardia e hipotensión al pararse','Yugulares ingurgitadas','Edemas en las piernas','Crepitantes en los pulmones'],'Conocimiento general.'],
+['lec','Signo de hipervolemia:',['Yugulares ingurgitadas y edemas','Relleno capilar lento','Hipotensión ortostática','Pliegue positivo'],'Conocimiento general.'],
+['lec','Transcelular (LCR, sinovial, pleural) se cuenta como:',['LEC, 1 a 2 L','LIC','Plasma','No es agua corporal'],'PDF de FACMED.'],
+['osm','Osmolaridad plasmática normal:',['285 a 295 mOsm/L','250 a 260 mOsm/L','310 a 330 mOsm/L','135 a 145 mOsm/L'],'PDF de FACMED.'],
+['osm','Fórmula de la osmolaridad plasmática:',['2 × Na⁺ + glucosa/18 + urea/6','Na⁺ + K⁺ + Cl⁻','2 × K⁺ + urea','Na⁺ − (Cl⁻ + HCO₃⁻)'],'La última es el anión gap.'],
+['osm','Na⁺ 140, glucosa 90 mg/dL, urea 30 mg/dL. Osmolaridad:',['~290 mOsm/L','~150 mOsm/L','~320 mOsm/L','~270 mOsm/L'],'280 + 5 + 5.'],
+['osm','La natremia refleja sobre todo:',['El agua: la osmolaridad','El volumen del LEC','El Na⁺ corporal total','El K⁺ intracelular'],'Tu Clase 1.'],
+['osm','El volumen del LEC depende sobre todo de:',['El Na⁺ corporal total','La natremia','La kalemia','La glucemia'],'Tu Clase 1.'],
+['osm','Plasma hipertónico: ¿qué se activa primero?',['Osmorreceptores del hipotálamo: ADH y sed','Aldosterona','Péptido natriurético','Eritropoyetina'],'PDF de FACMED.'],
+['osm','El SIHAD produce:',['Hiponatremia con orina concentrada','Hipernatremia con orina diluida','Hiperkalemia','Deshidratación hipertónica'],'Conocimiento general (Costanzo cap. 6).'],
+['osm','Insuficiencia cardíaca con hiponatremia. El Na⁺ corporal total está:',['Alto, pero sobra más agua todavía','Bajo','Normal','No se puede saber nada'],'Tu resumen de Gemini: natremia vs Na⁺ total.'],
+['osm','La volemia se evalúa sobre todo con:',['La clínica: presión, FC, relleno capilar, yugulares, diuresis','La natremia','La kalemia','La osmolaridad'],'Conocimiento general.'],
+['osm','SIHAD: natremia y volemia:',['Hiponatremia con volemia casi normal (euvolemia)','Hipernatremia con hipovolemia','Hiponatremia con hipovolemia','Hipernatremia con hipervolemia'],'Conocimiento general.'],
+['osm','Diabetes insípida (falta ADH o no actúa):',['Hipernatremia, orina diluida y mucha','Hiponatremia con orina concentrada','Hiperkalemia','Edemas'],'Conocimiento general.'],
+['osm','Volumen bajo: ¿qué sistema retiene Na⁺?',['SRAA (aldosterona)','Péptido natriurético','Insulina','Eritropoyetina'],'PDF de FACMED.'],
+['osm','¿Por qué el Na⁺ se multiplica por 2 en la fórmula?',['Por sus aniones acompañantes (Cl⁻ y HCO₃⁻)','Porque tiene dos cargas','Porque entra a la célula','Por el K⁺'],'Tu resumen de Gemini.'],
+['osm','Osmolaridad efectiva (tonicidad): ¿qué término de la fórmula se saca?',['La urea (urea/6)','El Na⁺','La glucosa','Ninguno, es la misma fórmula'],'La urea cruza las membranas y no mueve agua.'],
+['osm','Na⁺ 140, glucosa 90 mg/dL, urea 30 mg/dL. Osmolaridad efectiva (sin urea):',['~285 mOsm/L','~290 mOsm/L','~280 mOsm/L','~300 mOsm/L'],'280 + 5 = 285; la urea no entra.'],
+['osm','¿Por qué la urea no cuenta para la tonicidad?',['Cruza libremente las membranas y no arrastra agua','Porque no tiene carga eléctrica','Porque casi no hay urea en el plasma','Porque se mide en mEq/L'],'Es un osmol ineficaz.'],
+['osm','En la fórmula de la osmolaridad, el término de la urea es:',['urea/6','urea/2,8','urea/18','urea × 2'],'Tu guía Costanzo UCES: urea/6.'],
+['osmo','¿Cuál es isotónica?',['Cloruro de sodio 0,9% (308 mOsm/L)','Glucosa 50%','Cloruro de sodio 3%','Agua destilada'],'PDF de FACMED, tabla 2.'],
+['osmo','En la ósmosis el agua va:',['Hacia donde hay más partículas','Hacia donde hay menos partículas','Hacia donde hay más presión hidrostática','No se mueve sin ATP'],'Conocimiento general.'],
+['osmo','Glóbulo rojo en agua destilada:',['Se hincha y puede hacer hemólisis','Se arruga','No cambia','Se divide'],'Solución hipotónica.'],
+['osmo','Glóbulo rojo en NaCl 3%:',['Se arruga (crenación)','Se hincha','No cambia','Hemólisis'],'Solución hipertónica.'],
+['osmo','Un soluto con coeficiente de reflexión σ = 0:',['Cruza libre y no hace ósmosis eficaz','No cruza y arrastra mucha agua','Es una proteína','Es el Na⁺ en la membrana celular'],'Costanzo cap. 1.'],
+['osmo','La urea sube la osmolaridad pero no deshidrata la célula porque:',['Cruza la membrana (no es osmol eficaz)','Es una proteína','Tiene carga negativa','Se elimina por el pulmón'],'Tonicidad.'],
+['osmo','La presión oncótica la hacen sobre todo:',['Las proteínas del plasma (albúmina)','El Na⁺','La glucosa','El K⁺'],'Tu guía Costanzo UCES.'],
+['osmo','Glucosa al 5%, una vez que la célula usa la glucosa, se comporta como:',['Hipotónica (queda agua libre)','Hipertónica','Isotónica para siempre','Coloide'],'Conocimiento general.'],
+['desh','Deshidratación isotónica (el caso de diarrea de tu clase 1):',['Baja el LEC; el LIC se mantiene','Bajan LEC y LIC por igual','Sube el LIC','Sube el LEC'],'PDF de FACMED.'],
+['desh','Deshidratación hipertónica:',['Na⁺ >150 y el LIC disminuye: el agua sale de la célula','Na⁺ <130 y el LIC aumenta','Na⁺ normal y LIC igual','Na⁺ >150 y el LIC aumenta'],'PDF de FACMED.'],
+['desh','Deshidratación hipotónica:',['Na⁺ <130, LEC muy disminuido, LIC aumentado','Na⁺ >150, LIC disminuido','Na⁺ normal, LEC igual','Na⁺ <130, LIC disminuido'],'PDF de FACMED.'],
+['desh','Se pierde 1 L de agua pura. ¿De dónde sale la mayor parte?',['Del LIC (~670 ml)','Del intravascular (~800 ml)','Solo del intersticio','Del transcelular'],'PDF de FACMED.'],
+['desh','Causa típica de deshidratación hipertónica:',['Sudor intenso o diabetes insípida','Diarrea','Diuréticos','Insuficiencia suprarrenal'],'Tu resumen de Gemini.'],
+['desh','Causa típica de deshidratación hipotónica:',['Diuréticos o insuficiencia suprarrenal','Sudor','Diabetes insípida','No tomar agua'],'Tu resumen de Gemini.'],
+['desh','En la deshidratación isotónica el agua de la célula:',['No se mueve: el LIC queda igual','Sale de la célula','Entra a la célula','Se duplica'],'PDF de FACMED.'],
+['desh','¿Qué deshidratación da más hipotensión?',['La hipotónica: el LEC baja mucho','La hipertónica','La isotónica nunca da hipotensión','Ninguna'],'El agua se va a la célula.'],
+['desh','Signos de deshidratación del caso de tu clase 1:',['Pliegue positivo, boca seca, FC 106, TA 90/60','Edemas y crepitantes','Bradicardia e hipertensión','Poliuria con orina diluida'],'Tu Clase 1.'],
+['desh','Mucha solución fisiológica (0,9%) produce:',['Sobrehidratación isotónica: sube el LEC, LIC igual','Sube solo el LIC','Deshidratación hipertónica','Baja el LEC'],'Conocimiento general.'],
+['sta','En el extremo arterial del capilar predomina:',['La filtración: gana la presión hidrostática','La reabsorción','El equilibrio exacto','La secreción'],'Starling.'],
+['sta','La hipoalbuminemia da edema porque:',['Baja la presión oncótica del capilar','Sube la presión hidrostática','Baja la permeabilidad','Aumenta la linfa'],'Starling.'],
+['sta','Insuficiencia cardíaca con edema: ¿qué fuerza cambia?',['Sube la presión hidrostática capilar','Baja la oncótica capilar','Baja el Kf','Sube la linfa'],'Starling.'],
+['sta','En el extremo venoso del capilar predomina:',['La reabsorción: gana la presión oncótica','La filtración','La secreción','No pasa nada'],'Starling.'],
+['sta','Lo que se filtra de más en el capilar vuelve por:',['Los linfáticos','La vena porta','El riñón directamente','No vuelve'],'Starling.'],
+['sta','Quemadura o inflamación dan edema porque sube:',['El Kf (la pared deja pasar más)','La presión oncótica capilar','La albúmina','El σ'],'Starling.'],
+['sta','Presión oncótica del plasma:',['~25 mmHg','~100 mmHg','~5 mmHg','~0 mmHg'],'Tu guía Costanzo UCES.'],
+['sta','Albúmina normal:',['3,5 a 5,0 g/dL','12 a 16 g/dL','6 a 8 mg/dL','0,5 a 1 g/dL'],'Tu guía Costanzo UCES.'],
+['do2','DO₂ se calcula como:',['GC × CaO₂','VO₂ × FC','Hb + SaO₂','GC + VS'],'Tu apunte.'],
+['do2','El gasto cardíaco es:',['VS × FC','VS + FC','FC / VS','TA × FC'],'En tu apunte quedó "+": es multiplicación.'],
+['do2','CaO₂ normal:',['~20 ml O₂/dL','~5 ml O₂/dL','~100 ml O₂/dL','~1 ml O₂/dL'],'1,34 × 15 × 0,98 + 0,003 × 95.'],
+['do2','VO₂ en reposo:',['~250 a 300 ml/min','~5 L/min','~1000 ml/min','~20 ml/min'],'Tu apunte: 300 ml/min.'],
+['do2','En reposo el DO₂ es más o menos:',['4 veces el VO₂ (~1000 ml/min)','Igual al VO₂','La mitad del VO₂','10 veces el GC'],'Tu apunte: "el delivery es 4 veces el gasto".'],
+['do2','Por debajo del DO₂ crítico:',['El VO₂ cae con el DO₂ y aparece lactato','El VO₂ sigue constante','La extracción sube sin límite','Baja el lactato'],'Dependencia del aporte.'],
+['do2','Signo de mala perfusión periférica:',['Relleno capilar lento y piel fría','Piel caliente y rosada','Diuresis aumentada','Lactato bajo'],'Conocimiento general.'],
+['do2','Un paciente con Hb 7 g/dL, SaO₂ 98% y GC normal. Su DO₂:',['Baja, porque baja el CaO₂','Es normal porque la SaO₂ es normal','Sube','No depende de la Hb'],'DO₂ = GC × CaO₂.'],
+['do2','La extracción de O₂ normal es:',['~25%','~75%','~5%','~100%'],'VO₂/DO₂ = 250/1000.'],
+['do2','Para un buen DO₂ tienen que funcionar:',['Corazón, pulmón y hemoglobina','Solo el riñón','Solo el hígado','El páncreas'],'Tu apunte.'],
+['hb','Hemoglobina normal en la mujer adulta:',['12 a 16 g/dL','12 a 16 ml O₂/dL','4 a 6 g/dL','20 a 25 g/dL'],'Tu apunte tiene la unidad cambiada.'],
+['hb','La Hb lleva O₂ solo si el hierro está como:',['Fe²⁺ (ferroso)','Fe³⁺ (férrico)','Fe⁰','Ferritina'],'Tu guía Costanzo UCES.'],
+['hb','ml de O₂ que lleva cada gramo de Hb saturada:',['1,34','0,003','20','4'],'Tu guía Costanzo UCES.'],
+['hb','P50 normal de la Hb:',['~27 mmHg','~50 mmHg','~100 mmHg','~10 mmHg'],'Tu guía Costanzo UCES.'],
+['hb','Desvía la curva de la Hb a la derecha:',['Acidosis, fiebre, más CO₂ y más 2,3-BPG','Alcalosis','Hipotermia','HbF'],'Efecto Bohr.'],
+['hb','Desvía la curva a la izquierda (retiene el O₂):',['CO, HbF, alcalosis y frío','Acidosis','Fiebre','2,3-BPG alto'],'Tu guía Costanzo UCES.'],
+['hb','Hemoglobina del adulto más abundante:',['HbA (α2β2), 95 a 98%','HbA2','HbF','HbS'],'Tu guía Costanzo UCES.'],
+['hb','El O₂ disuelto en plasma con PaO₂ 100 mmHg es:',['~0,3 ml/dL (muy poco)','~20 ml/dL','~1,34 ml/dL','~100 ml/dL'],'0,003 × 100.'],
+['hb','Hemoglobina normal en el hombre adulto:',['13 a 18 g/dL (otros libros 13,5 a 17,5)','8 a 10 g/dL','20 a 25 g/dL','4 a 6 g/dL'],'Resumen de Gemini de anemia.'],
+['hb','La forma de S de la curva se debe a:',['La cooperatividad entre las 4 subunidades','El hierro férrico','La albúmina','El CO₂ disuelto'],'Tu guía Costanzo UCES.'],
+['hb','El glóbulo rojo obtiene ATP por:',['Glucólisis (no tiene mitocondrias)','Fosforilación oxidativa','Beta-oxidación','Cuerpos cetónicos'],'Tu guía Costanzo UCES.'],
+['hb','La bilirrubina que sube cuando se rompen muchos glóbulos rojos es:',['La indirecta (no conjugada)','La directa','La urobilina','Ninguna'],'Catabolismo del hemo.'],
+['hb','¿Dónde se hace casi toda la EPO?',['En el riñón (células peritubulares)','En el hígado','En la médula','En el bazo'],'Tu guía y tu resumen de Gemini.'],
+['ane','Corte de anemia en la mujer adulta:',['Hb <12 g/dL','Hb <15 g/dL','Hb <10 g/dL','Hb <8 g/dL'],'OMS, tu guía.'],
+['ane','Corte de anemia en el hombre adulto:',['Hb <13 g/dL','Hb <12 g/dL','Hb <16 g/dL','Hb <10 g/dL'],'OMS, tu guía.'],
+['ane','VCM normal:',['80 a 100 fL','27 a 33 fL','100 a 120 fL','60 a 80 fL'],'Tu guía Costanzo UCES.'],
+['ane','En la anemia, la PaO₂ y la SaO₂ suelen estar:',['Normales; lo que baja es el CaO₂','Bajas','Altas','En cero'],'El pulmón anda bien.'],
+['ane','Anemia microcítica, RDW alto, ferritina baja:',['Ferropénica','Megaloblástica','Aplásica','Hemolítica'],'Tu guía Costanzo UCES.'],
+['ane','Anemia macrocítica con neutrófilos hipersegmentados:',['Megaloblástica (B12 o folato)','Ferropénica','Talasemia','Hemorragia aguda'],'Tu guía Costanzo UCES.'],
+['ane','¿La falta de qué vitamina da síntomas neurológicos?',['B12','Ácido fólico','Vitamina C','Vitamina K'],'Resumen de Gemini de anemia.'],
+['ane','Reticulocitos altos, bilirrubina indirecta alta y haptoglobina baja:',['Anemia hemolítica','Anemia ferropénica','Anemia aplásica','Anemia megaloblástica'],'Regenerativa.'],
+['ane','Anemia regenerativa significa:',['La médula responde: reticulocitos altos (IPR ≥2)','La médula no produce','Falta hierro','Falta EPO'],'Tu guía Costanzo UCES.'],
+['ane','En la anemia de enfermedad crónica, la ferritina está:',['Normal o alta (el hierro queda atrapado)','Muy baja','En cero','Siempre normal y el hierro alto'],'Hepcidina alta.'],
+['ane','La hepcidina:',['Bloquea la ferroportina y atrapa el hierro','Transporta el hierro en plasma','Guarda el hierro','Hace la EPO'],'Tu guía y tu resumen de Gemini.'],
+['ane','VCM 68, glóbulos rojos altos y ferritina normal: pensar en',['Talasemia menor','Ferropénica','Megaloblástica','Aplásica'],'Resumen de Gemini de anemia.'],
+['ane','Pancitopenia con reticulocitos muy bajos:',['Anemia aplásica','Hemólisis','Hemorragia aguda','Talasemia menor'],'Tu guía Costanzo UCES.'],
+['ane','Compensación de la anemia:',['Sube el GC, la extracción, el 2,3-BPG y la EPO','Baja el GC','La curva se va a la izquierda','Baja la EPO'],'Resumen de Gemini de anemia.'],
+['ane','Ferropénica por menstruación abundante (pérdida crónica). Los reticulocitos están:',['Bajos: falta hierro para fabricar','Muy altos','Normales siempre','No se pueden medir'],'Resumen de Gemini, pregunta 5.'],
+['ane','Hemorragia aguda en las primeras horas: la Hb',['Puede estar normal (se perdió sangre entera)','Cae enseguida a la mitad','Sube','Se vuelve microcítica'],'Tu guía y tu resumen de Gemini.'],
+['conv','El flujo convectivo lo mueve:',['Una diferencia de presión (Q = ΔP/R)','Una diferencia de concentración','La osmolaridad','El voltaje'],'Clase 3.'],
+['conv','Si el radio de un vaso se reduce a la mitad, el flujo (Poiseuille):',['Cae a 1/16','Cae a la mitad','Cae a 1/4','No cambia'],'El radio está a la cuarta potencia.'],
+['conv','La viscosidad de la sangre depende sobre todo de:',['El hematocrito','La natremia','La kalemia','La glucemia'],'Tu guía Costanzo UCES.'],
+['conv','En la anemia la viscosidad de la sangre:',['Baja, y la sangre circula más rápido','Sube','No cambia','Se vuelve cero'],'Resumen de Gemini de anemia.'],
+['conv','Número de Reynolds alto (>3000) significa flujo:',['Turbulento (puede dar soplos)','Laminar','Detenido','Difusivo'],'Tu guía Costanzo UCES.'],
+['conv','Ejemplo de flujo convectivo:',['La sangre en la aorta','El O₂ cruzando la membrana alvéolo-capilar','La glucosa por GLUT','El agua por ósmosis'],'Clase 3.'],
+['conv','Si el radio de un vaso se duplica, el flujo:',['Se multiplica por 16','Se duplica','Se multiplica por 4','No cambia'],'Poiseuille: r⁴.'],
+['fick','El flujo difusivo lo mueve:',['Una diferencia de concentración (ley de Fick)','Una diferencia de presión (Poiseuille)','La gravedad','El ATP directamente'],'Clase 3.'],
+['fick','Según Fick, la difusión aumenta si:',['Aumenta el área o se adelgaza la membrana','Se engrosa la membrana','Baja el gradiente','Aumenta la viscosidad'],'J = D·A·ΔC/Δx.'],
+['fick','En la ley de Fick, Δx es:',['El espesor de la membrana','El área','La diferencia de concentración','La viscosidad'],'J = D·A·ΔC/Δx.'],
+['fick','Fibrosis pulmonar baja la difusión porque:',['Aumenta el espesor de la membrana','Aumenta el área','Aumenta el gradiente','Baja la viscosidad'],'Fick.'],
+['fick','Enfisema baja la difusión porque:',['Pierde área de intercambio','Engrosa la membrana','Sube el gradiente','Sube el D'],'Fick.'],
+['fick','La difusión es útil solo en distancias cortas porque:',['El tiempo crece con el cuadrado de la distancia','Necesita ATP','Depende de la presión','Solo pasa en el riñón'],'Conocimiento general.'],
+['fick','PO₂ del alvéolo y de la sangre venosa que llega al pulmón:',['~100 y ~40 mmHg','~40 y ~100 mmHg','~760 y ~100 mmHg','~20 y ~10 mmHg'],'Conocimiento general.'],
+['fick','La difusión facilitada (GLUT):',['Va a favor del gradiente, con transportador, y se satura','Gasta ATP','Va en contra del gradiente','No se satura'],'Conocimiento general.']
+];
+
+const $ = s => document.querySelector(s);
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const byId = Object.fromEntries(T.map(t=>[t.id,t]));
+const tg = s => s.replace(/\[m:([^\]]+)\]/g,'<span class="tag m">$1</span>').replace(/\[g\]/g,'<span class="tag g">conocimiento general</span>').replace(/\[c\]/g,'<span class="tag c">confirmar con el profesor</span>');
+const L = (x,y,t,o='') => `<text class="lab" x="${x}" y="${y}" ${o}>${t}</text>`;
+const arrowDef = id => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+const fig = (svg,cap) => `<figure class="fig" tabindex="0">${svg}<figcaption>${cap}</figcaption><p class="hint">Modo práctica: decí los rótulos y tocá el dibujo para comprobar.</p></figure>`;
+
+const FF='font-family="Atkinson Hyperlegible,sans-serif"';
+function boxT(x,y,w,h,c,lines,fs=11){
+  let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}"/>`;
+  const n=lines.length, lh=fs+3, y0=y+h/2-(n-1)*lh/2+fs*0.35;
+  lines.forEach((t,i)=>{s+=`<text class="lab in" x="${x+w/2}" y="${y0+i*lh}" font-size="${i?fs-1:fs}" ${i?'':'font-weight="700"'} text-anchor="middle" fill="#fff">${t}</text>`});
+  return s;
+}
+function figLic(){
+  let a=`<svg viewBox="0 0 340 240" role="img" aria-label="Agua corporal total: dos tercios en el LIC y un tercio en el LEC; dentro del LEC, tres cuartos intersticial y un cuarto plasma"><g ${FF}>`;
+  a+=`<text class="lab" x="170" y="16" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">ACT 42 L · 60% del peso (70 kg)</text>`;
+  a+=`<rect x="10" y="24" width="213" height="52" rx="8" fill="#1d4f9c"/><rect x="223" y="24" width="107" height="52" rx="8" fill="#0f7c80"/><rect x="223" y="24" width="10" height="52" fill="#0f7c80"/>`;
+  a+=`<text class="lab in" x="116" y="47" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">LIC 2/3</text><text class="lab in" x="116" y="64" font-size="11.5" text-anchor="middle" fill="#fff">28 L · 40% del peso</text>`;
+  a+=`<text class="lab in" x="276" y="47" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">LEC 1/3</text><text class="lab in" x="276" y="64" font-size="11" text-anchor="middle" fill="#fff">14 L · 20%</text>`;
+  a+=`<line x1="223" y1="24" x2="223" y2="82" stroke="currentColor" stroke-dasharray="3 3"/>${L(217,110,'membrana celular','font-size="10.5" text-anchor="end" fill="currentColor"')}`;
+  a+=`<path d="M223 78 L10 118 M330 78 L330 118" fill="none" stroke="#0f7c80" stroke-width="1.5" stroke-dasharray="4 3"/>${L(278,104,'el LEC por dentro','font-size="10.5" text-anchor="middle" fill="currentColor"')}`;
+  a+=`<rect x="10" y="120" width="240" height="56" rx="8" fill="#0f7c80" opacity=".85"/><rect x="250" y="120" width="80" height="56" rx="8" fill="#c62f3a"/><rect x="250" y="120" width="10" height="56" fill="#c62f3a"/>`;
+  a+=`<text class="lab in" x="130" y="142" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">Intersticial 3/4 del LEC</text><text class="lab in" x="130" y="160" font-size="11" text-anchor="middle" fill="#fff">10,5 L · 15% del peso · fuera de los vasos</text>`;
+  a+=`<text class="lab in" x="290" y="142" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">Plasma 1/4</text><text class="lab in" x="290" y="160" font-size="10.5" text-anchor="middle" fill="#fff">3,5 L · 5%</text>`;
+  a+=`<line x1="250" y1="114" x2="250" y2="182" stroke="currentColor" stroke-dasharray="3 3"/>${L(246,194,'pared capilar','font-size="10.5" text-anchor="end" fill="currentColor"')}${L(290,194,'en la sangre','font-size="10.5" font-weight="700" text-anchor="middle" fill="#c62f3a"')}`;
+  a+=`${L(170,216,'Regla: 2/3 adentro y 1/3 afuera.','font-size="11" font-weight="700" text-anchor="middle" fill="currentColor"')}${L(170,232,'Del 1/3 de afuera: 3/4 en el intersticio y 1/4 en la sangre.','font-size="11" font-weight="700" text-anchor="middle" fill="currentColor"')}</g></svg>`;
+  let b=`<svg viewBox="0 0 340 170" role="img" aria-label="Célula con la bomba de sodio y potasio">${arrowDef('al')}<g ${FF} fill="currentColor" font-size="12">`;
+  b+=`<rect x="70" y="20" width="200" height="130" rx="40" fill="#1d4f9c" opacity=".16" stroke="#1d4f9c" stroke-width="3"/>`;
+  b+=`${L(170,62,'LIC: K⁺ 120 · Na⁺ 14','text-anchor="middle" font-weight="700" font-size="13"')}${L(170,80,'Mg²⁺, fosfatos y proteínas','text-anchor="middle" font-size="11.5"')}${L(170,98,'pH ~7,1','text-anchor="middle" font-size="11.5"')}`;
+  b+=`<circle cx="270" cy="110" r="14" fill="#b7791f"/><text class="in" x="270" y="114" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">ATP</text>`;
+  b+=`<line x1="282" y1="102" x2="318" y2="86" stroke="currentColor" stroke-width="2" marker-end="url(#al)"/><line x1="318" y1="130" x2="284" y2="118" stroke="currentColor" stroke-width="2" marker-end="url(#al)"/>`;
+  b+=`${L(336,80,'3 Na⁺ afuera','text-anchor="end" font-size="11" font-weight="700"')}${L(336,146,'2 K⁺ adentro','text-anchor="end" font-size="11" font-weight="700"')}`;
+  b+=`${L(6,20,'LEC: Na⁺ 140 · K⁺ 4','font-size="12" font-weight="700"')}${L(6,164,'membrana celular: pasa el agua, no los iones','font-size="11"')}</g></svg>`;
+  return fig(a,'Agua corporal total en un hombre de 70 kg (regla 60-40-20).')+fig(b,'La bomba Na⁺/K⁺ ATPasa gasta ATP y mantiene el K⁺ alto adentro y el Na⁺ alto afuera.');
+}
+function figLec(){
+  let s=`<svg viewBox="0 0 340 214" role="img" aria-label="LEC dividido en intersticial, plasma y transcelular, y la volemia"><g ${FF}>`;
+  s+=`<rect x="6" y="8" width="228" height="120" rx="14" fill="#0f7c80" opacity=".2" stroke="#0f7c80" stroke-width="2"/>`;
+  s+=`${L(18,28,'Intersticial 10,5 L (3/4)','font-size="12.5" font-weight="700" fill="currentColor"')}${L(18,44,'baña las células','font-size="11" fill="currentColor"')}`;
+  s+=boxT(26,62,188,46,'#c62f3a',['Plasma 3,5 L (1/4)','dentro de los vasos'],12);
+  s+=boxT(244,30,90,76,'#0b6e5a',['Transcelular','1 a 2 L','LCR, sinovial,','pleural'],11);
+  s+=`${L(170,146,'LEC = 14 L · 20% del peso · 1/3 del ACT','font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor"')}`;
+  s+=`<rect x="6" y="158" width="176" height="26" rx="6" fill="#d98a8f"/><rect x="182" y="158" width="152" height="26" rx="6" fill="#a4243b"/>`;
+  s+=`<text class="lab in" x="94" y="175" font-size="11" font-weight="700" text-anchor="middle" fill="#3a0d14">plasma ~55 a 60%</text><text class="lab in" x="258" y="175" font-size="11" font-weight="700" text-anchor="middle" fill="#fff">glóbulos ~40 a 45%</text>`;
+  s+=`${L(170,204,'Volemia ≈ 5 L (7 a 8% del peso)','font-size="11.5" text-anchor="middle" fill="currentColor"')}</g></svg>`;
+  return fig(s,'El LEC tiene intersticio (3/4) y plasma (1/4). La volemia es la sangre entera: plasma más glóbulos.');
+}
+function figOsmF(){
+  let s=`<svg viewBox="0 0 340 176" role="img" aria-label="Fórmula de la osmolaridad con urea y sin urea"><g ${FF}>`;
+  s+=`<rect x="6" y="6" width="328" height="64" rx="10" fill="#0b6e5a"/>`;
+  s+=`<text class="lab in" x="170" y="24" font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">1 · Completa (osmolaridad plasmática)</text><text class="lab in" x="170" y="44" font-size="13.5" font-weight="700" text-anchor="middle" fill="#fff">2 × Na⁺ + glucosa/18 + urea/6</text><text class="lab in" x="170" y="62" font-size="11" text-anchor="middle" fill="#fff">ejemplo con urea 30: 280 + 5 + 5 = 290</text>`;
+  s+=`<rect x="6" y="78" width="328" height="64" rx="10" fill="#2a7fa8"/>`;
+  s+=`<text class="lab in" x="170" y="96" font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">2 · Sin urea (osmolaridad efectiva = tonicidad)</text><text class="lab in" x="170" y="116" font-size="13.5" font-weight="700" text-anchor="middle" fill="#fff">2 × Na⁺ + glucosa/18</text><text class="lab in" x="170" y="134" font-size="11" text-anchor="middle" fill="#fff">ejemplo: 280 + 5 = 285</text>`;
+  s+=`${L(170,158,'La urea cruza las membranas: no mueve agua,','font-size="11" text-anchor="middle" fill="currentColor"')}${L(170,172,'por eso se saca para la tonicidad.','font-size="11" text-anchor="middle" fill="currentColor"')}</g></svg>`;
+  return fig(s,'Las dos maneras de la fórmula. La 1, con la urea como en el Costanzo, está en tu guía; la 2 es conocimiento general: confirmá con el profesor.');
+}
+function figOsm3(){
+  const col=(x,c,rows)=>{let s='';rows.forEach((r,i)=>{s+=boxT(x,6+i*52,156,40,c,r,11);if(i<rows.length-1)s+=`<line x1="${x+78}" y1="${46+i*52}" x2="${x+78}" y2="${56+i*52}" stroke="currentColor" stroke-width="2" marker-end="url(#ao3)"/>`});return s;};
+  let s=`<svg viewBox="0 0 340 214" role="img" aria-label="Dos controles: osmolaridad con ADH y sed, volumen con SRAA">${arrowDef('ao3')}<g ${FF}>`;
+  s+=col(6,'#0b6e5a',[['Osmolaridad ↑','falta agua'],['Osmorreceptores','hipotálamo'],['ADH + sed','acuaporina 2'],['Retiene agua','corrige la natremia']]);
+  s+=col(178,'#c62f3a',[['Volumen ↓','falta Na⁺ y agua'],['Barorreceptores','y riñón (renina)'],['SRAA + ADH','aldosterona'],['Retiene Na⁺ y agua','corrige la volemia']]);
+  return fig(s+`</g></svg>`,'Dos controles distintos: la natremia (agua) la cuida la ADH con la sed; la volemia (Na⁺ total) la cuida el SRAA.');
+}
+function figOsmo(){
+  const C=[['Hipotónica','agua destilada',34,'entra agua','se hincha'],['Isotónica','NaCl 0,9%',26,'sin cambio','normal'],['Hipertónica','NaCl 3%',18,'sale agua','se arruga']];
+  let s=`<svg viewBox="0 0 340 176" role="img" aria-label="Glóbulo rojo en soluciones hipotónica, isotónica e hipertónica">${arrowDef('aw')}<g ${FF} fill="currentColor" text-anchor="middle">`;
+  C.forEach(([t,sol,r,mov,res],i)=>{const cx=57+i*113,cy=86;
+    s+=`${L(cx,16,t,'font-size="13" font-weight="700"')}${L(cx,32,sol,'font-size="11"')}`;
+    if(i===2){let p='';for(let k=0;k<16;k++){const a=k*Math.PI/8,rr=k%2?r-5:r+3;p+=`${(cx+rr*Math.cos(a)).toFixed(1)},${(cy+rr*Math.sin(a)).toFixed(1)} `}s+=`<polygon points="${p}" fill="#a4243b"/>`;}
+    else s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#a4243b"/><circle cx="${cx}" cy="${cy}" r="${r*0.4}" fill="#d98a8f"/>`;
+    if(i===0)[[-52,0],[52,0]].forEach(([dx])=>s+=`<line x1="${cx+dx}" y1="${cy}" x2="${cx+dx*0.75}" y2="${cy}" stroke="#2a7fa8" stroke-width="2.5" marker-end="url(#aw)" color="#2a7fa8"/>`);
+    if(i===2)[[-26,0],[26,0]].forEach(([dx])=>s+=`<line x1="${cx+dx}" y1="${cy}" x2="${cx+dx*1.9}" y2="${cy}" stroke="#2a7fa8" stroke-width="2.5" marker-end="url(#aw)" color="#2a7fa8"/>`);
+    s+=`${L(cx,146,mov,'font-size="11.5"')}${L(cx,164,res,'font-size="12" font-weight="700"')}`;});
+  return fig(s+`</g></svg>`,'El agua va hacia donde hay más partículas. En la hipotónica la célula se hincha (puede romperse: hemólisis); en la hipertónica se arruga (crenación).');
+}
+function figSta(){
+  let b=`<svg viewBox="0 0 340 176" role="img" aria-label="Capilar con filtración en el extremo arterial y reabsorción en el venoso">${arrowDef('as')}<g ${FF} fill="currentColor" font-size="12">`;
+  b+=`<defs><linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#c62f3a"/><stop offset="1" stop-color="#3b4fb0"/></linearGradient></defs><rect x="28" y="70" width="284" height="44" rx="22" fill="url(#cap)" opacity=".85"/>`;
+  b+=`${L(28,132,'arteriola','font-size="12" font-weight="700"')}${L(312,132,'vénula','font-size="12" font-weight="700" text-anchor="end"')}`;
+  b+=`<text class="lab in" x="170" y="88" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Pc 35 → 15 mmHg</text><text class="lab in" x="170" y="104" text-anchor="middle" fill="#fff" font-size="11">πc ≈ 25 mmHg en todo el capilar</text>`;
+  [62,98].forEach(x=>b+=`<line x1="${x}" y1="68" x2="${x}" y2="36" stroke="#c62f3a" stroke-width="3" marker-end="url(#as)" color="#c62f3a"/>`);
+  [242,278].forEach(x=>b+=`<line x1="${x}" y1="36" x2="${x}" y2="66" stroke="#3b4fb0" stroke-width="3" marker-end="url(#as)" color="#3b4fb0"/>`);
+  b+=`${L(80,26,'filtra','text-anchor="middle" font-weight="700"')}${L(260,26,'reabsorbe','text-anchor="middle" font-weight="700"')}${L(170,46,'intersticio','text-anchor="middle" font-size="11"')}`;
+  b+=`<path d="M170 116 V150" stroke="currentColor" stroke-width="2" marker-end="url(#as)"/>${L(178,168,'lo que sobra vuelve por la linfa','font-size="11.5" text-anchor="middle"')}</g></svg>`;
+  return fig(b,'Equilibrio de Starling: en el extremo arterial la presión hidrostática supera a la oncótica y filtra; en el venoso la oncótica gana y reabsorbe.');
+}
+function figHb(){
+  const X=p=>44+p*2.8, Y=s=>196-s*168, curve=(p50,n=2.7)=>{let d='';for(let p=0;p<=100;p+=2){const s=Math.pow(p,n)/(Math.pow(p,n)+Math.pow(p50,n));d+=(p?'L':'M')+X(p).toFixed(1)+' '+Y(s).toFixed(1)+' '}return d;};
+  let s=`<svg viewBox="0 0 340 290" role="img" aria-label="Curva de disociación de la hemoglobina con desvíos a la derecha y a la izquierda">${arrowDef('ah')}<g ${FF} fill="currentColor">`;
+  [0,.5,1].forEach(v=>s+=`<line x1="44" y1="${Y(v)}" x2="324" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="38" y="${Y(v)+4}" font-size="11" text-anchor="end">${v*100}</text>`);
+  [0,27,40,60,100].forEach(p=>s+=`<text x="${X(p)}" y="212" font-size="11" text-anchor="middle">${p}</text>`);
+  s+=`<text x="184" y="230" font-size="11.5" text-anchor="middle">PO₂ (mmHg)</text><text x="12" y="20" font-size="11.5">SaO₂ %</text>`;
+  s+=`<path d="${curve(20)}" fill="none" stroke="#2a7fa8" stroke-width="2.5" stroke-dasharray="6 4"/><path d="${curve(36)}" fill="none" stroke="#c62f3a" stroke-width="2.5" stroke-dasharray="6 4"/><path d="${curve(27)}" fill="none" stroke="#a4243b" stroke-width="4"/>`;
+  s+=`<path d="M44 ${Y(.5)} H${X(27)} V196" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>`;
+  s+=`${L(6,246,'izquierda (punteada azul):','font-size="11" fill="#2a7fa8" font-weight="700"')}${L(6,260,'CO, HbF, alcalosis, frío','font-size="11" fill="#2a7fa8"')}`;
+  s+=`${L(180,246,'derecha (punteada roja):','font-size="11" fill="#c62f3a" font-weight="700"')}${L(180,260,'↑H⁺, ↑CO₂, ↑T°,','font-size="11" fill="#c62f3a"')}${L(180,274,'↑2,3-BPG (anemia)','font-size="11" fill="#c62f3a"')}`;
+  s+=`${L(6,284,'P50 ≈ 27 mmHg · arterial ~98%','font-size="11" font-weight="700"')}`;
+  return fig(s+`</g></svg>`,'Curva en S (línea gruesa). A la derecha la Hb suelta más O₂ a los tejidos; a la izquierda lo retiene.');
+}
+function figAne(){
+  let s=`<svg viewBox="0 0 340 262" role="img" aria-label="Clasificación de las anemias por VCM y compensación del DO2">${arrowDef('aa')}<g ${FF}>`;
+  s+=`<text class="lab" x="170" y="14" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">Por tamaño (VCM)</text>`;
+  s+=boxT(4,22,106,96,'#8e3b6e',['Microcítica','VCM &lt;80','ferropénica','talasemia','enf. crónica'],11);
+  s+=boxT(117,22,106,96,'#6b4f8a',['Normocítica','VCM 80 a 100','hemorragia aguda','hemolítica','aplásica'],11);
+  s+=boxT(230,22,106,96,'#3b4fb0',['Macrocítica','VCM &gt;100','megaloblástica','(B12 o folato)','alcohol, hígado'],11);
+  s+=`<text class="lab" x="170" y="140" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">Por qué importa: el DO₂</text>`;
+  [['Hb ↓',4],['CaO₂ ↓',117],['DO₂ ↓',230]].forEach(([t,x],i)=>{s+=boxT(x,148,106,30,'#c62f3a',[t],12);if(i<2)s+=`<line x1="${x+106}" y1="163" x2="${x+117}" y2="163" stroke="currentColor" stroke-width="2" marker-end="url(#aa)"/>`});
+  s+=`<line x1="283" y1="178" x2="283" y2="192" stroke="currentColor" stroke-width="2"/><line x1="57" y1="192" x2="283" y2="192" stroke="currentColor" stroke-width="2"/>`;
+  [['GC ↑','taquicardia, soplo',4],['Extracción ↑','2,3-BPG ↑',117],['EPO ↑','riñón',230]].forEach(([t,u,x])=>{s+=`<line x1="${x+53}" y1="192" x2="${x+53}" y2="204" stroke="currentColor" stroke-width="2" marker-end="url(#aa)"/>`+boxT(x,208,106,40,'#0b6e5a',[t,u],11)});
+  return fig(s+`</g></svg>`,'Arriba, la clasificación por VCM. Abajo, por qué la anemia baja el DO₂ y cómo compensa el cuerpo.');
+}
+function figConv(){
+  let s=`<svg viewBox="0 0 340 206" role="img" aria-label="Flujo por un tubo por diferencia de presión y efecto del radio">${arrowDef('ac2')}<g ${FF} fill="currentColor">`;
+  s+=`<rect x="40" y="30" width="260" height="40" rx="8" fill="#5a4fa8" opacity=".85"/>`;
+  s+=`${L(44,22,'P₁ alta','font-size="12" font-weight="700"')}${L(300,22,'P₂ baja','font-size="12" font-weight="700" text-anchor="end"')}`;
+  s+=`<line x1="80" y1="50" x2="260" y2="50" stroke="#fff" stroke-width="3" marker-end="url(#ac2)" color="#fff"/>`;
+  s+=`${L(170,20,'Q = ΔP / R','font-size="13" font-weight="700" text-anchor="middle"')}${L(170,90,'R = 8 η L / π r⁴','font-size="12.5" text-anchor="middle"')}`;
+  s+=`<rect x="40" y="110" width="150" height="36" rx="6" fill="#5a4fa8" opacity=".8"/><rect x="40" y="162" width="150" height="18" rx="5" fill="#5a4fa8" opacity=".8"/>`;
+  s+=`<rect x="206" y="114" width="128" height="28" rx="4" fill="#c62f3a"/><rect x="206" y="166" width="8" height="10" rx="2" fill="#c62f3a"/>`;
+  s+=`<text class="lab in" x="115" y="133" font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">radio r</text><text class="lab in" x="115" y="175" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fff">radio r/2</text>`;
+  s+=`<text class="lab in" x="270" y="132" font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">flujo 1</text>${L(220,176,'flujo 1/16','font-size="11.5" font-weight="700"')}`;
+  s+=`${L(170,200,'el radio a la cuarta potencia: la mitad del radio, 1/16 del flujo','font-size="11" text-anchor="middle"')}</g></svg>`;
+  return fig(s,'El flujo convectivo lo mueve la diferencia de presión. La resistencia depende sobre todo del radio (r⁴) y de la viscosidad (η).');
+}
+function figFick(){
+  let s=`<svg viewBox="0 0 340 196" role="img" aria-label="Difusión a través de una membrana de alta a baja concentración">${arrowDef('af')}<g ${FF} fill="currentColor">`;
+  s+=`${L(170,18,'J = D · A · ΔC / Δx','font-size="13.5" font-weight="700" text-anchor="middle"')}`;
+  s+=`<rect x="156" y="30" width="28" height="120" fill="#2f7d4f" opacity=".75"/>`;
+  const pts=[[30,48],[60,40],[96,52],[128,44],[40,80],[78,72],[112,84],[140,74],[28,112],[66,104],[100,118],[134,108],[50,138],[88,140],[122,136],[202,60],[248,100],[290,130],[226,136]];
+  pts.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="5" fill="#2f7d4f"/>`);
+  [60,90,120].forEach(y=>s+=`<line x1="140" y1="${y}" x2="214" y2="${y}" stroke="currentColor" stroke-width="2" marker-end="url(#af)"/>`);
+  s+=`${L(80,166,'concentración alta','font-size="11.5" font-weight="700" text-anchor="middle"')}${L(266,166,'concentración baja','font-size="11.5" font-weight="700" text-anchor="middle"')}`;
+  s+=`<path d="M156 156 V162 H184 V156" fill="none" stroke="currentColor"/>${L(170,180,'Δx = espesor','font-size="11.5" text-anchor="middle"')}${L(170,194,'A = área de la membrana','font-size="11" text-anchor="middle"')}`;
+  return fig(s+`</g></svg>`,'La difusión va de más a menos concentración. Más área o más gradiente: más difusión. Membrana más gruesa: menos.');
+}
+
+function figDesh(){
+  const P=[['Isotónica','Na⁺ 130–150',90,32,'LIC = · LEC ↓',0],['Hipertónica','Na⁺ &gt;150',74,38,'LIC ↓ · LEC ↓',1],['Hipotónica','Na⁺ &lt;130',104,22,'LIC ↑ · LEC ↓↓',-1]];
+  let s=`<svg viewBox="0 0 340 200" role="img" aria-label="Tres tipos de deshidratación con el tamaño del LIC y del LEC">${arrowDef('ao')}<g font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor" text-anchor="middle">`;
+  P.forEach(([t,na,lic,lec,res,dir],i)=>{const p=6+i*113,base=160;
+    s+=`${L(p+51,16,t,'font-size="13" font-weight="700"')}${L(p+51,32,na,'font-size="11"')}`;
+    s+=`<rect x="${p+6}" y="${base-90}" width="36" height="90" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/><rect x="${p+62}" y="${base-45}" width="36" height="45" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/>`;
+    s+=`<rect x="${p+6}" y="${base-lic}" width="36" height="${lic}" fill="#1d6fb8" opacity=".85"/><rect x="${p+62}" y="${base-lec}" width="36" height="${lec}" fill="#0f7c80" opacity=".85"/>`;
+    if(dir) s+=`<line x1="${dir>0?p+44:p+60}" y1="128" x2="${dir>0?p+60:p+44}" y2="128" stroke="currentColor" stroke-width="2" marker-end="url(#ao)"/>`;
+    s+=`${L(p+24,176,'LIC','font-size="11"')}${L(p+80,176,'LEC','font-size="11"')}${L(p+51,194,res,'font-size="11.5" font-weight="700"')}`;});
+  return fig(s+`</g></svg>`,'Línea punteada: tamaño normal. La flecha marca hacia dónde va el agua: en la hipertónica sale de la célula, en la hipotónica entra.');
+}
+function figDo2(){
+  const B=[['Pulmón','SaO₂ 95–100%'],['Hemoglobina','CaO₂ ≈ 20 ml/dL'],['Corazón','GC ≈ 5 L/min'],['Tejidos','VO₂ ≈ 250–300']];
+  let s=`<svg viewBox="0 0 340 236" role="img" aria-label="Cadena del aporte de oxígeno y curva de VO2 contra DO2">${arrowDef('ae')}<g font-family="Atkinson Hyperlegible,sans-serif" fill="currentColor" text-anchor="middle">`;
+  B.forEach(([n,v],i)=>{const x=4+i*84;s+=`<rect x="${x}" y="6" width="78" height="46" rx="10" fill="#c62f3a" opacity="${.55+i*.15}"/><text class="lab in" x="${x+39}" y="25" font-size="11.5" font-weight="700" fill="#fff">${n}</text><text class="lab in" x="${x+39}" y="41" font-size="9.5" fill="#fff">${v}</text>`;if(i<3)s+=`<line x1="${x+78}" y1="29" x2="${x+84}" y2="29" stroke="currentColor" stroke-width="2"/>`});
+  s+=`${L(170,70,'DO₂ = GC × CaO₂ ≈ 1000 ml/min','font-size="12" font-weight="700"')}`;
+  s+=`<line x1="40" y1="216" x2="326" y2="216" stroke="currentColor" stroke-width="1.5" marker-end="url(#ae)"/><line x1="40" y1="216" x2="40" y2="92" stroke="currentColor" stroke-width="1.5" marker-end="url(#ae)"/><text x="320" y="232" font-size="11.5">DO₂</text><text x="26" y="100" font-size="11.5">VO₂</text>`;
+  s+=`<path d="M40 216 L150 136 L322 136" fill="none" stroke="#c62f3a" stroke-width="4" stroke-linejoin="round"/><line x1="150" y1="136" x2="150" y2="216" stroke="currentColor" stroke-dasharray="4 4"/>${L(150,230,'DO₂ crítico','font-size="11"')}`;
+  s+=`${L(232,126,'VO₂ constante: sube la extracción','font-size="11"')}${L(108,116,'cae con el DO₂: lactato','font-size="11"')}`;
+  return fig(s+`</g></svg>`,'Arriba, la cadena del aporte de O₂. Abajo, el VO₂ no cambia hasta el DO₂ crítico; por debajo depende del aporte y aparece el lactato.');
+}
+function ionsHtml(){
+  const I=[['Na⁺','140','14',140,14],['K⁺','4','120',4,120],['Cl⁻','105','10',105,10],['HCO₃⁻','24','10',24,10],['Ca²⁺ libre','2,5','~0,0001',2.5,0]];
+  const bars=`<div class="ions">${I.map(([n,a,b,x,y])=>`<div class="ion"><b>${n}</b><div class="pr"><div class="r" style="--k:#0f7c80"><em>LEC</em><i style="width:${x/1.5}%"></i><span class="v">${a} mEq/L</span></div><div class="r" style="--k:#1d4f9c"><em>LIC</em><i style="width:${y/1.5}%"></i><span class="v">${b}${n==='Ca²⁺ libre'?' mmol/L':' mEq/L'}</span></div></div></div>`).join('')}</div>`;
+  const tb={h:'Tabla para memorizar: LEC vs LIC',cols:['Ion','LEC (plasma)','LIC','Rango normal en plasma','Cómo acordarte'],rows:[
+   ['Na⁺','140 mEq/L','14 mEq/L','135 a 145 mEq/L','10 veces más afuera'],
+   ['K⁺','4 mEq/L','120 mEq/L','3,5 a 5,0 mEq/L','30 veces más adentro'],
+   ['Cl⁻','105 mEq/L','10 mEq/L','98 a 106 mEq/L','acompaña al Na⁺ afuera'],
+   ['HCO₃⁻','24 mEq/L','10 mEq/L','22 a 26 mEq/L','el buffer del LEC'],
+   ['Ca²⁺','2,5 mEq/L libre (1,25 mmol/L)','~0,0001 mmol/L','total 8,5 a 10,5 mg/dL · iónico 4,5 a 5,3 mg/dL','10.000 veces más afuera'],
+   ['Mg²⁺','~1,5 a 2 mEq/L','alto (~30 a 60 mEq/L según el libro)','1,7 a 2,4 mg/dL','predomina adentro'],
+   ['Fosfato','~2 mEq/L','alto (~75 mEq/L, orgánicos)','2,5 a 4,5 mg/dL','predomina adentro'],
+   ['Proteínas','plasma ~7 g/dL (albúmina 3,5 a 5)','altas (son aniones)','albúmina 3,5 a 5,0 g/dL','predominan adentro'],
+   ['pH','7,4','~7,1','7,35 a 7,45','adentro más ácido'],
+   ['Osmolaridad','290 mOsm/L','290 mOsm/L','285 a 295 mOsm/L','igual en los dos lados']],
+   note:'Na⁺, K⁺, Cl⁻, HCO₃⁻, Ca²⁺, pH y osmolaridad del LEC y del LIC: tabla 1-1 del Costanzo, citada de memoria <span class="tag g">conocimiento general</span>. Que el Mg²⁺, los fosfatos y las proteínas predominan en el LIC sale de tu PDF de FACMED <span class="tag m">PDF FACMED</span>; sus números en el LIC cambian según el libro <span class="tag c">confirmar con el profesor</span>. Rangos en plasma: de laboratorio habitual; la osmolaridad, de tu PDF de FACMED; la albúmina, de tu guía Costanzo UCES.'};
+  return `<h3>Iones: LEC vs LIC</h3><div class="row prac"><button class="ghost" data-prac>${document.body.classList.contains('treino')?'Mostrar los valores':'Ocultar los valores para practicar'}</button></div><p class="tnote">Con los valores a la vista para estudiar; ocultalos para practicar: decí el número y tocalo para ver si acertaste. El nombre del ion queda siempre a la vista.</p>${bars}${tableHtml(tb)}`;
+}
+const FIG={lic:figLic,lec:figLec,osm3:()=>figOsmF()+figOsm3(),osmo:figOsmo,desh:figDesh,sta:figSta,do2:figDo2,hb:figHb,ane:figAne,conv:figConv,fick:figFick};
+const tableHtml = tb => `<h3>${tb.h}</h3><div class="tw"><table><thead><tr>${tb.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${tb.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td class="v">${c}</td>`:`<td><strong>${c}</strong></td>`).join('')}</tr>`).join('')}</tbody></table></div>${tb.note?`<p class="tnote">${tb.note}</p>`:''}`;
+function tecHtml(t){
+  const kb = t.killers.length ? `<div class="kb"><h3>Killers del profesor</h3>${t.killers.map(([c,q,a])=>`<div class="kq"><small>${c}</small><strong>${q}</strong><span class="ans">${tg(a)}</span></div>`).join('')}</div>` : '';
+  const pr = (t.prac||[]).length ? `<div class="kb"><h3>Para practicar <small>preguntas mías, no son killers del profesor</small></h3>${t.prac.map(([q,a])=>`<div class="kq"><strong>${q}</strong><span class="ans">${tg(a)}</span></div>`).join('')}</div>` : '';
+  return `<section class="tec" style="--c:${t.c}" id="s-${t.id}"><div class="hd"><h2>${t.n}</h2><p>${t.sub}</p></div><div class="body">${FIG[t.fig]()}${t.ions?ionsHtml():''}<h3>Lo que tenés que saber</h3><ul class="ideas">${t.ideas.map(i=>`<li>${tg(i)}</li>`).join('')}</ul>${(t.tables||[]).map(tableHtml).join('')}${kb}${pr}<p class="src">Fuente: ${t.src}</p></div></section>`;
+}
+
+
+let cur = ls.get('fisio-p1-tema2') || 'lic';
+if(cur!=='all' && !byId[cur]) cur='lic';
+function renderChips(){
+  $('#chips').innerHTML = T.map(t=>`<button class="chip" style="--k:${t.c}" data-t="${t.id}" aria-pressed="${cur===t.id}"><i></i>${t.chip}</button>`).join('')+`<button class="chip" style="--k:#4b5563" data-t="all" aria-pressed="${cur==='all'}"><i></i>Ver todos</button>`;
+}
+function renderTec(){
+  $('#tecs').innerHTML = cur==='all' ? T.map(tecHtml).join('') : tecHtml(byId[cur]);
+  document.documentElement.style.setProperty('--c', cur==='all'?'#4b5563':byId[cur].c);
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.t;ls.set('fisio-p1-tema2',cur);renderChips();renderTec();b.scrollIntoView({block:'nearest',inline:'center'});});
+const tr=$('#treino');
+$('#tecs').addEventListener('click',e=>{const b=e.target.closest('[data-prac]');if(!b)return;tr.checked=!tr.checked;tr.dispatchEvent(new Event('change'));document.querySelectorAll('[data-prac]').forEach(x=>x.textContent=tr.checked?'Mostrar los valores':'Ocultar los valores para practicar');});
+tr.addEventListener('change',()=>{document.querySelectorAll('[data-prac]').forEach(x=>x.textContent=tr.checked?'Mostrar los valores':'Ocultar los valores para practicar');document.body.classList.toggle('treino',tr.checked);$('#reveal').hidden=!tr.checked;$('#treinoNote').hidden=!tr.checked;document.querySelectorAll('#tecs .on').forEach(x=>x.classList.remove('on'));});
+$('#reveal').addEventListener('click',()=>document.querySelectorAll('#tecs .v,#tecs .ans,#tecs .fig').forEach(x=>x.classList.add('on')));
+$('#tecs').addEventListener('click',e=>{if(!document.body.classList.contains('treino'))return;const el=e.target.closest('.v,.ans,.fig');if(el)el.classList.toggle('on');});
+$('#tecs').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('fig')&&document.body.classList.contains('treino')){e.preventDefault();e.target.classList.toggle('on');}});
+
+$('#klist').innerHTML = T.filter(t=>t.killers.length).map(t=>`<div class="kgrp" style="--k:${t.c}"><h3><i></i>${t.n}</h3>${t.killers.map(([c,q,a])=>`<details class="kd"><summary>${c}: ${q}</summary><div>${tg(a)}<p><a href="#mapa" data-go="${t.id}">Ver el tema</a></p></div></details>`).join('')}</div>`).join('');
+$('#klist').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;cur=a.dataset.go;ls.set('fisio-p1-tema2',cur);renderChips();});
+
+let sel = new Set(T.map(t=>t.id)), count = 20, run = null;
+function renderQStart(){
+  $('#qchips').innerHTML = T.map(t=>`<button class="chip" style="--k:${t.c}" data-t="${t.id}" aria-pressed="${sel.has(t.id)}"><i></i>${t.chip}</button>`).join('');
+  const avail=Q.filter(q=>sel.has(q[0])).length;
+  $('#qcount').innerHTML=[10,20,0].map(n=>`<button class="chip" style="--k:#4b5563" data-n="${n}" aria-pressed="${count===n}">${n?n:'Todas ('+avail+')'}</button>`).join('');
+  $('#qgo').disabled=!avail;
+}
+$('#qchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const id=b.dataset.t;sel.has(id)?sel.delete(id):sel.add(id);renderQStart();});
+$('#qcount').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;count=+b.dataset.n;renderQStart();});
+function startQuiz(pool){
+  let qs = pool || shuffle(Q.filter(q=>sel.has(q[0])));
+  if(!pool && count) qs = qs.slice(0,count);
+  run={queue:qs.map(q=>({q,retry:false})),total:qs.length,first:0,errs:[],answered:false};
+  $('#qstart').hidden=true;$('#qend').hidden=true;$('#qrun').hidden=false;showQ();
+}
+$('#qgo').addEventListener('click',()=>startQuiz());
+const esc = s => s.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function showQ(){
+  const it=run.queue[0],[tid,q,opts]=it.q,t=byId[tid];
+  run.answered=false;run.opts=shuffle(opts.map((o,i)=>({o,ok:i===0})));
+  const left=run.queue.length-1, rep=run.queue.filter(x=>x.retry).length;
+  document.documentElement.style.setProperty('--c',t.c);
+  $('#qrun').innerHTML=`<div class="qcard"><div class="qtop"><span>${t.n}${it.retry?' · repaso':''}</span><span>${left?`quedan ${left}`:'última'}${rep?` · ${rep} para repetir`:''}</span></div><div class="qbody"><p class="qq">${esc(q)}</p><div class="opts">${run.opts.map((x,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(x.o)}</span></button>`).join('')}</div><div id="fb"></div></div></div>`;
+  $('#qrun .opt').focus({preventScroll:true});
+}
+function answer(i){
+  if(run.answered) return;
+  run.answered=true;
+  const it=run.queue[0],ok=run.opts[i].ok,[tid,q,opts,ref]=it.q;
+  document.querySelectorAll('#qrun .opt').forEach((b,j)=>{b.disabled=true;if(run.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('no');});
+  if(ok && !it.retry) run.first++;
+  if(!ok){ run.queue.push({q:it.q,retry:true}); if(!run.errs.includes(it.q)) run.errs.push(it.q); }
+  $('#fb').innerHTML=`<div class="fb"><div class="v2 ${ok?'ok':'no'}">${ok?'Correcto':'Todavía no'}</div><p>Respuesta: <strong>${esc(opts[0])}</strong></p><small>${esc(ref)} ${ok?'':'Vuelve al final.'}</small></div><button class="go" id="next">${run.queue.length>1?'Siguiente':'Ver resultado'}</button>`;
+  $('#next').focus({preventScroll:true});
+}
+$('#qrun').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i);if(e.target.id==='next')next();});
+function next(){run.queue.shift();run.queue.length?showQ():endQ();}
+document.addEventListener('keydown',e=>{
+  if($('#qrun').hidden||!run) return;
+  if(!run.answered && /^[1-4]$/.test(e.key) && run.opts[+e.key-1]) answer(+e.key-1);
+  else if(run.answered && e.key==='Enter' && e.target.id!=='next'){e.preventDefault();next();}
+});
+function endQ(){
+  $('#qrun').hidden=true;$('#qend').hidden=false;
+  document.documentElement.style.setProperty('--c','#4b5563');
+  const e=run.errs;
+  $('#qend').innerHTML=`<h2>Ronda terminada</h2><p class="big">${run.first}<span style="font-size:.45em;color:var(--mut)"> de ${run.total}</span></p><p class="note">correctas en el primer intento. Las que fallaste ya las repetiste hasta acertar.</p>${e.length?`<h3 style="color:var(--ink)">Para hacer tarjetas (${e.length})</h3><ol class="errs">${e.map(([tid,q,o])=>`<li><strong>${esc(q)}</strong><br>${esc(o[0])} <span>· ${byId[tid].n}</span></li>`).join('')}</ol>`:'<p>Ningún error en esta ronda.</p>'}<div class="row">${e.length?'<button class="go" id="again">Repetir solo las erradas</button><button class="ghost" id="copy" style="margin-top:16px">Copiar las erradas</button>':''}<button class="ghost" id="new" style="margin-top:16px">Nueva ronda</button></div><p class="note" id="copied"></p>`;
+}
+$('#qend').addEventListener('click',ev=>{
+  const id=ev.target.id;
+  if(id==='again') startQuiz(shuffle(run.errs));
+  if(id==='new'){ $('#qend').hidden=true;$('#qstart').hidden=false;renderQStart(); }
+  if(id==='copy'){
+    const txt=run.errs.map(([tid,q,o])=>`${byId[tid].n}: ${q} → ${o[0]}`).join('\n');
+    try{navigator.clipboard.writeText(txt).then(()=>{$('#copied').textContent='Copiado. Pegalo en la conversación y te armo las tarjetas.'}).catch(()=>{$('#copied').textContent='No pude copiar desde acá. La lista está arriba.'});}catch(err){$('#copied').textContent='No pude copiar desde acá. La lista está arriba.';}
+  }
+});
+
+function route(){
+  const h=location.hash, v = h==='#quiz' ? 'quiz' : h==='#killers' ? 'killers' : 'mapa';
+  ['mapa','killers','quiz'].forEach(k=>{$('#'+k).hidden = v!==k; $('#t-'+k).removeAttribute('aria-current');});
+  $('#t-'+v).setAttribute('aria-current','page');
+  if(v==='mapa') renderTec(); else if(v==='killers') document.documentElement.style.setProperty('--c','#1d4f9c'); else if(!run||$('#qrun').hidden) document.documentElement.style.setProperty('--c','#4b5563');
+}
+window.addEventListener('hashchange',route);
+renderChips(); renderQStart(); route();
+}
+</script>
+</body>
+</html>

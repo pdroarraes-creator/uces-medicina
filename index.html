@@ -274,6 +274,7 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; padding-blo
 .trow:hover { border-color: var(--c) } .trow .num { font: 800 .8rem var(--fd); color: var(--c) }
 .trow .tt { display: block; font: 700 1rem/1.25 var(--fd) } .trow .ts { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .86rem; color: var(--muted); line-height: 1.35; margin-top: 2px }
 .trow .badge { display: inline-block; margin-top: 6px; white-space: nowrap }
+.trow.pg { grid-template-columns: minmax(0, 1fr) auto; text-decoration: none } .trow.pg .badge { margin-top: 0 }
 .trow.pend { border-left-color: var(--line); border-style: dashed; box-shadow: none; background: transparent; cursor: default; grid-template-columns: minmax(0, 1fr) auto }
 details.mini-sec { border-top: 1px solid var(--line); padding-top: 4px }
 details.mini-sec > summary { cursor: pointer; list-style: none; font: 700 1rem var(--fd); padding: 12px 0; display: flex; gap: 10px; align-items: center; min-height: 44px }
@@ -834,6 +835,13 @@ function vInicio() {
         el("div", { class: "in" }, el("p", { class: "muted sm" }, T("Em cada figura e em cada tema tem um joinha e um campo de comentário. O Claude lê tudo antes de melhorar o material.", "En cada figura y en cada tema hay un pulgar y un campo de comentario. Claude lee todo antes de mejorar el material.")),
           fb("geral", T("O atlas, no geral:", "El atlas, en general:"))))));
 }
+/* páginas completas que a Raquel estudou com o Claude dela (HTML próprio, em espanhol), abertas numa aba nova */
+function paginasMateria(c) { const ps = c.paginas || []; if (!ps.length) return null;
+  return el("details", { class: "mini-sec", open: true }, el("summary", null, T("Atlas completos (em espanhol)", "Atlas completos"), el("small", null, "(" + ps.length + ")")),
+    el("div", { class: "in tlist" }, ps.map(p => el("a", { class: "trow pg", href: p.a, target: "_blank", rel: "noopener" },
+      el("span", null, el("span", { class: "tt" }, T(...p.t)), p.s ? el("span", { class: "ts" }, T(...p.s)) : null),
+      el("span", { class: "badge" }, T("Abrir ↗", "Abrir ↗"))))));
+}
 /* aba inicial da matéria: a que está no endereço; senão a unidade estudada por último */
 function unidadeAtual(m, mid) { let best = 0, d = ""; m.unidades.forEach((u, i) => u.temas.forEach(t => { const e = dataEstudo(mid, t) || ""; if (e >= d) { d = e; best = i; } })); return best; }
 function vMateria(mid, abaIni) {
@@ -857,6 +865,7 @@ function vMateria(mid, abaIni) {
       el("div", { class: "htop" }, el("h1", null, m.nome), el("button", { class: "pill dotsb", "aria-label": T("Sobre a matéria", "Sobre la materia"), onclick: () => fichaMateria(c) }, dots())),
       aprov(mid) ? el("p", { class: "mstat" }, el("b", null, T("Aprovada", "Aprobada") + (((S.grade || {})[mid] || {}).final != null ? " · " + S.grade[mid].final : "")), " · " + T("revisões desativadas", "repasos desactivados")) : statusProva(c), aprov(mid) ? null : continuar(mid, m)),
     avisoMudanca(c),
+    paginasMateria(c),
     abas("materia", lista, ini, id => marcaAba("m-" + mid, id)));
 }
 /* quiz: ordem das alternativas embaralhada de forma estável por pergunta (a resposta salva continua sendo o índice original) */

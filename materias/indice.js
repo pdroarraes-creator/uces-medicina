@@ -11,9 +11,18 @@ window.INDICE = {
     ] },
     { ano: 2, inicio: "2026-03-01", materias: [
       { id: "fisiologia", nome: ["Fisiologia", "Fisiología"], provas: [["p", "2026-11-13T18:00:00-03:00"], ["f", "2026-12-15T16:00:00-03:00"]],
-        arquivos: ["materias/2ano/fisiologia/_base.js", "materias/2ano/fisiologia/endo.js", "materias/2ano/fisiologia/repro.js", "materias/2ano/fisiologia/neuro.js", "materias/2ano/fisiologia/neuro2.js", "materias/2ano/fisiologia/balance.js", "materias/2ano/fisiologia/cardiorresp.js", "materias/2ano/fisiologia/renal_dig.js"] },
+        arquivos: ["materias/2ano/fisiologia/_base.js", "materias/2ano/fisiologia/endo.js", "materias/2ano/fisiologia/repro.js", "materias/2ano/fisiologia/neuro.js", "materias/2ano/fisiologia/neuro2.js", "materias/2ano/fisiologia/balance.js", "materias/2ano/fisiologia/cardiorresp.js", "materias/2ano/fisiologia/renal_dig.js"],
+        paginas: [
+          { t: ["Parcial 1: balanço interno", "Parcial 1: balance interno"], s: ["Versão de 12/12", "Versión del 12/12"], a: "paginas/fisiologia/parcial1-balance-interno.html" },
+          { t: ["Parcial 2: sangue, respiratório e cardio", "Parcial 2: sangre, respiratorio y cardio"], s: ["Versão de 13/12", "Versión del 13/12"], a: "paginas/fisiologia/parcial2-hemostasia-resp-cardio.html" },
+          { t: ["Parcial 3: rim e digestivo", "Parcial 3: riñón y digestivo"], s: ["Versão de 14/12", "Versión del 14/12"], a: "paginas/fisiologia/parcial3-rinon-digestivo.html" }] },
       { id: "microbiologia", nome: ["Microbiologia", "Microbiología"], provas: [["p", "2026-11-18T14:30:00-03:00"], ["f", "2026-12-21T16:00:00-03:00"]],
-        arquivos: ["materias/2ano/microbiologia/_base.js", "materias/2ano/microbiologia/bacterias.js", "materias/2ano/microbiologia/virologia.js"] },
+        arquivos: ["materias/2ano/microbiologia/_base.js", "materias/2ano/microbiologia/bacterias.js", "materias/2ano/microbiologia/virologia.js"],
+        paginas: [
+          { t: ["Bactérias", "Bacterias"], s: ["Atlas completo, versão de 16/12", "Atlas completo, versión del 16/12"], a: "paginas/microbiologia/bacterias.html" },
+          { t: ["Fungos", "Hongos"], s: ["Atlas completo, versão de 18/12", "Atlas completo, versión del 18/12"], a: "paginas/microbiologia/hongos.html" },
+          { t: ["Parasitas e helmintos", "Parásitos y helmintos"], s: ["Por doença, com fotos reais; versão de 18/12", "Por enfermedad, con fotos reales; versión del 18/12"], a: "paginas/microbiologia/parasitos-helmintos.html" },
+          { t: ["Isolamento e biossegurança", "Aislamiento y bioseguridad"], s: ["Com a tabela da aula; versão de 17/12", "Con la tabla de la clase; versión del 17/12"], a: "paginas/microbiologia/aislamiento-bioseguridad/index.html" }] },
       { id: "bioquimica", nome: ["Bioquímica", "Bioquímica"], provas: [["f", "2026-12-09T19:00:00-03:00"]],
         arquivos: ["materias/2ano/bioquimica/_base.js", "materias/2ano/bioquimica/transducao.js", "materias/2ano/bioquimica/enzimas_vias.js", "materias/2ano/bioquimica/saldo_atp.js", "materias/2ano/bioquimica/hemoglobina.js", "materias/2ano/bioquimica/jejum_ferro.js", "materias/2ano/bioquimica/integracao.js"] },
       { id: "ipc", nome: ["IPC", "IPC"], provas: [["f", "2026-12-11T15:00:00-03:00"]],

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<title>Microbiología: aislamiento y bioseguridad</title>
+<meta name="claude:search" content="Mini atlas de estudio de bioseguridad para el final de Microbiología: tipos de aislamiento (precauciones estándar, de contacto, de gota y respiratorias), qué exige cada uno y en qué enfermedades se usa, con el porqué de cada caso. Tiene teoría con dibujos por colores, la tabla de aislamiento por enfermedad, flashcards con respuesta oculta y un juego para clasificar enfermedades por columna.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Misma familia visual que los atlas de bacterias y hongos.
+   Colores = los de la tabla de la clase: negro estándar, rojo contacto, azul gota, verde respiratorias. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11161c);--ink:light-dark(#17212b,#e9eef3);--mut:light-dark(#566270,#a3b0bd);--line:light-dark(#e3e8ee,#26313c);--card:light-dark(#f5f7fa,#18202a);--ok:light-dark(#137a43,#5bd08c);--bad:light-dark(#b3261e,#ff8a80);
+--E:light-dark(#1c1c1c,#cfd6dd);--C:light-dark(#d4161b,#ff6b6b);--G:light-dark(#1b2f7a,#8fa8ff);--R:light-dark(#2e7d32,#6fd27a);--c:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+header.band{padding-bottom:14px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+h2{font-size:clamp(24px,4vw,32px);margin:26px 0 10px}
+h3{font-size:19px;font-weight:800;margin:18px 0 8px}
+.sub{color:var(--mut);margin:.4em 0 1em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs a{flex:1;min-width:110px;max-width:190px;text-align:center;text-decoration:none;color:var(--ink);font-weight:700;padding:11px 12px;border-radius:12px;border:2px solid var(--line);min-height:46px}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:0 5px;white-space:nowrap;border:1px solid currentColor;margin-left:3px}
+.tag.m{color:var(--ok)}.tag.g{color:var(--mut);border-style:dashed}.tag.c{color:var(--bad)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.fig{margin:10px 0 18px}.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.fig svg text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+/* tarjetas por tipo */
+.tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.tipo{border:3px solid var(--k);border-radius:18px;overflow:hidden;background:var(--bg)}
+.tipo .hd{background:var(--k);color:var(--bg);padding:14px 16px;display:flex;gap:12px;align-items:center}
+.tipo .hd svg{width:46px;height:46px;flex:none}
+.tipo .hd h3{margin:0;color:inherit;font-size:22px}
+.tipo .hd p{margin:2px 0 0;font-size:14.5px;opacity:.92}
+.tipo dl{margin:0;padding:10px 16px 14px}
+.tipo dt{font:800 14px Archivo,sans-serif;color:var(--k);margin-top:10px}
+.tipo dd{margin:2px 0 0}
+.tipo ul{margin:2px 0 0;padding-left:1.1em}.tipo li{margin:3px 0}
+.kE{--k:var(--E)}.kC{--k:var(--C)}.kG{--k:var(--G)}.kR{--k:var(--R)}
+/* listas, pasos */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.box{background:var(--card);border-radius:14px;padding:4px 16px 14px}
+.box ol,.box ul{padding-left:1.2em;margin:6px 0}.box li{margin:5px 0}
+.trampa{border:2px dashed var(--bad);border-radius:14px;padding:4px 16px 14px;margin:14px 0}
+.trampa h3{color:var(--bad)}
+.trampa li{margin:8px 0}
+.pill{display:inline-block;font:700 12.5px/1.6 Archivo,sans-serif;color:#fff;background:var(--k);border-radius:999px;padding:0 9px;margin:0 3px 2px 0;white-space:nowrap}
+/* tabla visual */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.col{border:3px solid var(--k);border-radius:14px;overflow:hidden}
+.col h3{margin:0;background:var(--k);color:var(--bg);padding:10px 12px;font-size:17px}
+.col p{margin:8px 12px 4px;font-size:14px;color:var(--mut)}
+.col ul{list-style:none;margin:0;padding:4px 8px 10px}
+.col li button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;padding:7px 6px;border-radius:8px;cursor:pointer;min-height:40px}
+.col li button:hover{background:var(--card)}
+.col li button small{font-weight:400;color:var(--mut)}
+.col .foot{font-size:13.5px;color:var(--k);font-weight:700;margin:0 12px 10px}
+.orig summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+.orig img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+/* por enfermedad */
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:4px 2px 10px}
+.chip{flex:none;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--k)}
+.chip[aria-pressed=true]{background:var(--k);border-color:var(--k);color:var(--bg)}
+.chip[aria-pressed=true] i{background:var(--bg)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;min-height:44px}
+.sw input{width:22px;height:22px;accent-color:var(--ink)}
+.enf{border:2px solid var(--line);border-left:8px solid var(--k);border-radius:14px;margin:12px 0;padding:10px 14px 12px;scroll-margin-top:20px}
+.enf h3{margin:0 0 6px;font-size:18px}
+.enf .tp{margin:0 0 6px}
+.enf p{margin:4px 0}
+.enf .ex{font-size:15px;color:var(--mut)}
+.enf.flash{animation:fl 1.2s ease-out}@keyframes fl{from{background:var(--card)}}
+.oculto .enf .ans{filter:blur(7px);cursor:pointer;user-select:none}
+.oculto .enf .ans.on{filter:none}
+/* flashcards */
+.gate,.fc{border:3px solid var(--ink);border-radius:20px;padding:20px clamp(16px,3vw,28px);margin:14px 0}
+.gate h3{font-size:22px;margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.go{background:var(--ink);color:var(--bg);border:0;font:inherit;font-weight:700;padding:12px 20px;border-radius:12px;min-height:48px;cursor:pointer}
+.ghost{border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;padding:10px 16px;border-radius:12px;min-height:48px;cursor:pointer}
+.okb{background:var(--ok);color:var(--bg)}.nob{background:var(--bad);color:var(--bg)}
+.prog{height:10px;background:var(--card);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.prog b{display:block;height:100%;background:var(--ink);width:0}
+.meta{font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fq{font:800 clamp(24px,4.2vw,32px)/1.15 Archivo,sans-serif;margin:14px 0 16px;text-wrap:balance}
+.fa{border-top:2px solid var(--line);padding-top:12px;margin-top:6px}
+.fa .big{font:800 20px/1.3 Archivo,sans-serif;margin:0 0 6px}
+.fa p{margin:6px 0}
+.again{font-size:13px;font-weight:700;color:var(--bad)}
+.errs{padding-left:1.2em}.errs li{margin:8px 0}
+/* clasificar */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.tri button{border:3px solid var(--k);background:transparent;color:var(--k);font:800 16px Archivo,sans-serif;border-radius:14px;padding:14px 6px;min-height:64px;cursor:pointer}
+.tri button[aria-pressed=true]{background:var(--k);color:var(--bg)}
+.tri button:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--card)}
+.fb .v2{font:800 19px Archivo,sans-serif}.fb .v2.ok{color:var(--ok)}.fb .v2.no{color:var(--bad)}
+.note{font-size:14.5px;color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14.5px}
+[hidden]{display:none!important}
+@media(max-width:600px){.tri button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.enf.flash{animation:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Microbiología: aislamiento y bioseguridad</h1>
+<p class="sub">Final de Microbiología (UCES): lunes 21/12. Clase de Bioseguridad (Dra. Antonelli Sanz) y su <b>Tabla de Precauciones de Aislamiento según mecanismos de transmisión 2025</b>. Primero la teoría, después las flashcards. Marcas: <span class="tag m">clase</span> <span class="tag g">conocimiento general</span> <span class="tag c">confirmar con la profesora</span>. Lo clínico (tiempos de aislamiento, EPP exacto) confirmalo con el libro o con la profesora.</p>
+<nav class="tabs" aria-label="Secciones"><a href="#teoria">1 · Teoría</a><a href="#tabla">2 · Tabla</a><a href="#porque">3 · Por qué</a><a href="#flash">4 · Flashcards</a><a href="#clasificar">5 · Clasificar</a></nav>
+</div></header>
+
+<!-- ============ TEORÍA ============ -->
+<main id="v-teoria" class="band"><div class="wrap">
+<h2>Gota o aire: todo depende del tamaño de la partícula</h2>
+<figure class="fig">
+<svg viewBox="0 0 760 330" role="img" aria-label="Paciente que tose: las gotas grandes caen antes de un metro; los aerosoles pequeños quedan flotando y viajan más allá del metro.">
+<rect x="0" y="292" width="760" height="3" fill="var(--line)"/>
+<!-- paciente -->
+<g fill="var(--mut)"><circle cx="80" cy="70" r="30"/><rect x="52" y="104" width="56" height="120" rx="22"/><rect x="58" y="214" width="18" height="78" rx="8"/><rect x="84" y="214" width="18" height="78" rx="8"/></g>
+<!-- gotas grandes -->
+<g fill="var(--G)">
+<circle cx="140" cy="84" r="7"/><circle cx="168" cy="102" r="8"/><circle cx="196" cy="128" r="7"/><circle cx="214" cy="164" r="8"/><circle cx="228" cy="204" r="7"/><circle cx="238" cy="246" r="8"/><circle cx="246" cy="282" r="7"/>
+<circle cx="152" cy="118" r="6"/><circle cx="180" cy="150" r="7"/><circle cx="198" cy="196" r="6"/><circle cx="212" cy="240" r="7"/><circle cx="222" cy="280" r="6"/>
+</g>
+<!-- aerosoles -->
+<g fill="var(--R)">
+<circle cx="150" cy="70" r="2.6"/><circle cx="190" cy="62" r="2.6"/><circle cx="232" cy="80" r="2.6"/><circle cx="270" cy="58" r="2.6"/><circle cx="310" cy="88" r="2.6"/><circle cx="350" cy="66" r="2.6"/><circle cx="392" cy="96" r="2.6"/><circle cx="430" cy="72" r="2.6"/><circle cx="470" cy="104" r="2.6"/><circle cx="512" cy="78" r="2.6"/><circle cx="552" cy="112" r="2.6"/><circle cx="596" cy="86" r="2.6"/><circle cx="636" cy="120" r="2.6"/><circle cx="676" cy="94" r="2.6"/>
+<circle cx="260" cy="118" r="2.6"/><circle cx="330" cy="130" r="2.6"/><circle cx="410" cy="140" r="2.6"/><circle cx="490" cy="150" r="2.6"/><circle cx="570" cy="160" r="2.6"/><circle cx="650" cy="150" r="2.6"/><circle cx="296" cy="168" r="2.6"/><circle cx="380" cy="186" r="2.6"/><circle cx="460" cy="194" r="2.6"/><circle cx="540" cy="204" r="2.6"/><circle cx="620" cy="196" r="2.6"/><circle cx="700" cy="170" r="2.6"/>
+</g>
+<!-- otra persona -->
+<g fill="var(--mut)" opacity=".55"><circle cx="720" cy="110" r="26"/><rect x="696" y="140" width="48" height="104" rx="20"/><rect x="700" y="234" width="16" height="58" rx="7"/><rect x="724" y="234" width="16" height="58" rx="7"/></g>
+<!-- regla 1 m -->
+<line x1="110" y1="312" x2="262" y2="312" stroke="var(--ink)" stroke-width="2"/><line x1="110" y1="304" x2="110" y2="320" stroke="var(--ink)" stroke-width="2"/><line x1="262" y1="304" x2="262" y2="320" stroke="var(--ink)" stroke-width="2"/>
+<text x="186" y="328" text-anchor="middle" font-size="14" font-weight="700">1 metro</text>
+<text x="252" y="232" font-size="16" font-weight="700" style="fill:var(--G)">GOTA &gt; 5 µm</text>
+<text x="252" y="252" font-size="14">pesadas: caen antes del metro</text>
+<text x="420" y="40" font-size="16" font-weight="700" style="fill:var(--R)">AÉREA &lt; 5 µm</text>
+<text x="420" y="60" font-size="14">quedan suspendidas y viajan más allá del metro</text>
+</svg>
+<figcaption>Basado en la diapositiva "Precauciones basadas en el mecanismo de transmisión" y en el "Flujo de aerosolización" de la clase <span class="tag m">clase</span>. Las gotas grandes son las gotas de Flügge.</figcaption>
+</figure>
+
+<h2>Los 4 tipos, con los colores de la tabla</h2>
+<div class="tipos">
+ <article class="tipo kE">
+  <div class="hd"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 40V22a3 3 0 016 0v-8a3 3 0 016 0v-2a3 3 0 016 0v4a3 3 0 016 0v14c0 6-4 10-10 10h-4c-4 0-7-2-10-6l-6-8a3 3 0 015-3z" fill="currentColor"/></svg><div><h3>Estándar</h3><p>Con todos los pacientes, siempre</p></div></div>
+  <dl>
+   <dt>A quién</dt><dd>A todos los pacientes, sin importar el diagnóstico (tengan o no un estado infeccioso). <span class="tag m">clase</span></dd>
+   <dt>Qué incluye</dt><dd><ul><li>Higiene de manos con los 5 momentos de la OMS.</li><li>Ante sospecha de salpicaduras de sangre o fluidos: antiparras o barbijo o camisolín, y guantes.</li><li>Cortopunzantes en recipientes para tal fin. Las agujas no se reencapuchan.</li><li>Etiqueta de tos (higiene respiratoria).</li><li>Manejo seguro de equipos o materiales contaminados; limpieza y desinfección de superficies.</li></ul><span class="tag m">clase</span></dd>
+   <dt>Por qué</dt><dd>Cualquier paciente puede tener un agente transmisible sin saberlo. Por eso es la base y las otras tres se <b>suman</b> a esta. <span class="tag g">general</span></dd>
+  </dl>
+ </article>
+ <article class="tipo kC">
+  <div class="hd"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 44V20l6-8h16l6 8v24z" fill="currentColor"/><path d="M16 12l8 10 8-10" fill="none" stroke="var(--C)" stroke-width="3"/><circle cx="36" cy="34" r="8" fill="var(--bg)"/><path d="M33 34h6M36 31v6" stroke="var(--C)" stroke-width="2.5"/></svg><div><h3>Contacto</h3><p>Lo que pasa por manos, piel y superficies</p></div></div>
+  <dl>
+   <dt>Mecanismo</dt><dd>Contacto directo con el paciente (piel, lesiones, heces, secreciones) o indirecto con objetos y superficies contaminadas. <span class="tag g">general</span></dd>
+   <dt>Lo que dijo la clase</dt><dd>Desinfectar con soluciones a base de <b>cloro</b> o <b>peróxido de hidrógeno</b>. <span class="tag m">clase</span></dd>
+   <dt>Habitación y EPP</dt><dd>Habitación individual o cohorte; <b>guantes y camisolín</b> al entrar; equipos (tensiómetro, termómetro) de uso exclusivo. <span class="tag g">general</span> <span class="tag c">confirmar</span></dd>
+   <dt>Ejemplos de la tabla</dt><dd>Multirresistentes, VSR, entéricos, <i>C. difficile</i>, escabiosis…</dd>
+  </dl>
+ </article>
+ <article class="tipo kG">
+  <div class="hd"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 6c5 8 8 12 8 16a8 8 0 01-16 0c0-4 3-8 8-16zM34 20c4 6 6 9 6 12a6 6 0 01-12 0c0-3 2-6 6-12z" fill="currentColor"/><path d="M4 44h40" stroke="currentColor" stroke-width="3"/></svg><div><h3>Gota</h3><p>Gotas grandes, menos de 1 metro</p></div></div>
+  <dl>
+   <dt>Mecanismo</dt><dd>Partículas <b>&gt; 5 micrones</b> (gotas de Flügge) que <b>caen a menos de un metro</b>. Se contagia quien está cerca cuando el paciente tose, estornuda o habla. <span class="tag m">clase</span></dd>
+   <dt>Habitación</dt><dd>Individual o en cohorte, con <b>más de un metro</b> entre pacientes. <span class="tag m">clase</span></dd>
+   <dt>EPP</dt><dd><b>Barbijo quirúrgico</b> para acercarse a menos de 1 m; el paciente usa barbijo quirúrgico si sale del cuarto. Puerta puede quedar abierta. <span class="tag g">general</span> <span class="tag c">confirmar</span></dd>
+   <dt>Ejemplos de la tabla</dt><dd>Hib, meningococo, coqueluche, influenza, parotiditis, rubéola…</dd>
+  </dl>
+ </article>
+ <article class="tipo kR">
+  <div class="hd"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20c0-4 7-8 16-8s16 4 16 8v6c0 8-7 14-16 14S8 34 8 26z" fill="currentColor"/><circle cx="24" cy="27" r="5" fill="var(--bg)"/><path d="M4 22l4 2M44 22l-4 2" stroke="currentColor" stroke-width="3"/></svg><div><h3>Respiratorias (aérea)</h3><p>Partículas pequeñas que flotan</p></div></div>
+  <dl>
+   <dt>Mecanismo</dt><dd>Gotitas <b>&lt; 5 micras</b> que <b>quedan suspendidas</b> en el aire y <b>viajan más allá del metro</b>. La nube de aerosoles se distribuye por toda la habitación y sigue siendo contagiosa mucho tiempo. <span class="tag m">clase</span></dd>
+   <dt>Habitación</dt><dd>Individual con <b>presión negativa o filtros HEPA</b>, y la <b>puerta siempre cerrada</b>. <span class="tag m">clase</span></dd>
+   <dt>EPP</dt><dd>El personal usa <b>respirador N95</b> (no alcanza el quirúrgico); el paciente usa barbijo quirúrgico si tiene que salir. <span class="tag g">general</span> <span class="tag c">confirmar</span></dd>
+   <dt>Ejemplos de la tabla</dt><dd>TBC pulmonar, sarampión, varicela, hantavirus Andes…</dd>
+  </dl>
+ </article>
+</div>
+
+<div class="trampa">
+<h3>Trampas de la tabla: lo que aparece en dos columnas</h3>
+<ul>
+<li><b>Estreptococo beta hemolítico grupo A</b>: <span class="pill kC">Contacto</span> si es <b>cutáneo</b>; <span class="pill kG">Gota</span> si es <b>respiratorio, invasivo o escarlatina</b>.</li>
+<li><b>SARS-CoV-2</b>: <span class="pill kG">Gota</span> <b>sin</b> aerosolización; <span class="pill kR">Respiratorias</span> <b>con</b> aerosolización.</li>
+<li><b>Herpes zóster diseminado</b>: está en <span class="pill kC">Contacto</span> con asterisco (sumar respiratorias) y en <span class="pill kR">Respiratorias</span> con asterisco (sumar contacto). O sea: <b>las dos</b>.</li>
+<li><b>Varicela</b>: <span class="pill kR">Respiratorias</span> + <span class="pill kC">Contacto</span> (asterisco).</li>
+<li><b>Adenovirus</b>: <span class="pill kG">Gota</span> + <span class="pill kC">Contacto</span> (asterisco).</li>
+</ul>
+<p class="note">El asterisco de la tabla significa "sumar" la otra precaución. Las precauciones estándar se aplican siempre, además de cualquiera de estas. <span class="tag m">clase</span></p>
+</div>
+
+<h2>EPP: el orden importa</h2>
+<div class="steps">
+ <div class="box"><h3>Colocación (OPS)</h3><ol><li>Bata: ajustar en cuello y cintura.</li><li>Mascarilla quirúrgica o respirador.</li><li>Protección ocular (gafas).</li><li>Guantes, incluso sobre la muñeca.</li></ol><p class="note">Antes: retirar joyas, pelo recogido, higiene de manos con alcohol y verificar que el EPP esté íntegro. <span class="tag m">clase</span></p></div>
+ <div class="box"><h3>Retiro (OPS)</h3><ol><li>Guantes, técnica "guante con guante, piel con piel".</li><li>Bata, dándola vuelta al revés.</li><li>Higiene de manos.</li><li>Protección ocular, de atrás hacia adelante.</li><li>Mascarilla o respirador, de atrás hacia adelante.</li><li>Higiene de manos.</li></ol><p class="note"><b>Mayor riesgo de transmisión durante el retiro.</b> Evitar contacto del EPP con piel o ropa; descartar en contenedores de bioseguridad. <span class="tag m">clase</span></p></div>
+ <div class="box"><h3>Higiene de manos</h3><ul><li>5 momentos OMS: 1 antes de tocar al paciente; 2 antes de una tarea limpia o aséptica; 3 después del riesgo de exposición a líquidos corporales; 4 después de tocar al paciente; 5 después del contacto con el entorno del paciente.</li><li>Lavado con agua y jabón: <b>40 a 60 segundos</b>.</li></ul><span class="tag m">clase</span></div>
+</div>
+
+<h2>Lo demás de la clase, en corto</h2>
+<div class="steps">
+ <div class="box"><h3>Transporte de muestras</h3><ul><li>Cierre hermético</li><li>Triple envase</li><li>Rotulado de la muestra</li></ul><span class="tag m">clase</span></div>
+ <div class="box"><h3>Esterilización y desinfección</h3><ul><li><b>Esterilización</b>: elimina toda forma de vida, incluidas esporas (autoclave 121 a 134 °C con vapor saturado; peróxido de hidrógeno).</li><li><b>Alto nivel</b>: formas vegetativas, sin asegurar esporas.</li><li><b>Bajo nivel</b>: formas vegetativas, algunos hongos y virus lipídicos; no micobacterias ni esporas.</li></ul><span class="tag m">clase</span></div>
+ <div class="box"><h3>Por qué importa acá</h3><p>Por eso <i>C. difficile</i> (forma esporas) va en contacto y se limpia con cloro: el alcohol y la desinfección de bajo nivel no matan esporas. <span class="tag g">general</span></p></div>
+</div>
+<p class="row" style="margin-top:22px"><a class="go" href="#tabla" style="text-decoration:none">Seguir con la tabla →</a></p>
+</div></main>
+
+<!-- ============ TABLA ============ -->
+<main id="v-tabla" class="band" hidden><div class="wrap">
+<h2>La tabla, columna por columna</h2>
+<p class="note">Igual que la tabla de la clase (Epidemiología HNRG, 2025). Tocá una enfermedad para ver por qué va en esa columna.</p>
+<div class="cols" id="cols"></div>
+<details class="orig"><summary>Ver la lámina original de la clase</summary><img src="tabla.webp" alt="Tabla de Precauciones de Aislamiento según mecanismos de transmisión 2025, tal como aparece en la diapositiva de la clase." width="1337" height="799"></details>
+</div></main>
+
+<!-- ============ POR QUÉ ============ -->
+<main id="v-porque" class="band" hidden><div class="wrap">
+<h2>Cada enfermedad y su porqué</h2>
+<p class="note">La columna sale de la tabla de la clase <span class="tag m">clase</span>. El porqué (la vía de transmisión de cada agente) es conocimiento general <span class="tag g">general</span>, salvo donde dice otra cosa.</p>
+<div class="scroll" id="fchips" role="toolbar" aria-label="Filtrar por tipo"></div>
+<label class="sw"><input type="checkbox" id="ocultar"> Modo práctica: ocultar el tipo y el porqué (tocá para ver)</label>
+<div id="lista"></div>
+</div></main>
+
+<!-- ============ FLASHCARDS ============ -->
+<main id="v-flash" class="band" hidden><div class="wrap">
+<h2>Flashcards</h2>
+<div class="gate" id="gate">
+<h3>¿Ya terminaste la parte teórica?</h3>
+<p>Las tarjetas sirven para recuperar lo que ya leíste. Si todavía no pasaste por Teoría y Por qué, conviene hacerlo antes.</p>
+<p><b>Qué tarjetas querés?</b></p>
+<div class="row" id="mazos" role="radiogroup" aria-label="Mazo">
+<button class="ghost" data-m="todo" aria-pressed="true">Todo mezclado</button>
+<button class="ghost" data-m="enf" aria-pressed="false">Solo enfermedades</button>
+<button class="ghost" data-m="teo" aria-pressed="false">Solo teoría</button>
+</div>
+<div class="row" style="margin-top:14px"><button class="go" id="empezar">Sí, empezar</button><a class="ghost" href="#teoria" style="text-decoration:none;display:flex;align-items:center">Todavía no, ir a la teoría</a></div>
+</div>
+<div class="fc" id="fc" hidden>
+<div class="meta"><span id="fcount"></span><span id="ferr"></span></div>
+<div class="prog"><b id="fbar"></b></div>
+<p class="again" id="fagain" hidden>Repetición: la erraste antes</p>
+<p class="fq" id="fq"></p>
+<button class="go" id="ver">Ver respuesta</button>
+<div class="fa" id="fa" hidden>
+<div id="fans"></div>
+<div class="row" style="margin-top:14px"><button class="go okb" id="bien">Acerté</button><button class="go nob" id="mal">Me equivoqué</button></div>
+</div>
+</div>
+<div class="fc" id="ffin" hidden>
+<h3 style="margin-top:0">Terminaste</h3>
+<p id="fres"></p>
+<div id="ferrs"></div>
+<div class="row"><button class="go" id="otra">Otra ronda</button><button class="ghost" id="copiar" hidden>Copiar las que erré</button><span class="note" id="copiado"></span></div>
+<p class="note">Repaso espaciado: volvé a esta pestaña mañana (día 3) y el 20/12, el día antes del final. Pegá en la conversación las que erraste y te las devuelvo como tarjetas.</p>
+</div>
+</div></main>
+
+<!-- ============ CLASIFICAR ============ -->
+<main id="v-clasificar" class="band" hidden><div class="wrap">
+<h2>Clasificar: ¿qué precauciones suma?</h2>
+<p class="note">Las estándar van siempre. Marcá las precauciones extra (una o dos) y tocá Comprobar.</p>
+<div class="fc" id="cl">
+<div class="meta"><span id="ccount"></span><span id="cscore"></span></div>
+<p class="fq" id="cq"></p>
+<div class="tri" id="tri">
+<button class="kC" data-k="C" aria-pressed="false">Contacto</button>
+<button class="kG" data-k="G" aria-pressed="false">Gota</button>
+<button class="kR" data-k="R" aria-pressed="false">Respiratorias</button>
+</div>
+<div class="row"><button class="go" id="comprobar">Comprobar</button><button class="ghost" id="sig" hidden>Siguiente</button></div>
+<div class="fb" id="cfb" hidden></div>
+</div>
+</div></main>
+
+<footer class="band"><div class="wrap">
+<p>Fuente: clase de Bioseguridad de la cátedra (Bioseguridad.pptx de tu Drive, 25 diapositivas): tabla de aislamiento (Epidemiología HNRG 2025), precauciones por mecanismo de transmisión, flujo de aerosolización, EPP de la OPS y lavado de manos de la OMS. El porqué de cada enfermedad y el EPP de cada tipo son conocimiento general: confirmalos con la profesora o el libro.</p>
+</div></footer>
+
+<script>
+{
+const T={E:'Estándar',C:'Contacto',G:'Gota',R:'Respiratorias'};
+const D=[
+// CONTACTO
+{n:'Microorganismos multirresistentes',s:'EVR, BGN con carbapenemasas (KPC, OXA, MBL), SAMR',k:['C'],w:'Colonizan piel, heridas e intestino muchas veces sin síntomas y pasan de un paciente a otro por las manos del personal, los equipos y las superficies.',x:'Quedan pocos antibióticos que sirvan, así que cortar la transmisión en el hospital es lo principal.'},
+{n:'Virus Sincicial Respiratorio (VSR)',k:['C'],w:'Las secreciones respiratorias quedan en manos y objetos; el virus sobrevive horas en superficies y entra cuando uno se toca ojos o nariz.',x:'Por eso la tabla lo pone en contacto y no en gota.',c:'Algunas guías suman gota: confirmá qué pide la profesora.'},
+{n:'Metapneumovirus',k:['C'],w:'Pariente del VSR (misma familia, Pneumoviridae) y se maneja igual: secreciones en manos y superficies.'},
+{n:'Parainfluenza',k:['C'],w:'Secreciones respiratorias que pasan por contacto directo o por objetos contaminados.'},
+{n:'Patógenos entéricos',s:'Enterovirus, Rotavirus, Norovirus, Salmonella, E. coli O157, Shigella',k:['C'],w:'Transmisión fecal-oral: heces → manos, pañales, chatas y superficies → boca. Norovirus y rotavirus resisten mucho en el ambiente y alcanzan muy pocas partículas para infectar.',x:'Norovirus resiste el alcohol: lavado con agua y jabón y cloro. Tu clase: en contacto, desinfectar con cloro o peróxido de hidrógeno.'},
+{n:'Herpes simplex neonatal o mucocutáneo severo',k:['C'],w:'El virus está en las vesículas y en las secreciones de las lesiones; se contagia al tocarlas.'},
+{n:'Herpes zóster diseminado',k:['C','R'],w:'Las vesículas tienen virus (contacto) y, cuando está diseminado, el virus varicela-zóster también sale por vía aérea como en la varicela.',x:'En la tabla está en las dos columnas, con asterisco en cada una.'},
+{n:'Clostridium difficile',k:['C'],w:'Forma esporas que salen con las heces, duran meses en el ambiente y no se mueren con alcohol. Se contagia por manos y superficies.',x:'Tu clase: la desinfección de alto nivel no asegura matar esporas y la de bajo nivel no las afecta; solo la esterilización las elimina. Por eso lavado con agua y jabón y cloro.'},
+{n:'Escabiosis y pediculosis',k:['C'],w:'Son ectoparásitos (el ácaro Sarcoptes scabiei y los piojos) que pasan piel con piel y por ropa, ropa de cama y peines.'},
+{n:'Estreptococo beta hemolítico grupo A (cutáneo)',k:['C'],w:'En piel (impétigo, heridas, celulitis con secreción) S. pyogenes está en la secreción de la lesión y se contagia al tocarla.',x:'El mismo germen en faringe, invasivo o escarlatina va en gota.'},
+// GOTA
+{n:'Haemophilus influenzae tipo b',k:['G'],w:'Coloniza la nasofaringe y sale en gotas grandes al toser, estornudar o hablar; contagia a quien está a menos de 1 m.',c:'Suele mantenerse hasta 24 h de tratamiento efectivo: confirmar.'},
+{n:'Neisseria meningitidis (meningococo)',k:['G'],w:'Coloniza la nasofaringe y se transmite por gotas respiratorias en contacto cercano.',x:'Los contactos cercanos reciben quimioprofilaxis.',c:'Suele mantenerse hasta 24 h de tratamiento efectivo: confirmar.'},
+{n:'Mycoplasma pneumoniae',k:['G'],w:'Neumonía atípica que se contagia por gotas en contacto cercano (familia, escuela).'},
+{n:'Bordetella pertussis (coqueluche)',k:['G'],w:'Vive en el epitelio respiratorio ciliado y sale en gotas con los accesos de tos.',c:'Suele mantenerse hasta 5 días de antibiótico: confirmar.'},
+{n:'Adenovirus',k:['G','C'],w:'Se contagia por gotas, pero además es un virus sin envoltura que resiste mucho en superficies y también da conjuntivitis y diarrea.',x:'Por eso el asterisco: sumar contacto.'},
+{n:'Influenza',k:['G'],w:'Gotas respiratorias al toser y estornudar, y manos contaminadas.',c:'En procedimientos que generan aerosoles muchas guías piden N95: confirmar.'},
+{n:'Rinovirus',k:['G'],w:'Gotas y manos contaminadas con secreción nasal.'},
+{n:'SARS-CoV-2 (sin aerosolización)',k:['G'],w:'Sin procedimientos que generen aerosoles, se transmite por gotas respiratorias en contacto cercano.',x:'Con aerosolización pasa a respiratorias (ver la imagen de flujo de aerosolización de la clase).'},
+{n:'Parotiditis',k:['G'],w:'El virus está en la saliva y las secreciones respiratorias y se transmite por gotas.'},
+{n:'Parvovirus B19',k:['G'],w:'Se transmite por secreciones respiratorias (gotas); también por sangre y de madre a feto.'},
+{n:'Rubéola',k:['G'],w:'Gotas respiratorias.',x:'Importa alejar a embarazadas no inmunizadas por la rubéola congénita.'},
+{n:'Estreptococo beta hemolítico grupo A (respiratorio, invasivo, escarlatina)',k:['G'],w:'En faringitis y escarlatina S. pyogenes está en la faringe y sale en gotas al toser o hablar.',x:'El mismo germen en piel va en contacto.'},
+// RESPIRATORIAS
+{n:'TBC pulmonar',k:['R'],w:'M. tuberculosis sale en núcleos de gotitas muy pequeños (< 5 µm) que quedan suspendidos y viajan más allá del metro; alcanza con inhalar pocos bacilos.',x:'Tu clase: M. tuberculosis es grupo de riesgo 3. Solo la TBC pulmonar o laríngea contagia por aire; la extrapulmonar no.'},
+{n:'Sarampión',k:['R'],w:'Uno de los virus más contagiosos: queda en el aire en partículas pequeñas, incluso un tiempo después de que el paciente salió del cuarto.'},
+{n:'Varicela',k:['R','C'],w:'El virus varicela-zóster viaja por el aire en partículas pequeñas y además está en las vesículas.',x:'Por eso el asterisco: sumar contacto.'},
+{n:'SARS-CoV-2 (con aerosolización)',k:['R'],w:'Intubación, aspiración de secreciones, nebulización o ventilación no invasiva generan aerosoles < 5 µm que quedan en el aire: pasa de gota a respiratorias.',x:'La lista de procedimientos es conocimiento general.'},
+{n:'Síndrome pulmonar por hantavirus (virus Andes)',k:['R'],w:'Los hantavirus se contagian sobre todo de roedores (aerosoles de sus excretas), pero el virus Andes es el único con contagio de persona a persona documentado (brote de Epuyén, Chubut, 2018-2019).',c:'Confirmá con la clase de virología (hantavirus).'}
+];
+const TEO=[
+{q:'Gota: ¿qué tamaño tienen las partículas y hasta dónde llegan?',a:'Más de 5 micrones (gotas de Flügge); caen a menos de un metro.'},
+{q:'Aérea (respiratorias): ¿qué tamaño tienen las partículas y qué hacen?',a:'Menos de 5 micras; quedan suspendidas en el aire y viajan más allá del metro.'},
+{q:'¿Qué habitación pide la precaución de gota?',a:'Individual o en cohorte, con más de un metro de distancia entre pacientes.'},
+{q:'¿Qué habitación pide la precaución respiratoria (aérea)?',a:'Individual con presión negativa o filtros HEPA, y la puerta siempre cerrada.'},
+{q:'Precauciones de contacto: ¿con qué se desinfecta según la clase?',a:'Con soluciones a base de cloro o peróxido de hidrógeno.'},
+{q:'¿A quién se le aplican las precauciones estándar?',a:'A todos los pacientes, sin importar el diagnóstico.'},
+{q:'Estándar: ¿qué usás ante sospecha de salpicaduras de sangre o fluidos?',a:'Antiparras o barbijo o camisolín, y guantes.'},
+{q:'Estándar: ¿qué se hace con los cortopunzantes y las agujas?',a:'Se descartan en recipientes para tal fin; las agujas no se reencapuchan.'},
+{q:'Nombrá las precauciones universales de la clase (son 6).',a:'Higiene de manos (5 momentos OMS); manejo de cortopunzantes; EPP (guantes, barbijo, gafas o máscara facial, camisolín); etiqueta de tos; manejo seguro de equipos contaminados; limpieza y desinfección de superficies.'},
+{q:'¿En qué orden se coloca el EPP?',a:'1 bata, 2 mascarilla o respirador, 3 protección ocular, 4 guantes.'},
+{q:'¿En qué orden se retira el EPP?',a:'1 guantes, 2 bata al revés, 3 higiene de manos, 4 protección ocular, 5 mascarilla o respirador, 6 higiene de manos.'},
+{q:'¿En qué momento hay mayor riesgo de transmisión con el EPP?',a:'Durante el retiro.'},
+{q:'¿Cuáles son los 5 momentos de la higiene de manos?',a:'Antes de tocar al paciente; antes de una tarea limpia o aséptica; después del riesgo de exposición a líquidos corporales; después de tocar al paciente; después del contacto con el entorno del paciente.'},
+{q:'¿Cuánto dura el lavado de manos completo?',a:'40 a 60 segundos.'},
+{q:'¿Qué significa el asterisco en la tabla de aislamiento?',a:'Que hay que sumar otra precaución: en contacto, sumar respiratorias; en gota y en respiratorias, sumar contacto.'},
+{q:'¿Qué enfermedades de la tabla aparecen en dos columnas?',a:'EBHGA (cutáneo → contacto; respiratorio, invasivo o escarlatina → gota), SARS-CoV-2 (sin aerosolización → gota; con → respiratorias) y herpes zóster diseminado (contacto + respiratorias).'},
+{q:'Transporte de material biológico: ¿cuáles son los 3 requisitos?',a:'Cierre hermético, triple envase y rotulado de la muestra.'},
+{q:'¿Por qué C. difficile pide lavado con agua y jabón y cloro, y no solo alcohol?',a:'Porque forma esporas, y el alcohol y la desinfección de bajo nivel no las matan (la de alto nivel tampoco lo asegura).'}
+];
+const $=i=>document.getElementById(i);
+const pills=k=>k.map(x=>`<span class="pill k${x}">${T[x]}</span>`).join('');
+const sid=i=>'e'+i;
+
+/* Tabla */
+const colDef=[['E','Se aplicarán con todos los pacientes, sin importar el diagnóstico.'],['C','Pacientes con sospecha o diagnóstico confirmado de:'],['G','Pacientes con sospecha o diagnóstico confirmado de:'],['R','Pacientes con sospecha o diagnóstico confirmado de:']];
+const foot={C:'* sumar precauciones respiratorias',G:'* sumar precauciones de contacto',R:'* sumar precauciones de contacto'};
+const estItems=['Salpicaduras de sangre o fluidos: antiparras o barbijo o camisolín','Guantes','Cortopunzantes en recipientes para tal fin','No reencapuchar agujas'];
+$('cols').innerHTML=colDef.map(([k,p])=>{
+ let items;
+ if(k==='E')items=estItems.map(t=>`<li><button disabled style="cursor:default;font-weight:400">${t}</button></li>`).join('');
+ else{let idx=D.map((d,i)=>i).filter(i=>D[i].k[0]===k);
+  if(k==='R'){const hz=D.findIndex(d=>d.n.startsWith('Herpes zóster'));idx.splice(idx.indexOf(D.findIndex(d=>d.n==='Varicela'))+1,0,hz)}
+  items=idx.map(i=>{const d=D[i];return `<li><button data-go="${i}">${d.n}${d.k.length>1?'*':''}${d.s?`<br><small>${d.s}</small>`:''}</button></li>`}).join('')}
+ return `<section class="col k${k}"><h3>${T[k]}</h3><p>${p}</p><ul>${items}</ul>${foot[k]?`<p class="foot">${foot[k]}</p>`:''}</section>`}).join('');
+$('cols').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(filtro!=='todos'){filtro='todos';chips();lista()}location.hash='porque';setTimeout(()=>{const el=$(sid(b.dataset.go));if(el){el.scrollIntoView({block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}},150)});
+
+/* Por qué */
+let filtro='todos';
+const fopts=[['todos','Todas'],['C','Contacto'],['G','Gota'],['R','Respiratorias']];
+function chips(){$('fchips').innerHTML=fopts.map(([k,t])=>`<button class="chip ${k==='todos'?'':'k'+k}" data-f="${k}" aria-pressed="${filtro===k}">${k==='todos'?'':'<i></i>'}${t}</button>`).join('')}
+function lista(){
+ $('lista').innerHTML=D.map((d,i)=>[d,i]).filter(([d])=>filtro==='todos'||d.k.includes(filtro)).map(([d,i])=>`<article class="enf k${d.k[0]}" id="${sid(i)}"><h3>${d.n}</h3>${d.s?`<p class="ex">${d.s}</p>`:''}<div class="ans"><p class="tp">${pills(d.k)}</p><p><b>Por qué:</b> ${d.w} <span class="tag g">general</span></p>${d.x?`<p class="ex">${d.x}</p>`:''}${d.c?`<p class="ex"><span class="tag c">confirmar</span> ${d.c}</p>`:''}</div></article>`).join('');
+}
+$('fchips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filtro=b.dataset.f;chips();lista()});
+$('ocultar').addEventListener('change',e=>$('v-porque').classList.toggle('oculto',e.target.checked));
+$('lista').addEventListener('click',e=>{const a=e.target.closest('.ans');if(a&&$('v-porque').classList.contains('oculto'))a.classList.toggle('on')});
+chips();lista();
+
+/* Flashcards */
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let mazo='todo',deck=[],pos=0,total=0,errores=[],aciertos=0;
+$('mazos').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mazo=b.dataset.m;for(const x of $('mazos').children)x.setAttribute('aria-pressed',x===b)});
+function armar(){
+ const enf=D.map(d=>({q:`${d.n}${d.s?` (${d.s})`:''}: ¿qué aislamiento y por qué?`,big:pills(d.k),a:d.w+(d.x?' '+d.x:''),err:d.n}));
+ const teo=TEO.map(t=>({q:t.q,a:t.a,err:t.q}));
+ deck=shuffle(mazo==='enf'?enf:mazo==='teo'?teo:enf.concat(teo));
+ pos=0;total=deck.length;errores=[];aciertos=0;
+}
+function mostrar(){
+ const c=deck[pos];
+ $('fq').textContent=c.q;
+ $('fans').innerHTML=(c.big?`<p class="big">${c.big}</p>`:'')+`<p>${c.a}</p>`;
+ $('fa').hidden=true;$('ver').hidden=false;
+ $('fagain').hidden=!c.rep;
+ $('fcount').textContent=`Tarjeta ${pos+1} de ${deck.length}`;
+ $('ferr').textContent=`Aciertos ${aciertos} · Erradas ${errores.length}`;
+ $('fbar').style.width=(pos/deck.length*100)+'%';
+}
+$('empezar').addEventListener('click',()=>{armar();$('gate').hidden=true;$('ffin').hidden=true;$('fc').hidden=false;mostrar();$('ver').focus()});
+$('ver').addEventListener('click',()=>{$('fa').hidden=false;$('ver').hidden=true;$('bien').focus()});
+function next(ok){
+ const c=deck[pos];
+ if(ok){if(!c.rep)aciertos++}
+ else{if(!errores.includes(c.err))errores.push(c.err);deck.push({...c,rep:true})}
+ pos++;
+ if(pos>=deck.length)fin();else mostrar();
+}
+$('bien').addEventListener('click',()=>next(true));
+$('mal').addEventListener('click',()=>next(false));
+function fin(){
+ $('fc').hidden=true;$('ffin').hidden=false;
+ $('fres').textContent=`Acertaste ${aciertos} de ${total} a la primera.`;
+ $('ferrs').innerHTML=errores.length?`<p><b>Las que erraste (ya las repetiste al final):</b></p><ol class="errs">${errores.map(e=>`<li>${e}</li>`).join('')}</ol>`:'<p>Ninguna errada.</p>';
+ $('copiar').hidden=!errores.length;$('copiado').textContent='';
+}
+$('otra').addEventListener('click',()=>{$('ffin').hidden=true;$('gate').hidden=false});
+$('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Aislamiento, erradas:\n'+errores.map(e=>'- '+e).join('\n'));$('copiado').textContent='Copiado.'}catch(e){$('copiado').textContent='No se pudo copiar; seleccioná la lista a mano.'}});
+
+/* Clasificar */
+let cdeck=[],cpos=0,cok=0;
+function cnuevo(){cdeck=shuffle(D.map((d,i)=>i));cpos=0;cok=0;cmostrar()}
+function cmostrar(){
+ const d=D[cdeck[cpos]];
+ $('cq').textContent=d.n+(d.s?` (${d.s})`:'');
+ for(const b of $('tri').children){b.setAttribute('aria-pressed','false');b.disabled=false}
+ $('cfb').hidden=true;$('comprobar').hidden=false;$('sig').hidden=true;
+ $('ccount').textContent=`${cpos+1} de ${cdeck.length}`;$('cscore').textContent=`Correctas ${cok}`;
+}
+$('tri').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||b.disabled)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+$('comprobar').addEventListener('click',()=>{
+ const d=D[cdeck[cpos]];
+ const sel=[...$('tri').children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.k).sort().join('');
+ const ok=sel===[...d.k].sort().join('');
+ if(ok)cok++;
+ for(const b of $('tri').children)b.disabled=true;
+ $('cfb').innerHTML=`<p class="v2 ${ok?'ok':'no'}">${ok?'Correcto':'No era así'}</p><p>${pills(d.k)}</p><p>${d.w}</p>${d.x?`<p class="note">${d.x}</p>`:''}`;
+ $('cfb').hidden=false;$('comprobar').hidden=true;$('sig').hidden=false;$('cscore').textContent=`Correctas ${cok}`;$('sig').focus();
+});
+$('sig').addEventListener('click',()=>{cpos++;if(cpos>=cdeck.length){$('cq').textContent=`Terminaste: ${cok} de ${cdeck.length} correctas.`;$('cfb').hidden=true;$('sig').hidden=true;$('comprobar').hidden=true;const r=document.createElement('button');r.className='go';r.textContent='Otra vuelta';r.onclick=()=>{r.remove();cnuevo()};$('cl').appendChild(r)}else cmostrar()});
+cnuevo();
+
+/* Navegación por pestañas */
+const views=['teoria','tabla','porque','flash','clasificar'];
+function route(){
+ const h=location.hash.slice(1);const v=views.includes(h)?h:'teoria';
+ for(const x of views)$('v-'+x).hidden=x!==v;
+ for(const a of document.querySelectorAll('.tabs a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
