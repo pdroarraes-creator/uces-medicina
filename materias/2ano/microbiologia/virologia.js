@@ -304,6 +304,143 @@ window.registrarUnidade("microbiologia", "virologia", 6, (T, U, H) => {
         { id: "mat", r: T("Maturação", "Maduración"), d: T("<b>Protease:</b> cliva as proteínas e transforma o vírion imaturo em maduro. Bloqueada pelos <b>IP</b>.", "<b>Proteasa:</b> cliva las proteínas y convierte el virión inmaduro en maduro. Bloqueada por los <b>IP</b>.") }],
         { cap: T("Esquema próprio, simplificado, a partir do ciclo e da tabela de drogas das aulas. Confira com o material.", "Esquema propio, simplificado, a partir del ciclo y de la tabla de drogas de las clases. Verificá con el material.") });
     },
+    /* ===== 20/12/2026: figuras novas para HPV, gastroenterites, encefalite e raiva/hanta ===== */
+    hpvEpitelio: () => {
+      const r = mk(611), Y0 = 50, MB = 190;
+      const cel = (x, y, rx, ry, nr, nc) => `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${rx}" ry="${ry}" fill="#efd3c2" stroke="#c39a83" stroke-width=".9"/>` + (nr ? `<circle cx="${f(x)}" cy="${f(y)}" r="${nr}" fill="${nc || "#7a5a86"}"/>` : "");
+      const hex = (x, y, s, cor) => { let p = ""; for (let i = 0; i < 6; i++) { const a = i / 6 * 6.2832; p += f(x + s * Math.cos(a)) + "," + f(y + s * Math.sin(a)) + " "; } return `<polygon points="${p}" fill="${cor || "#b9302a"}" stroke="#fff" stroke-width=".6"/>`; };
+      const camadas = (x0, x1, de) => { let s = "";
+        for (let x = x0 + 8; x < x1; x += 15) s += cel(x, MB - 11, 6.5, 9, 3.2);
+        [[MB - 36, 11, 10], [MB - 60, 11, 10], [MB - 84, 12, 9]].forEach(([y, rx, ry], k) => { for (let x = x0 + (k % 2 ? 18 : 10); x < x1 - 4; x += 22) s += cel(x + (r() - .5) * 3, y + (r() - .5) * 3, rx, ry, 3); });
+        if (!de) [[Y0 + 30, 14, 6, 2.2], [Y0 + 16, 16, 4.5, 1.6], [Y0 + 6, 17, 3, 0]].forEach(([y, rx, ry, nr], k) => { for (let x = x0 + (k % 2 ? 16 : 8); x < x1 - 4; x += 30) s += cel(x, y, rx, ry, nr); });
+        return s; };
+      /* coluna C: células displásicas (núcleo grande, escuro, desordem) até 2/3 da espessura */
+      let disp = "";
+      for (let i = 0; i < 26; i++) { const x = 248 + r() * 96, y = 92 + r() * 90, s = 6 + r() * 5; disp += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(s + 2)}" ry="${f(s)}" fill="#e4bfae" stroke="#a87866" stroke-width=".9"/><circle cx="${f(x + (r() - .5) * 2)}" cy="${f(y)}" r="${f(s * .62)}" fill="#4a2f5a"/>`; }
+      disp += [[262, 178], [292, 176], [322, 179]].map(([x, y]) => `<path d="M${x - 3} ${y}h6" stroke="#ff6b5e" stroke-width="2.4" stroke-linecap="round"/>`).join("");
+      /* coluna B: coilócitos e vírions */
+      let coil = "";
+      [[134, Y0 + 30], [166, Y0 + 30], [198, Y0 + 30], [150, Y0 + 16], [184, Y0 + 16]].forEach(([x, y]) => { coil += `<ellipse cx="${x}" cy="${y}" rx="13" ry="6.5" fill="#fff" stroke="#c39a83" stroke-width=".9"/><path d="M${x - 3} ${y - 2}q2 -2 4 0t3 2q-2 3 -5 2t-2 -4z" fill="#3e2a4e"/>`; });
+      let vir = "";
+      for (let i = 0; i < 18; i++) vir += hex(128 + r() * 92, Y0 + 26 + r() * 50, 2.2);
+      for (let i = 0; i < 6; i++) vir += hex(126 + i * 17, Y0 - 10 - (i % 2) * 7, 2.6);
+      const epis = [134, 149, 164, 179, 194, 209].map(x => `<circle cx="${x}" cy="${MB - 11}" r="2.2" fill="none" stroke="#ff6b5e" stroke-width="1.2"/>`).join("");
+      const svg = `<svg class="sv" viewBox="0 0 360 286" role="img" aria-label="${T("Epitélio com três momentos do HPV: entrada por microlesão até a camada basal, ciclo produtivo com coilócitos na superfície e displasia nos tipos de alto risco", "Epitelio con tres momentos del VPH: entrada por microlesión hasta la capa basal, ciclo productivo con coilocitos en la superficie y displasia en los tipos de alto riesgo")}">
+        <style>.vz-rd{fill:var(--rd)}.vz-vi{fill:var(--vi)}.vz-bl{fill:var(--bl)}</style>
+        <rect x="8" y="${MB}" width="344" height="56" fill="#f2d6cf"/><path d="M8 ${MB + 30}C80 ${MB + 20} 140 ${MB + 42} 220 ${MB + 28}S320 ${MB + 22} 352 ${MB + 32}" stroke="#c0574f" stroke-width="6" fill="none" opacity=".55"/>
+        <rect x="8" y="${Y0}" width="344" height="${MB - Y0}" fill="#f8ebe2"/>
+        ${camadas(8, 120)}${camadas(120, 236)}
+        <g data-show="ent ciclo">${camadas(236, 352)}</g>
+        <g data-show="alto tudo">${[[Y0 + 30, 14, 6, 2.2], [Y0 + 16, 16, 4.5, 1.6], [Y0 + 6, 17, 3, 0]].map(([y, rx, ry, nr], k) => { let s = ""; for (let x = 236 + (k % 2 ? 16 : 8); x < 348; x += 30) s += cel(x, y, rx, ry, nr); return s; }).join("")}${disp}</g>
+        <path d="M8 ${MB}H352" stroke="#8a5a64" stroke-width="2"/>
+        <path d="M120 ${Y0 - 4}V${MB + 52}M236 ${Y0 - 4}V${MB + 52}" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <g data-on="ent tudo"><path d="M52 ${Y0}L64 ${MB - 18}L76 ${Y0}Z" fill="#fff" stroke="#c39a83"/>${hex(64, Y0 - 12, 3)}${hex(62, Y0 + 40, 3)}${hex(66, Y0 + 84, 3)}${hex(64, MB - 22, 3)}<path d="M64 ${Y0 - 4}V${MB - 26}" stroke="#b9302a" stroke-width="1.2" stroke-dasharray="3 3"/>
+          ${tx(14, 24, T("1 · Entrada", "1 · Entrada"), { c: "hv-l" })}${tx(14, MB + 70, T("microlesão até", "microlesión hasta"), { c: "mut" })}${tx(14, MB + 84, T("a camada basal", "la capa basal"), { c: "mut" })}</g>
+        <g data-on="ciclo tudo">${epis}${coil}${vir}${tx(126, 24, T("2 · Ciclo", "2 · Ciclo"), { c: "hv-l" })}${tx(126, MB + 70, T("replica ao subir;", "replica al subir;"), { c: "mut" })}${tx(126, MB + 84, T("coilócitos em cima", "coilocitos arriba"), { c: "mut" })}</g>
+        <g data-on="alto tudo">${tx(242, 24, T("3 · Alto risco", "3 · Alto riesgo"), { c: "hv-l" })}${tx(242, MB + 70, T("DNA integrado;", "ADN integrado;"), { c: "mut" })}${tx(242, MB + 84, T("displasia sobe", "displasia sube"), { c: "mut" })}</g>
+      </svg>`;
+      return U.estados(T("HPV no epitélio", "VPH en el epitelio"), svg, [
+        { id: "tudo", r: T("Os três", "Los tres"), d: T("O HPV infecta a <b>camada basal</b>, replica acompanhando a <b>diferenciação do queratinócito</b> e, nos tipos de <b>alto risco</b> que persistem, integra o DNA e causa <b>displasia</b>. Hexágonos vermelhos: vírions.", "El VPH infecta la <b>capa basal</b>, replica acompañando la <b>diferenciación del queratinocito</b> y, en los tipos de <b>alto riesgo</b> que persisten, integra el ADN y causa <b>displasia</b>. Hexágonos rojos: viriones.") },
+        { id: "ent", r: T("Entrada", "Entrada"), d: T("Por <b>contato direto</b> com a pele ou a mucosa genital, o vírus passa por uma <b>microlesão</b> e chega às células da <b>camada basal</b>. É um vírus <b>nu</b>, com capsídeo de <b>L1</b> (principal) e <b>L2</b>.", "Por <b>contacto directo</b> con la piel o la mucosa genital, el virus pasa por una <b>microlesión</b> y llega a las células de la <b>capa basal</b>. Es un virus <b>desnudo</b>, con cápside de <b>L1</b> (principal) y <b>L2</b>.") },
+        { id: "ciclo", r: T("Ciclo produtivo", "Ciclo productivo"), d: T("Na basal o DNA circular fica como <b>epissomo</b>, em poucas cópias (anéis); ao subir as camadas, o vírus <b>replica muito</b> e sai com a descamação. Os <b>coilócitos</b>, com halo claro em volta de um núcleo enrugado, são o que o <b>Papanicolau</b> mostra. Em geral resolve em meses.", "En la basal el ADN circular queda como <b>episoma</b>, en pocas copias (anillos); al subir las capas, el virus <b>replica mucho</b> y sale con la descamación. Los <b>coilocitos</b>, con halo claro alrededor de un núcleo arrugado, son lo que muestra el <b>Papanicolaou</b>. En general resuelve en meses.") },
+        { id: "alto", r: T("Alto risco", "Alto riesgo"), d: T("Nos tipos <b>16 e 18</b> (e outros de alto risco), uma pequena parte das infecções <b>persiste</b>: o DNA viral fica <b>integrado</b> ao genoma (traço vermelho no núcleo), as células perdem a maturação e a <b>displasia</b> sobe a partir da basal. Pode virar <b>câncer de colo do útero</b>. Os tipos 6 e 11 dão verrugas e lesões benignas.", "En los tipos <b>16 y 18</b> (y otros de alto riesgo), un pequeño porcentaje de las infecciones <b>persiste</b>: el ADN viral queda <b>integrado</b> al genoma (trazo rojo en el núcleo), las células pierden la maduración y la <b>displasia</b> sube desde la basal. Puede convertirse en <b>cáncer de cuello uterino</b>. Los tipos 6 y 11 dan verrugas y lesiones benignas.") }],
+        { cap: T("Corte de epitélio, ilustração própria e simplificada. Epissomo e o aspecto do coilócito são conhecimento geral (no slide o ciclo está em imagem). Confira com o material.", "Corte de epitelio, ilustración propia y simplificada. Episoma y el aspecto del coilocito son conocimiento general (en el slide el ciclo está en imagen). Verificá con el material.") });
+    },
+    rotaNSP4: () => {
+      const dot = (x, y, cor, rr) => `<circle cx="${f(x)}" cy="${f(y)}" r="${rr || 2.6}" fill="${cor}"/>`;
+      const gota = (x, y) => `<path d="M${x} ${y - 6}C${x + 4} ${y - 1} ${x + 4} ${y + 3} ${x} ${y + 3}C${x - 4} ${y + 3} ${x - 4} ${y - 1} ${x} ${y - 6}Z" fill="#4c8fd6"/>`;
+      let mv = ""; for (let x = 24; x < 342; x += 6) mv += `<rect x="${x}" y="74" width="3.4" height="12" rx="1.7" fill="#e0b9a6"/>`;
+      const roda = (x, y) => { let s = `<circle cx="${x}" cy="${y}" r="17" fill="#f4c987" stroke="#b8792c" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="12" fill="#e2a65c"/><circle cx="${x}" cy="${y}" r="6.5" fill="#9a5b22"/>`;
+        for (let i = 0; i < 12; i++) { const a = i / 12 * 6.2832; s += `<path d="M${f(x + 6.5 * Math.cos(a))} ${f(y + 6.5 * Math.sin(a))}L${f(x + 17 * Math.cos(a))} ${f(y + 17 * Math.sin(a))}" stroke="#7a4518" stroke-width="1"/>`; } return s; };
+      let ca = ""; [[96, 118], [112, 106], [128, 118], [120, 132], [140, 104], [150, 122], [104, 140], [136, 146]].forEach(([x, y]) => { ca += dot(x, y, "#e08a1e"); });
+      const svg = `<svg class="sv" viewBox="0 0 360 282" role="img" aria-label="${T("Enterócitos do intestino delgado: o rotavírus entra, a NSP4 sobe o cálcio, abre o canal de cloro, sai cloro e água para a luz; o cálcio também libera serotonina que ativa o nervo vago", "Enterocitos del intestino delgado: el rotavirus entra, la NSP4 sube el calcio, abre el canal de cloro, sale cloro y agua a la luz; el calcio también libera serotonina que activa el nervio vago")}">
+        <style>.vz-rd{fill:var(--rd)}.vz-bl{fill:var(--bl)}.vz-am{fill:var(--am)}.vz-vi{fill:var(--vi)}</style>
+        ${tx(352, 18, T("luz do intestino delgado", "luz del intestino delgado"), { a: "end", c: "mut" })}
+        <rect x="20" y="84" width="154" height="128" rx="10" fill="#f6e2d6" stroke="#c39a83" stroke-width="1.2"/><rect x="186" y="84" width="154" height="128" rx="10" fill="#f6e2d6" stroke="#c39a83" stroke-width="1.2"/>${mv}
+        <ellipse cx="58" cy="182" rx="22" ry="14" fill="#cbb2d6" stroke="#8f6aa3"/><ellipse cx="300" cy="126" rx="22" ry="14" fill="#cbb2d6" stroke="#8f6aa3"/>
+        <path d="M84 150q10 -8 20 0t20 0t20 0" stroke="#8f6aa3" stroke-width="3" fill="none" opacity=".7"/>
+        <rect x="8" y="212" width="344" height="60" fill="#f2d6cf" opacity=".7"/>
+        <g data-on="ent tudo">${roda(64, 42)}<path d="M64 62C64 78 72 92 78 104" stroke="#b8792c" stroke-width="1.8" fill="none" stroke-dasharray="4 3" marker-end="url(#rtA)"/>${tx(88, 40, T("rotavírus", "rotavirus"), { c: "hv-l" })}</g>
+        <g data-on="nsp4 tudo"><circle cx="76" cy="122" r="4" fill="#7d4fa0"/><circle cx="68" cy="132" r="4" fill="#7d4fa0"/>${tx(28, 110, "NSP4", { c: "vz-vi" })}${ca}${tx(98, 172, "Ca²⁺ ↑", { c: "vz-am" })}</g>
+        <g data-on="cl tudo"><rect x="150" y="74" width="5" height="14" fill="#2f7f4f"/><rect x="161" y="74" width="5" height="14" fill="#2f7f4f"/>${tx(146, 104, "Cl⁻", { c: "hv-l" })}<path d="M158 72V44" stroke="#2f7f4f" stroke-width="2" marker-end="url(#rtA)"/>${gota(176, 56)}${gota(186, 42)}${gota(196, 58)}${gota(178, 30)}${tx(206, 52, T("Cl⁻ + água → diarreia", "Cl⁻ + agua → diarrea"), { c: "vz-bl" })}
+          <path d="M174 70l6 6l-6 6l6 6" stroke="#b9302a" stroke-width="2" fill="none"/></g>
+        <g data-on="vago tudo">${[[262, 196], [276, 202], [290, 196], [250, 204]].map(([x, y]) => dot(x, y, "#c0392b", 3)).join("")}${tx(196, 178, T("serotonina", "serotonina"), { c: "vz-rd" })}<path d="M268 206V226" stroke="#c0392b" stroke-width="1.8" marker-end="url(#rtA)"/>
+          <path d="M150 240C190 232 230 248 270 238S330 232 352 240" stroke="#d4a22a" stroke-width="4" fill="none"/>${tx(20, 244, T("nervo vago", "nervio vago"), { c: "vz-am" })}${tx(20, 266, T("→ náusea, vômito e ↑ motilidade", "→ náusea, vómito y ↑ motilidad"), { c: "mut" })}</g>
+        <defs><marker id="rtA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      </svg>`;
+      return U.estados(T("Rotavírus: como a NSP4 causa diarreia", "Rotavirus: cómo la NSP4 causa diarrea"), svg, [
+        { id: "tudo", r: T("Tudo", "Todo"), d: T("Vírus nu, de <b>RNA de dupla fita segmentado</b>, com tropismo exclusivo pelos <b>enterócitos do intestino delgado</b>. A <b>NSP4</b> é uma enterotoxina: sobe o Ca²⁺, que puxa Cl⁻ e água para a luz (diarreia secretória) e libera serotonina (vômito e motilidade).", "Virus desnudo, de <b>ARN bicatenario segmentado</b>, con tropismo exclusivo por los <b>enterocitos del intestino delgado</b>. La <b>NSP4</b> es una enterotoxina: sube el Ca²⁺, que arrastra Cl⁻ y agua a la luz (diarrea secretora) y libera serotonina (vómito y motilidad).") },
+        { id: "ent", r: T("Entrada", "Entrada"), d: T("Capsídeo icosaédrico de <b>dupla camada</b>, com aspecto de <b>roda</b>. A camada externa é digerida no tubo digestivo e o vírus vira uma <b>partícula subviral infecciosa</b>, que entra no enterócito. VP7 e VP4 definem o sorotipo; VP6, o grupo (A na doença humana).", "Cápside icosaédrica de <b>doble capa</b>, con aspecto de <b>rueda</b>. La capa externa se digiere en el tubo digestivo y el virus pasa a ser una <b>partícula subviral infecciosa</b>, que entra al enterocito. VP7 y VP4 definen el serotipo; VP6, el grupo (A en la enfermedad humana).") },
+        { id: "nsp4", r: "NSP4", d: T("A <b>NSP4</b> (proteína não estrutural) age como <b>enterotoxina</b> e <b>aumenta o Ca²⁺</b> dentro da célula (pontos laranja).", "La <b>NSP4</b> (proteína no estructural) actúa como <b>enterotoxina</b> y <b>aumenta el Ca²⁺</b> dentro de la célula (puntos naranja).") },
+        { id: "cl", r: T("Cl⁻ e água", "Cl⁻ y agua"), d: T("O Ca²⁺ abre <b>canais de Cl⁻ dependentes de Ca²⁺</b> na membrana apical: o Cl⁻ sai e <b>puxa água</b> para a luz, <b>diarreia secretória</b>. Também há ruptura de junções (zigue-zague vermelho) e falha na absorção de água.", "El Ca²⁺ abre <b>canales de Cl⁻ dependientes de Ca²⁺</b> en la membrana apical: el Cl⁻ sale y <b>arrastra agua</b> a la luz, <b>diarrea secretora</b>. También hay ruptura de uniones (zigzag rojo) y falla en la absorción de agua.") },
+        { id: "vago", r: T("Vômito", "Vómito"), d: T("O Ca²⁺ também induz <b>serotonina</b> (mais <b>motilidade</b>) e ativa o <b>nervo vago</b>: <b>náuseas e vômitos</b>. Por isso a criança de 4 a 36 meses desidrata rápido.", "El Ca²⁺ también induce <b>serotonina</b> (más <b>motilidad</b>) y activa el <b>nervio vago</b>: <b>náuseas y vómitos</b>. Por eso el niño de 4 a 36 meses se deshidrata rápido.") }],
+        { cap: T("Dois enterócitos, ilustração própria e simplificada. Que a serotonina sai da célula vizinha (enterocromafim) é conhecimento geral. Confira com o material.", "Dos enterocitos, ilustración propia y simplificada. Que la serotonina sale de la célula vecina (enterocromafín) es conocimiento general. Verificá con el material.") });
+    },
+    encefFluxo: () => {
+      const cx = (id, x, y, w, h, cor, l1, l2) => `<g data-on="${id} tudo"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="var(--sunk)" stroke="${cor}" stroke-width="1.6"/>${tx(x + 10, y + (l2 ? 17 : 22), l1, { c: "hv-l" })}${l2 ? tx(x + 10, y + 32, l2, { c: "mut" }) : ""}</g>`;
+      const ar = (d, on, l, lx, ly) => `<g data-on="${on} tudo"><path d="${d}" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#enA)"/>${l ? tx(lx, ly, l, { c: "mut" }) : ""}</g>`;
+      const metade = `<path d="M0 -46C14 -46 30 -44 42 -34C52 -26 56 -12 54 0C54 6 50 8 44 6L34 4C44 8 52 14 50 24C48 34 38 40 26 38C18 37 12 32 10 26L8 30V46H0Z" fill="#efd8cf" stroke="#a87866" stroke-width="1.3" stroke-linejoin="round"/><path d="M34 4L14 2M8 -36C16 -30 24 -32 30 -24M14 -18C24 -14 32 -18 40 -10M20 -2C26 2 30 0 34 4M22 26C28 30 34 28 40 24" fill="none" stroke="#a87866" stroke-width="1"/>`;
+      const cerebro = `<g transform="translate(250 176)">${metade}<g transform="scale(-1 1)">${metade}</g><path d="M0 -46V20" stroke="#a87866" stroke-width="1.1"/>
+        <g data-on="rm tudo"><ellipse cx="-17" cy="27" rx="8" ry="6" fill="#b9302a" opacity=".8"/><ellipse cx="17" cy="27" rx="8" ry="6" fill="#b9302a" opacity=".8"/></g></g>`;
+      const svg = `<svg class="sv" viewBox="0 0 360 272" role="img" aria-label="${T("Fluxo inicial na suspeita de encefalite: ABCD e glicemia, contraindicação clínica da punção, tomografia, punção lombar, aciclovir se a demora passa de 6 horas; e corte do cérebro com os lobos temporais mediais", "Flujo inicial ante sospecha de encefalitis: ABCD y glucemia, contraindicación clínica de la punción, tomografía, punción lumbar, aciclovir si la demora pasa de 6 horas; y corte del cerebro con los lóbulos temporales mediales")}">
+        <defs><marker id="enA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+        ${cx("abc", 8, 8, 168, 40, "#3f6a9c", T("Encefalopatia + febre", "Encefalopatía + fiebre"), T("ABCD e glicemia", "ABCD y glucemia"))}
+        ${ar("M92 48V64", "abc pl")}
+        ${cx("pl", 8, 66, 168, 40, "#c5762a", T("Contraindica a PL?", "¿Contraindica la PL?"), T("Glasgow < 12, foco…", "Glasgow < 12, foco…"))}
+        ${ar("M176 86H198", "pl", T("sim", "sí"), 180, 80)}
+        ${cx("pl", 200, 66, 152, 40, "#c5762a", T("TC urgente", "TC urgente"), T("antes de puncionar", "antes de punzar"))}
+        ${ar("M92 106V122", "pl", T("não", "no"), 98, 118)}${ar("M276 106V112Q276 130 182 136", "pl")}
+        ${cx("pl", 8, 124, 168, 40, "#2f7f4f", T("Punção lombar", "Punción lumbar"), T("LCR: PCR viral, cultura", "LCR: PCR viral, cultivo"))}
+        ${cx("acv", 8, 180, 168, 50, "#b9302a", T("Demora > 6 h?", "¿Demora > 6 h?"), T("aciclovir EV já", "aciclovir EV ya"))}
+        <g data-on="acv tudo">${tx(18, 224, T("via oral não chega ao LCR", "vía oral no llega al LCR"), { c: "mut" })}</g>
+        ${cerebro}
+        <g data-on="rm tudo">${tx(250, 252, T("HSV: lobos temporais", "HSV: lóbulos temporales"), { a: "middle", c: "hv-l" })}${tx(250, 266, T("mediais (RM)", "mediales (RM)"), { a: "middle", c: "mut" })}</g>
+      </svg>`;
+      return U.estados(T("Encefalite: primeiras horas", "Encefalitis: primeras horas"), svg, [
+        { id: "tudo", r: T("Fluxo", "Flujo"), d: T("<b>Critério central: encefalopatia</b>, mais febre, convulsões, foco, EEG, pleocitose ou imagem. Estabilizar, ver se a punção é segura, puncionar e não atrasar o <b>aciclovir</b>.", "<b>Criterio central: encefalopatía</b>, más fiebre, convulsiones, foco, EEG, pleocitosis o imagen. Estabilizar, ver si la punción es segura, punzar y no demorar el <b>aciclovir</b>.") },
+        { id: "abc", r: "ABCD", d: T("Primeiro <b>ABCD e glicemia</b>. Considerar imunossupressão, viagens e vacinas, exantema, drogas, mordidas ou picadas.", "Primero <b>ABCD y glucemia</b>. Considerar inmunosupresión, viajes y vacunas, exantema, drogas, mordeduras o picaduras.") },
+        { id: "pl", r: T("Punção", "Punción"), d: T("Contraindicações clínicas da PL: <b>Glasgow &lt; 12</b> ou queda de 2 pontos, <b>sinais de foco</b>, <b>papiledema</b>, convulsões, olhos de boneca, imunocomprometimento, choque, coagulopatia. Se houver: <b>TC urgente</b>; sem contraindicação na imagem, puncionar. LCR: pressão de abertura, glicose, proteína, cultura x2, <b>PCR viral</b>, lactato.", "Contraindicaciones clínicas de la PL: <b>Glasgow &lt; 12</b> o caída de 2 puntos, <b>signos de foco</b>, <b>papiledema</b>, convulsiones, ojos de muñeca, inmunocompromiso, shock, coagulopatía. Si hay: <b>TC urgente</b>; sin contraindicación en la imagen, punzar. LCR: presión de apertura, glucosa, proteína, cultivo x2, <b>PCR viral</b>, lactato.") },
+        { id: "acv", r: T("Aciclovir", "Aciclovir"), d: T("Se a espera pela punção passar de <b>6 h</b>, começar o <b>aciclovir venoso</b> já. É venoso porque a via oral não atinge boa concentração no LCR. Doses: confira no slide.", "Si la espera por la punción pasa de <b>6 h</b>, empezar el <b>aciclovir endovenoso</b> ya. Es endovenoso porque la vía oral no alcanza buena concentración en el LCR. Dosis: verificá en el slide.") },
+        { id: "rm", r: T("RM", "RM"), d: T("A TC é pouco sensível no início. Na <b>RM</b>, a encefalite herpética mostra hemorragia, necrose e edema nos <b>lobos temporais mediais</b>, com extensão ao sistema límbico (cíngulo, hipocampo) e ao córtex frontal inferolateral; poupa os núcleos lentiformes.", "La TC es poco sensible al inicio. En la <b>RM</b>, la encefalitis herpética muestra hemorragia, necrosis y edema en los <b>lóbulos temporales mediales</b>, con extensión al sistema límbico (cíngulo, hipocampo) y a la corteza frontal inferolateral; respeta los núcleos lenticulares.") }],
+        { cap: T("Fluxo próprio a partir dos slides da aula; o cérebro é um corte esquemático. Confira com o material.", "Flujo propio a partir de los slides de la clase; el cerebro es un corte esquemático. Verificá con el material.") });
+    },
+    zoonoses: () => {
+      const pill = (x, y, w, l) => `<rect x="${x}" y="${y}" width="${w}" height="24" rx="12" fill="var(--sunk)" stroke="#8a6d5a"/>${tx(x + w / 2, y + 16, l, { a: "middle" })}`;
+      const bala = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-6 -3H3A3 3 0 0 1 3 3H-6Z" fill="#b9302a"/></g>`;
+      /* raiva: braço com mordida, nervo até a medula e o cérebro */
+      const raiva = `<g data-show="raiva">
+        ${pill(12, 10, 74, T("morcego", "murciélago"))}${pill(92, 10, 50, T("cão", "perro"))}${pill(148, 10, 54, T("gato", "gato"))}
+        ${tx(12, 54, T("pela saliva:", "por la saliva:"), { c: "hv-l" })}${tx(12, 70, T("mordida ou lambida", "mordedura o lamedura"), { c: "mut" })}${tx(12, 84, T("em ferida", "en herida"), { c: "mut" })}
+        <path d="M30 200C70 190 120 186 170 170L196 150" stroke="#d9b39d" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <circle cx="36" cy="200" r="16" fill="#e8c4ac"/><path d="M28 196l4 4m2 -6l4 5" stroke="#b9302a" stroke-width="2.2" stroke-linecap="round"/>
+        ${tx(14, 236, T("mordida", "mordedura"), { c: "hv-l" })}
+        <path d="M40 200C90 192 130 184 170 168L200 148L230 120V90" stroke="#d4a22a" stroke-width="3" fill="none"/>
+        ${bala(80, 194, -8)}${bala(130, 184, -14)}${bala(186, 158, -34)}${bala(228, 112, -90)}
+        <rect x="222" y="86" width="16" height="130" rx="8" fill="#e9ddd2" stroke="#a88f7c"/>${tx(246, 196, T("medula", "médula"), { c: "mut" })}
+        <path d="M230 86C196 86 190 58 206 44C222 28 252 26 270 36C292 46 300 70 282 86C268 96 246 92 230 86Z" fill="#efd8cf" stroke="#a87866" stroke-width="1.3"/>${bala(252, 60, 0)}${bala(264, 72, 30)}
+        <path d="M262 84C256 70 272 64 280 72" fill="none" stroke="#a87866"/><path d="M214 60C226 50 240 54 246 46M232 76C246 70 254 76 266 70" fill="none" stroke="#a87866" stroke-width="1.1"/><ellipse cx="276" cy="88" rx="16" ry="9" fill="#e4c7bb" stroke="#a87866"/>${tx(250, 124, "SNC", { c: "hv-l" })}${tx(250, 140, T("quase sempre", "casi siempre"), { c: "mut" })}${tx(250, 154, T("fatal", "fatal"), { c: "mut" })}
+      </g>`;
+      /* hanta: roedor, excretas, aerossol, alvéolo com capilar que vaza */
+      let aer = ""; const r = mk(93); for (let i = 0; i < 16; i++) aer += `<circle cx="${f(102 + r() * 60)}" cy="${f(70 + r() * 50)}" r="${f(1.6 + r() * 1.6)}" fill="#8a6d5a" opacity=".7"/>`;
+      const hanta = `<g data-show="hanta pulmao">
+        <g data-on="hanta"><ellipse cx="48" cy="150" rx="30" ry="18" fill="#9b8b80"/><circle cx="78" cy="138" r="12" fill="#9b8b80"/><circle cx="74" cy="126" r="6" fill="#b8a79c"/><circle cx="84" cy="137" r="1.8" fill="#222"/><path d="M18 156C2 164 4 178 18 182" stroke="#9b8b80" stroke-width="2.4" fill="none"/>
+          ${[[60, 176], [70, 180], [52, 182]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1.8" fill="#6b5446"/>`).join("")}<path d="M40 184q8 4 16 0" stroke="#d4b23a" stroke-width="3" fill="none"/>
+          ${tx(12, 212, T("roedor: urina, fezes, saliva", "roedor: orina, heces, saliva"), { c: "mut" })}${aer}<path d="M108 128C130 96 150 80 172 76" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#hzA)"/>
+          ${tx(98, 40, T("aerossol → inalação", "aerosol → inhalación"), { c: "hv-l" })}</g>
+        <g data-on="pulmao"><circle cx="262" cy="110" r="58" fill="#e8f1fb" stroke="#7aa0c8" stroke-width="2"/>${tx(262, 72, T("alvéolo", "alvéolo"), { a: "middle", c: "mut" })}
+          <path d="M186 186C222 172 302 172 340 186" stroke="#c0574f" stroke-width="22" fill="none" stroke-linecap="round" opacity=".75"/>
+          ${[214, 244, 274, 304].map(x => `<ellipse cx="${x}" cy="${178 - (x - 262) * (x - 262) / 900}" rx="11" ry="4" fill="#f0c3b8" stroke="#a5564c" stroke-width=".8"/>`).join("")}
+          ${[[236, 150], [256, 138], [276, 146], [248, 122], [268, 120]].map(([x, y]) => `<path d="M${x} ${y - 6}C${x + 4} ${y - 1} ${x + 4} ${y + 3} ${x} ${y + 3}C${x - 4} ${y + 3} ${x - 4} ${y - 1} ${x} ${y - 6}Z" fill="#f0a39a"/>`).join("")}
+          ${tx(196, 214, T("endotélio", "endotelio"), { c: "hv-l" })}${tx(196, 230, T("integrina β3: vaza plasma", "integrina β3: pierde plasma"), { c: "mut" })}${tx(196, 244, T("→ edema e choque", "→ edema y shock"), { c: "mut" })}</g>
+      </g>`;
+      const svg = `<svg class="sv" viewBox="0 0 360 254" role="img" aria-label="${T("Raiva: transmissão pela saliva até o sistema nervoso central; hantavírus: inalação de excretas de roedor e vazamento do capilar pulmonar", "Rabia: transmisión por la saliva hasta el sistema nervioso central; hantavirus: inhalación de excretas de roedor y pérdida del capilar pulmonar")}">
+        <defs><marker id="hzA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>${raiva}${hanta}</svg>`;
+      return U.estados(T("Raiva e hantavírus: por onde entram", "Rabia y hantavirus: por dónde entran"), svg, [
+        { id: "raiva", r: T("Raiva", "Rabia"), d: T("Zoonose que ataca o <b>SNC</b> de todos os mamíferos, <b>quase sempre fatal</b>. Na Argentina transmitem sobretudo <b>morcegos, cães e gatos</b>, pela <b>saliva</b>: mordida ou lambida em ferida. Mais casos de setembro a abril. O caminho pelo nervo até o cérebro (em vermelho, o vírus em forma de bala) é conhecimento geral.", "Zoonosis que ataca el <b>SNC</b> de todos los mamíferos, <b>casi siempre fatal</b>. En Argentina transmiten sobre todo <b>murciélagos, perros y gatos</b>, por la <b>saliva</b>: mordedura o lamedura en herida. Más casos de septiembre a abril. El camino por el nervio hasta el cerebro (en rojo, el virus en forma de bala) es conocimiento general.") },
+        { id: "hanta", r: T("Hanta: entrada", "Hanta: entrada"), d: T("O <b>roedor</b> infectado elimina o vírus na <b>urina, fezes e saliva</b>; isso vira <b>aerossol</b> e é <b>inalado</b> (limpar galpões e casas fechadas, área rural, trekking). Incubação de 7 a 45 dias.", "El <b>roedor</b> infectado elimina el virus en <b>orina, heces y saliva</b>; eso se <b>aerosoliza</b> y se <b>inhala</b> (limpiar galpones y casas cerradas, zona rural, trekking). Incubación de 7 a 45 días.") },
+        { id: "pulmao", r: T("Hanta: pulmão", "Hanta: pulmón"), d: T("O vírus se liga à <b>integrina β3</b> do endotélio e replica ali. Citocinas (IL-6, TNF-α, IFN-γ) aumentam a permeabilidade: <b>plasma vaza</b> para o alvéolo, <b>edema</b>, hipovolemia e <b>choque</b>. Na América predomina a <b>síndrome cardiopulmonar</b>, que pode matar em 24 a 48 h.", "El virus se une a la <b>integrina β3</b> del endotelio y replica ahí. Las citocinas (IL-6, TNF-α, IFN-γ) aumentan la permeabilidad: el <b>plasma se pierde</b> hacia el alvéolo, <b>edema</b>, hipovolemia y <b>shock</b>. En América predomina el <b>síndrome cardiopulmonar</b>, que puede matar en 24 a 48 h.") }],
+        { cap: T("Ilustração própria e simplificada. Confira com o material da aula.", "Ilustración propia y simplificada. Verificá con el material de la clase.") });
+    },
     dengueFases: () => {
       const faixa = (id, x, w, cor, t1, t2) => `<g data-on="${id} tudo"><rect x="${x}" y="30" width="${w}" height="152" fill="${cor}" opacity=".12"/>${tx(x + w / 2, 46, t1, { a: "middle", c: "hv-l" })}${tx(x + w / 2, 60, t2, { a: "middle", c: "mut" })}</g>`;
       const svg = `<svg class="sv" viewBox="0 0 360 250" role="img" aria-label="${T("As três fases do dengue: febre, hematócrito e plaquetas", "Las tres fases del dengue: fiebre, hematocrito y plaquetas")}">
@@ -625,7 +762,7 @@ window.registrarUnidade("microbiologia", "virologia", 6, (T, U, H) => {
       sub: T("Vírus nu, L1 e L2, tipos de baixo e alto risco", "Virus desnudo, L1 y L2, tipos de bajo y alto riesgo"),
       estudado: "2026-11-17",
       aviso: T("A Raquel pediu só o essencial. O ciclo e o diagnóstico estão em imagens no slide; o diagnóstico aqui (Papanicolau e PCR) vem do estudo com a Claude, não do texto do slide.", "Raquel pidió solo lo esencial. El ciclo y el diagnóstico están en imágenes del slide; el diagnóstico acá (Papanicolaou y PCR) viene del estudio con Claude, no del texto del slide."),
-      figuras: [],
+      figuras: ["hpvEpitelio"],
       chave: T("O HPV é um vírus nu, de DNA circular de dupla fita, com capsídeo L1 e L2. Os tipos de baixo risco dão verrugas; os de alto risco (16 e 18) persistem, se integram ao genoma e causam displasia e câncer de colo do útero.", "El VPH es un virus desnudo, de ADN circular bicatenario, con cápside L1 y L2. Los tipos de bajo riesgo dan verrugas; los de alto riesgo (16 y 18) persisten, se integran al genoma y causan displasia y cáncer de cuello uterino."),
       resumo: [
         [T("O vírus", "El virus"), [
@@ -707,7 +844,7 @@ window.registrarUnidade("microbiologia", "virologia", 6, (T, U, H) => {
       sub: T("Norovírus, astrovírus, rotavírus e NSP4", "Norovirus, astrovirus, rotavirus y NSP4"),
       estudado: "2026-11-17",
       aviso: T("Em parte: o rotavírus e o SARS-CoV-2 foram estudados; norovírus e astrovírus ainda não em profundidade. Fonte: aula da Bioq. Cames.", "En parte: el rotavirus y el SARS-CoV-2 fueron estudiados; norovirus y astrovirus todavía no en profundidad. Fuente: clase de la Bioq. Cames."),
-      figuras: [],
+      figuras: ["rotaNSP4"],
       chave: T("Rotavírus (RNA de dupla fita segmentado, nu) causa diarreia secretória na criança de 4 a 36 meses pela enterotoxina NSP4; norovírus causa a maioria dos surtos alimentares não bacterianos em todas as idades.", "Rotavirus (ARN bicatenario segmentado, desnudo) causa diarrea secretora en el niño de 4 a 36 meses por la enterotoxina NSP4; norovirus causa la mayoría de los brotes alimentarios no bacterianos en todas las edades."),
       resumo: [
         [T("Quem causa", "Quién causa"), [
@@ -864,7 +1001,7 @@ window.registrarUnidade("microbiologia", "virologia", 6, (T, U, H) => {
     { id: "encef", n: "6.12", nome: T("Encefalite viral", "Encefalitis viral"), curto: T("Encefalite", "Encefalitis"),
       sub: T("Critérios, punção lombar, aciclovir, HSV, enterovírus, VZV e CMV", "Criterios, punción lumbar, aciclovir, HSV, enterovirus, VVZ y CMV"),
       aviso: T("Montado a partir dos prints dos slides da Dra. Antonelli Sanz; ainda não estudado com a Raquel. Dois trechos dos slides não foram capturados (entre a RM e o tratamento, e o final). Doses: confira no slide.", "Armado a partir de los prints de los slides de la Dra. Antonelli Sanz; todavía no estudiado con Raquel. Dos tramos de los slides no fueron capturados (entre la RM y el tratamiento, y el final). Dosis: verificá en el slide."),
-      figuras: [],
+      figuras: ["encefFluxo"],
       chave: T("Encefalite é inflamação do parênquima cerebral com encefalopatia. Antes de puncionar, avalie as contraindicações da punção lombar; se a espera passar de 6 h, comece o aciclovir venoso. A herpética (HSV) afeta os lobos temporais mediais.", "Encefalitis es la inflamación del parénquima cerebral con encefalopatía. Antes de puncionar, evaluá las contraindicaciones de la punción lumbar; si la espera pasa de 6 h, empezá el aciclovir endovenoso. La herpética (HSV) afecta los lóbulos temporales mediales."),
       resumo: [
         [T("Definição e critérios", "Definición y criterios"), [
@@ -910,7 +1047,7 @@ window.registrarUnidade("microbiologia", "virologia", 6, (T, U, H) => {
       sub: T("Zoonoses: raiva, hantavírus (SCPH), definição de caso e prevenção", "Zoonosis: rabia, hantavirus (SCPH), definición de caso y prevención"),
       estudado: "2026-11-17",
       aviso: T("Em parte: a raiva foi estudada só com o que existe nos slides; o hantavírus foi pulado a pedido da Raquel. O slide da raiva traz a taxonomia do hantavírus por engano: raiva é Lyssavirus, família Rhabdoviridae (conhecimento geral; confirmar com a professora). Faltam os slides de período, sintomas e prevenção da raiva.", "En parte: la rabia fue estudiada solo con lo que existe en los slides; el hantavirus fue salteado a pedido de Raquel. El slide de la rabia trae la taxonomía del hantavirus por error: rabia es Lyssavirus, familia Rhabdoviridae (conocimiento general; confirmar con la profesora). Faltan los slides de período, síntomas y prevención de la rabia."),
-      figuras: [],
+      figuras: ["zoonoses"],
       chave: T("A raiva é uma zoonose que ataca o SNC e é quase sempre fatal; morcegos, cães e gatos transmitem pela saliva. O hantavírus (Orthohantavirus) vem da inalação de excretas de roedor, causa a síndrome cardiopulmonar e não tem tratamento específico.", "La rabia es una zoonosis que ataca el SNC y es casi siempre fatal; murciélagos, perros y gatos transmiten por la saliva. El hantavirus (Orthohantavirus) viene de la inhalación de excretas de roedor, causa el síndrome cardiopulmonar y no tiene tratamiento específico."),
       resumo: [
         [T("Raiva", "Rabia"), [
