@@ -17,7 +17,7 @@ window.INDICE = {
           { t: ["Parcial 2: sangue, respiratório e cardio", "Parcial 2: sangre, respiratorio y cardio"], s: ["Versão de 13/12", "Versión del 13/12"], a: "paginas/fisiologia/parcial2-hemostasia-resp-cardio.html" },
           { t: ["Parcial 3: rim e digestivo", "Parcial 3: riñón y digestivo"], s: ["Versão de 14/12", "Versión del 14/12"], a: "paginas/fisiologia/parcial3-rinon-digestivo.html" }] },
       { id: "microbiologia", nome: ["Microbiologia", "Microbiología"], provas: [["p", "2026-11-18T14:30:00-03:00"], ["f", "2026-12-21T16:00:00-03:00"]],
-        arquivos: ["materias/2ano/microbiologia/_base.js", "materias/2ano/microbiologia/bacterias.js", "materias/2ano/microbiologia/virologia.js"],
+        arquivos: ["materias/2ano/microbiologia/_base.js", "materias/2ano/microbiologia/bacterias.js", "materias/2ano/microbiologia/bacterias2.js", "materias/2ano/microbiologia/fungos.js", "materias/2ano/microbiologia/parasitas.js", "materias/2ano/microbiologia/isolamento.js", "materias/2ano/microbiologia/virologia.js"],
         paginas: [
           { t: ["Bactérias", "Bacterias"], s: ["Atlas completo, versão de 16/12", "Atlas completo, versión del 16/12"], a: "paginas/microbiologia/bacterias.html" },
           { t: ["Fungos", "Hongos"], s: ["Atlas completo, versão de 18/12", "Atlas completo, versión del 18/12"], a: "paginas/microbiologia/hongos.html" },
