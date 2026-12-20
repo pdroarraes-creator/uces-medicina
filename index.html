@@ -837,7 +837,7 @@ function vInicio() {
 }
 /* páginas completas que a Raquel estudou com o Claude dela (HTML próprio, em espanhol), abertas numa aba nova */
 function paginasMateria(c) { const ps = c.paginas || []; if (!ps.length) return null;
-  return el("details", { class: "mini-sec", open: true }, el("summary", null, T("Atlas completos (em espanhol)", "Atlas completos"), el("small", null, "(" + ps.length + ")")),
+  return el("details", { class: "mini-sec" }, el("summary", null, T("Atlas completos (em espanhol)", "Atlas completos"), el("small", null, "(" + ps.length + ")")),
     el("div", { class: "in tlist" }, ps.map(p => el("a", { class: "trow pg", href: p.a, target: "_blank", rel: "noopener" },
       el("span", null, el("span", { class: "tt" }, T(...p.t)), p.s ? el("span", { class: "ts" }, T(...p.s)) : null),
       el("span", { class: "badge" }, T("Abrir ↗", "Abrir ↗"))))));
