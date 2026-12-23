@@ -580,6 +580,8 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 const PUBLICO = true;
 /* versão do Atlas: muda a cada publicação que a Raquel vai notar (ver CHANGELOG.md) */
 const VERSAO = "2027.1", VERSAO_DATA = "2026-12-23";
+/* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
+const ACEITE_V = 2;
 const NOVIDADES = [
   ["Atlas AI: pergunte sobre os temas, marque provas na Agenda, guarde notas e veja seus números, sempre com a fonte e com confirmação antes de salvar.", "Atlas AI: preguntá sobre los temas, agendá exámenes, guardá notas y mirá tus números, siempre con la fuente y con confirmación antes de guardar."],
   ["Progresso por conta: cada conta Google tem o seu histórico, que vai junto em qualquer aparelho e não se mistura com o de outra pessoa.", "Progreso por cuenta: cada cuenta de Google tiene su historial, que va con vos en cualquier dispositivo y no se mezcla con el de otra persona."],
@@ -1715,7 +1717,7 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
   if (ja || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { a.remove(); return; } a.addEventListener("click", sai); setTimeout(sai, 1700); })();
 function render() {
   marcaConhecidos(); const h = location.hash.slice(1), p = h.split("-"); let v, nav = "inicio";
-  if (PUBLICO && (!S.aceite || verPriv)) v = vPriv();
+  if (PUBLICO && (!S.aceite || verPriv || (S.aceite.v || 1) < ACEITE_V)) v = vPriv();
   else if (p[0] === "m" && (M[p[1]] || CATALOGO.some(x => x.id === p[1]))) { v = p[2] != null && M[p[1]] && M[p[1]].unidades[+p[2]] ? vUni(p[1], +p[2]) : vMat(p[1]); nav = "m"; } else if (p[0] === "t" && tema(p[1], p[2])) { v = vTem(p[1], p[2], p[3]); nav = "m"; }
   else if (h === "cartoes") { v = vRev(); nav = "cartoes"; } else if (h === "explorar") { v = vExplorar(); nav = "explorar"; } else if (h === "agenda") { v = vAgenda(); nav = "agenda"; } else if (h === "ia") { v = vIA(); nav = "ia"; } else if (h === "perfil") { v = vPerfil(); nav = "perfil"; } else v = vHome();
   if (h !== "cartoes") sessao = false;
@@ -1741,7 +1743,8 @@ function render() {
     el("p", null, T("Projeto independente de estudantes, sem vínculo oficial com a UCES. Material de estudo: confira sempre com o livro, as aulas e o material oficial.", "Proyecto independiente de estudiantes, sin vínculo oficial con la UCES. Material de estudio: confirmá siempre con el libro, las clases y el material oficial.")),
     el("div", { class: "lks" }, el("button", { class: "linkb", onclick: sobre }, T("Aviso e privacidade", "Aviso y privacidad")),
       el("a", { href: "https://github.com/pdroarraes-creator/uces-medicina/blob/main/docs/METODOLOGIA.md", target: "_blank", rel: "noopener" }, T("Como o Atlas é feito", "Cómo se hace el Atlas")),
-      el("button", { class: "linkb", onclick: novidades }, T("Novidades", "Novedades"))),
+      el("button", { class: "linkb", onclick: novidades }, T("Novidades", "Novedades")),
+      el("button", { class: "linkb", onclick: () => comentar(h) }, T("Comentário", "Comentario"))),
     el("p", { style: "font-variant-numeric:tabular-nums" }, T("Versão ", "Versión ") + VERSAO + " · " + VERSAO_DATA.split("-").reverse().join("/"))));
   const navAt = nav === "m" ? "explorar" : nav;
   document.querySelectorAll(".bn a, .bar .pill[data-n], #avBtn").forEach(a => { if (a.dataset.n === navAt) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -2174,11 +2177,20 @@ function painelAlunos() {
   return box;
 }
 
+/* comentário para melhorar o app: vai para a coleção "comentarios" sem nome nem e-mail (precisa da regra no Firestore) */
+function comentar(tela) { abrirFolha(fecha => { const ta = el("textarea", { "aria-label": T("Seu comentário", "Tu comentario"), maxlength: "1000", rows: "5", style: "width:100%;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:16px/1.45 var(--fb);padding:12px" }), st = el("p", { class: "sm muted", "aria-live": "polite", style: "margin:0" });
+  const pode = PUBLICO && CAP.nuvem && S.aceite && S.aceite.nuvem;
+  const envia = async () => { const t = ta.value.trim(); if (t.length < 3) { st.textContent = T("Escreva o comentário primeiro.", "Escribí el comentario primero."); return; }
+    try { const ok = await CAP.nuvem.comentario({ texto: t, versao: VERSAO, tela: (tela || "inicio").split("-")[0], idioma: S.lang }); st.textContent = ok ? T("Obrigado! Chegou.", "¡Gracias! Llegó.") : T("Não deu para enviar agora.", "No se pudo enviar ahora."); if (ok) ta.value = ""; }
+    catch (e) { st.textContent = T("Não deu para enviar agora.", "No se pudo enviar ahora."); } };
+  return folha(T("Comentário sobre o Atlas", "Comentario sobre el Atlas"), [], [el("p", { style: "margin:0" }, T("O que falta, o que confunde, o que você gostaria? Vai só o texto, a versão " + VERSAO + " e a tela, sem nome nem e-mail. Não escreva dados pessoais.", "¿Qué falta, qué confunde, qué te gustaría? Va solo el texto, la versión " + VERSAO + " y la pantalla, sin nombre ni correo. No escribas datos personales.")),
+      pode ? ta : el("p", { class: "note", style: "margin:0" }, T("Para enviar comentários, aceite a conexão online em Privacidade e dados.", "Para enviar comentarios, aceptá la conexión en línea en Privacidad y datos.")), st],
+    [pode ? el("button", { class: "btn solid", onclick: envia }, T("Enviar", "Enviar")) : null, el("button", { class: "btn", onclick: fecha }, T("Fechar", "Cerrar"))].filter(Boolean)); }); }
 /* ===== aceite de dados (Ley 25.326 da Argentina; LGPD no Brasil): nada vai para a nuvem antes do aceite ===== */
 let verPriv = false;
 function ativarNuvem() { if (!PUBLICO) return; if (CAP.nuvem) { CAP.nuvem.religar(); return; } if (CAP.nuvemCarregando) return; CAP.nuvemCarregando = true; ligarNuvem(); import("./nuvem.js").catch(() => { CAP.nuvemCarregando = false; }); }
 function escolher(nuvem) {
-  S.aceite = { v: 1, em: new Date().toISOString(), nuvem }; verPriv = false; save();
+  S.aceite = { v: ACEITE_V, em: new Date().toISOString(), nuvem }; verPriv = false; save();
   if (nuvem) ativarNuvem(); else if (CAP.nuvem) { CAP.nuvem.desligar(); CAP.conta = null; CAP.online = null; renderOnline(); }
   render(); scrollTo(0, 0);
 }
@@ -2194,7 +2206,9 @@ function textoPriv() {
       li("Enquanto você estiver online, seu primeiro nome e o tema que você está vendo ficam visíveis só para os administradores do atlas. Os colegas veem apenas quantas pessoas estão online.", "Mientras estés en línea, tu primer nombre y el tema que estás viendo son visibles solo para los administradores del atlas. Los compañeros ven solo cuántas personas están en línea."),
       li("Perfil, agenda e notas são opcionais. O perfil (nome, telefone, ano de início e um resumo da evolução) só vai para a nuvem se você marcar o aceite na tela Perfil; aí, além de você, só os administradores podem ver.", "Perfil, agenda y notas son optativos. El perfil (nombre, teléfono, año de inicio y un resumen de la evolución) solo va a la nube si marcás la aceptación en la pantalla Perfil; en ese caso, además de vos, solo los administradores pueden verlo."),
       li("Contamos, de forma anônima, quantas vezes por dia o atlas e cada tema são abertos, sem ligar a contagem a você (sem nome, e-mail ou horário), só para os administradores saberem o que é mais usado.", "Contamos, de forma anónima, cuántas veces por día se abre el atlas y cada tema, sin vincular el conteo a vos (sin nombre, correo ni horario), solo para que los administradores sepan qué se usa más."),
-      li("Não usamos publicidade, não fazemos análise de uso por pessoa, e não vendemos nem passamos seus dados a ninguém.", "No usamos publicidad, no hacemos analítica de uso por persona, y no vendemos ni cedemos tus datos a nadie."),
+      li("Atlas AI: quando você faz uma pergunta, ela vai, junto com o texto dos temas do Atlas que tratam do assunto, pelo nosso servidor no Cloudflare até o Google (Gemini). Seu nome, e-mail, notas, agenda e progresso não vão. Nosso servidor não guarda a pergunta; guarda só contadores para limitar o uso. No plano gratuito do Gemini, o Google pode usar esse conteúdo para melhorar os produtos dele, inclusive com revisão humana: não escreva dados pessoais nas perguntas. Usar o Atlas AI é opcional.", "Atlas AI: cuando hacés una pregunta, va, junto con el texto de los temas del Atlas que tratan el asunto, por nuestro servidor en Cloudflare hasta Google (Gemini). Tu nombre, correo, notas, agenda y progreso no van. Nuestro servidor no guarda la pregunta; guarda solo contadores para limitar el uso. En el plan gratuito de Gemini, Google puede usar ese contenido para mejorar sus productos, incluso con revisión humana: no escribas datos personales en las preguntas. Usar el Atlas AI es optativo."),
+      li("Melhorar o Atlas: usamos as contagens sem nome e os comentários que você mandar pelo botão Comentário (só o texto, a versão do app e a tela, sem nome nem e-mail) para decidir o que corrigir e melhorar. Não usamos seus dados para treinar modelos de IA.", "Mejorar el Atlas: usamos los conteos sin nombre y los comentarios que nos mandes con el botón Comentario (solo el texto, la versión de la app y la pantalla, sin nombre ni correo) para decidir qué corregir y mejorar. No usamos tus datos para entrenar modelos de IA."),
+      li("Não usamos publicidade, não fazemos análise de uso por pessoa e não vendemos seus dados. Eles só passam pelos serviços citados aqui: Firebase (Google), Cloudflare e, no Atlas AI, Gemini (Google).", "No usamos publicidad, no hacemos analítica de uso por persona y no vendemos tus datos. Solo pasan por los servicios citados acá: Firebase (Google), Cloudflare y, en el Atlas AI, Gemini (Google)."),
       li("Os dados ficam guardados enquanto você usar o atlas. Você pode apagá-los quando quiser no Perfil.", "Los datos se guardan mientras uses el atlas. Podés borrarlos cuando quieras en Perfil.")),
     el("p", null, T("Aceitar é opcional. Se não aceitar, o atlas funciona igual, só neste aparelho, sem enviar nada.", "Aceptar es optativo. Si no aceptás, el atlas funciona igual, solo en este dispositivo, sin enviar nada.")),
     el("p", { class: "sm muted" }, T("Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento (Ley 25.326, arts. 14 a 16; no Brasil, LGPD). Responsáveis: os administradores do atlas. ", "Podés pedir acceso, rectificación o supresión de tus datos en cualquier momento (Ley 25.326, arts. 14 a 16). Responsables: los administradores del atlas. ") + contato),
@@ -2211,19 +2225,25 @@ function vBemVindo() { const st = el("span", { class: "sm muted", "aria-live": "
       op("", () => escolher(false), T("Sem conta", "Sin cuenta"), T("Usar só neste aparelho", "Usar solo en este dispositivo")),
       el("p", { class: "sm muted" }, T("Funciona igual e não envia nada. Você pode entrar depois, no Perfil.", "Funciona igual y no envía nada. Podés entrar después, en Perfil."))),
     el("p", { class: "sm bv-ac" }, el("b", null, T("Ao entrar com Google você aceita: ", "Al entrar con Google aceptás: ")), T("guardar seu nome, e-mail e progresso no Firebase (Google), em servidores em São Paulo; e que, enquanto estiver online, seu primeiro nome e o tema aberto fiquem visíveis só para os administradores do atlas. Os colegas veem apenas quantas pessoas estão online. Sem publicidade. Você apaga tudo quando quiser, no Perfil.", "guardar tu nombre, correo y progreso en Firebase (Google), en servidores de San Pablo; y que, mientras estés en línea, tu primer nombre y el tema abierto sean visibles solo para los administradores del atlas. Los compañeros ven solo cuántas personas están en línea. Sin publicidad. Borrás todo cuando quieras, en Perfil.")),
+    el("p", { class: "sm bv-ac" }, el("b", null, "Atlas AI: "), T("se você usar, a pergunta e o texto dos temas vão para o Google (Gemini), sem dados seus. Não escreva dados pessoais nas perguntas.", "si lo usás, la pregunta y el texto de los temas van a Google (Gemini), sin datos tuyos. No escribas datos personales en las preguntas.")),
     el("details", { class: "mini-sec" }, el("summary", null, T("Privacidade e dados: texto completo", "Privacidad y datos: texto completo")), el("div", { class: "in" }, textoPriv())));
 }
 function vPriv() {
   const ja = S.aceite, logado = CAP.conta && !CAP.conta.anon; if (!ja) return vBemVindo();
+  const mudou = (ja.v || 1) < ACEITE_V;
   return el("div", { class: "inner priv" }, el("section", { class: "card rail", style: "margin-top:20px" },
     el("span", { class: "ct" }, T("Seus dados", "Tus datos")),
-    el("h2", null, ja ? T("Privacidade e dados", "Privacidad y datos") : T("Antes de começar", "Antes de empezar")),
+    el("h2", null, mudou ? T("Os termos mudaram", "Los términos cambiaron") : T("Privacidade e dados", "Privacidad y datos")),
+    mudou ? el("div", { class: "note", role: "status" }, el("b", null, T("O que mudou: ", "Qué cambió: ")),
+      T("1) O Atlas AI manda a sua pergunta e o texto dos temas do Atlas para o Google (Gemini); nada pessoal vai junto. 2) Usamos as contagens sem nome e os comentários que você mandar só para melhorar o Atlas. Leia abaixo e escolha de novo.",
+        "1) El Atlas AI envía tu pregunta y el texto de los temas del Atlas a Google (Gemini); no va nada personal. 2) Usamos los conteos sin nombre y los comentarios que nos mandes solo para mejorar el Atlas. Leé abajo y elegí de nuevo.")) : null,
     textoPriv(),
     ja ? el("p", { class: "sm" }, el("b", null, T("Sua escolha: ", "Tu elección: ")), ja.nuvem ? T("online aceito", "en línea aceptado") : T("só neste aparelho", "solo en este dispositivo"), " · " + fmt(ja.em)) : null,
     el("div", { class: "row" },
-      el("button", { class: "btn solid", onclick: () => escolher(true) }, T("Aceito e quero estudar online", "Acepto y quiero estudiar en línea")),
+      mudou && ja.nuvem ? el("button", { class: "btn solid", onclick: () => { S.aceite = Object.assign({}, ja, { v: ACEITE_V, em: new Date().toISOString() }); verPriv = false; save(); render(); scrollTo(0, 0); } }, T("Aceito os termos novos", "Acepto los términos nuevos"))
+        : el("button", { class: "btn solid", onclick: () => escolher(true) }, T("Aceito e quero estudar online", "Acepto y quiero estudiar en línea")),
       el("button", { class: "btn", onclick: () => escolher(false) }, T("Usar só neste aparelho", "Usar solo en este dispositivo")),
-      ja ? el("button", { class: "btn ghost", onclick: () => { verPriv = false; render(); } }, T("Voltar", "Volver")) : null),
+      ja && !mudou ? el("button", { class: "btn ghost", onclick: () => { verPriv = false; render(); } }, T("Voltar", "Volver")) : null),
     logado ? el("p", { class: "sm muted" }, T("Para apagar seus dados da nuvem, vá ao fim do Perfil.", "Para borrar tus datos de la nube, andá al final de Perfil.")) : null));
 }
 
@@ -2303,7 +2323,7 @@ function contaTopo() {
 let querEntrar = false;
 function entrarGoogle(st) { const erro = e => { if (st) st.textContent = e && e.code === "auth/popup-closed-by-user" ? "" : T("Não consegui entrar agora. Tente de novo.", "No pude entrar ahora. Intentá de nuevo."); };
   if (st) st.textContent = ""; const novo = !S.aceite || !S.aceite.nuvem;
-  S.aceite = { v: 1, em: novo ? new Date().toISOString() : S.aceite.em, nuvem: true, google: true }; verPriv = false; save();
+  S.aceite = { v: ACEITE_V, em: novo || (S.aceite.v || 1) < ACEITE_V ? new Date().toISOString() : S.aceite.em, nuvem: true, google: true }; verPriv = false; save();
   if (CAP.nuvem) { if (novo) CAP.nuvem.religar(); return CAP.nuvem.entrar().catch(erro); }
   querEntrar = true; ativarNuvem(); render(); scrollTo(0, 0); }
 function contaPerfil() {
@@ -2315,7 +2335,7 @@ function contaPerfil() {
   const apagar = async e => { const b = e.currentTarget;
     if (!b.dataset.ok) { b.dataset.ok = "1"; b.textContent = T("Toque de novo para apagar", "Tocá de nuevo para borrar"); return; }
     b.disabled = true; const r = await CAP.nuvem.apagar(); CAP.conta = null; CAP.online = null;
-    S.aceite = { v: 1, em: new Date().toISOString(), nuvem: false }; save(); render(); renderOnline();
+    S.aceite = { v: ACEITE_V, em: new Date().toISOString(), nuvem: false }; save(); render(); renderOnline();
     alertaPriv(r === "relogin" ? T("Seu progresso e sua presença foram apagados da nuvem. Para apagar também a conta, entre de novo com Google e repita.", "Tu progreso y tu presencia se borraron de la nube. Para borrar también la cuenta, entrá de nuevo con Google y repetí.") : T("Seus dados foram apagados da nuvem. O progresso continua só neste aparelho.", "Tus datos se borraron de la nube. El progreso sigue solo en este dispositivo.")); };
   return el("section", { class: "conta-fim" }, el("p", { class: "sm muted" }, CAP.nuvemErro ? T("Sem conexão com a nuvem agora. O progresso segue salvo neste aparelho.", "Sin conexión con la nube ahora. El progreso sigue guardado en este dispositivo.") : c.email),
     el("div", { class: "row" }, el("button", { class: "btn", onclick: () => CAP.nuvem.sair() }, T("Sair", "Salir")), el("button", { class: "linkb", onclick: apagar }, T("Apagar meus dados da nuvem", "Borrar mis datos de la nube"))), st);

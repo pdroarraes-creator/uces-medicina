@@ -15,3 +15,18 @@ match /perfis/{uid} {
 ```
 
 Comparar com o que está no console antes de mudar qualquer coisa. Mudança de regra só com o OK do Pedro.
+
+## Comentários (rascunho do botão Comentário, ainda não aplicado)
+
+O botão Comentário grava em `comentarios` só o texto, a versão, a tela, o idioma e a data, sem nome, e-mail nem uid. Regra proposta:
+
+```
+match /comentarios/{id} {
+  allow create: if request.auth != null
+    && request.resource.data.keys().hasOnly(["texto", "versao", "tela", "idioma", "ts"])
+    && request.resource.data.texto is string && request.resource.data.texto.size() <= 1000;
+  allow read, update, delete: if false; // leitura só pelo console ou pela mesma condição de administrador usada em online_nomes
+}
+```
+
+Sem essa regra, o envio falha e o app mostra "Não deu para enviar agora".
