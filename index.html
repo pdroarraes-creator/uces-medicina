@@ -574,7 +574,9 @@ function save() { S.ts = Date.now(); try { localStorage.setItem(KEY_ATIVA, JSON.
   /* só sincroniza depois de ler o que já está salvo: um aparelho vazio não pode apagar o progresso da nuvem */
   if (CAP.db && CAP.id && CAP.pronto) { clearTimeout(syncT); syncT = setTimeout(async function sync() { if (syncBusy) { syncT = setTimeout(sync, 1500); return; } syncBusy = true;
     try { await CAP.db.doc("data/users/" + CAP.id + "/estado").set({ json: JSON.stringify(S), ts: S.ts }); } catch (e) {} syncBusy = false; }, 2500); }
-  if (PUBLICO && CAP.nuvem && CAP.conta && !CAP.conta.anon && CAP.nuvemPronta) { clearTimeout(syncT); syncT = setTimeout(() => { CAP.nuvem.gravar(JSON.stringify(S), S.ts).catch(() => { CAP.nuvemErro = true; }); if (S.perfil && S.perfil.nuvem) CAP.nuvem.perfil(resumoPerfil()).catch(() => {}); }, 2500); } }
+  if (PUBLICO && CAP.nuvem && CAP.conta && !CAP.conta.anon && CAP.nuvemPronta) { const dono = CAP.conta.uid; clearTimeout(syncT); syncT = setTimeout(() => {
+    /* só grava se quem está usando ainda é a mesma conta: uma troca de conta no meio não leva os dados de uma para a outra */
+    if (!CAP.conta || CAP.conta.uid !== dono || !CAP.nuvemPronta || KEY_ATIVA !== KEY + ":" + dono) return; CAP.nuvem.gravar(JSON.stringify(S), S.ts).catch(() => { CAP.nuvemErro = true; }); if (S.perfil && S.perfil.nuvem) CAP.nuvem.perfil(resumoPerfil()).catch(() => {}); }, 2500); } }
 
 const T = (pt, es) => S.lang === "es" ? es : pt;
 const BUILD = {}, M = {};
@@ -2126,15 +2128,21 @@ function juntaEstados(a, b) { a = a || {}; b = b || {}; const nv = (a.ts || 0) >
   const ta = (a.today || {}), tb = (b.today || {}); r.today = ta.date === tb.date ? { date: ta.date || "", n: Math.max(ta.n || 0, tb.n || 0) } : ((ta.date || "") > (tb.date || "") ? ta : tb);
   r.plano = null; r.ts = Math.max(a.ts || 0, b.ts || 0); return r; }
 /* quem está usando: cada conta lê e grava só a sua cópia; sair volta para o uso sem conta, que fica vazio depois de ser juntado a uma conta */
-async function trocaConta(u, N) { CAP.conta = u; CAP.nuvemPronta = false; const lang = S.lang;
+async function trocaConta(u, N) { clearTimeout(syncT); CAP.conta = u; CAP.nuvemPronta = false; const lang = S.lang;
   if (u && !u.anon) {
     const chave = KEY + ":" + u.uid; let local = null, semConta = null;
     try { local = JSON.parse(localStorage.getItem(chave)); } catch (e) {}
     /* primeira vez desta conta neste aparelho: o que foi feito sem conta entra nela (uma vez só) */
     if (!local) { try { semConta = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} }
     let base = juntaEstados(local, semConta && semConta.cards ? semConta : null);
-    try { const d = await N.ler(); if (d && typeof d.json === "string") { const r = JSON.parse(d.json); if (r && r.cards) base = juntaEstados(base, Object.assign({ ts: d.ts || 0 }, r)); } CAP.nuvemErro = false; }
+    let nuvem = null;
+    try { const d = await N.ler(); if (d && typeof d.json === "string") { const r = JSON.parse(d.json); if (r && r.cards) nuvem = Object.assign({ ts: d.ts || 0 }, r); } CAP.nuvemErro = false; }
     catch (e) { CAP.nuvemErro = true; }
+    if (!CAP.conta || CAP.conta.uid !== u.uid) return; /* trocou de conta enquanto lia: a próxima troca cuida */
+    /* cópia de segurança do que havia antes da primeira junção desta conta neste aparelho (fica guardada, não é apagada) */
+    const COPIA = "atlas-medicina-copia:" + u.uid;
+    try { if (!localStorage.getItem(COPIA) && (semConta || nuvem)) localStorage.setItem(COPIA, JSON.stringify({ quando: new Date().toISOString(), aparelho: local || semConta, nuvem })); } catch (e) {}
+    if (nuvem) base = juntaEstados(base, nuvem);
     S = Object.assign(estadoVazio(), base); S.lang = lang || S.lang; KEY_ATIVA = chave; migrarCartoes();
     try { localStorage.setItem(CONTA_ATIVA, u.uid); localStorage.setItem(chave, JSON.stringify(S)); if (semConta) localStorage.removeItem(KEY); } catch (e) {}
     CAP.nuvemPronta = !CAP.nuvemErro; if (CAP.nuvemPronta) save();
