@@ -520,8 +520,8 @@ window.registrarUnidade("bioquimica", "enzimas_vias", 5, (T, U, H) => {
  estudado: "2026-12-06",
  figuras: ["portaCasos", "ureia", "g6p", "casosTab"],
  aviso: T(
- "Tudo neste tema é conhecimento geral de bioquímica. O PDF Aminoácidos II só traz o ciclo da ureia em esquemas soltos, e os PDFs do Krebs e das pentoses não foram abertos. Os casos são o que costuma cair, não o que a professora disse que vai cair. Conferir com o livro, os talleres e as provas antigas.",
- "Todo este tema es conocimiento general de bioquímica. El PDF Aminoácidos II solo trae el ciclo de la urea en esquemas sueltos, y los PDF de Krebs y pentosas no se abrieron. Los casos son lo que suele caer, no lo que la profesora dijo que caerá. Confirmar con el libro, los talleres y los exámenes anteriores."
+ "Tudo neste tema é conhecimento geral de bioquímica. O PDF Aminoácidos II só traz o ciclo da ureia em esquemas soltos, e os PDFs do Krebs e das pentoses não foram abertos. Os casos são exemplos para estudar, não uma previsão do que vai cair. Conferir com o livro, os talleres e as provas antigas.",
+ "Todo este tema es conocimiento general de bioquímica. El PDF Aminoácidos II solo trae el ciclo de la urea en esquemas sueltos, y los PDF de Krebs y pentosas no se abrieron. Los casos son ejemplos para estudiar, no una predicción de lo que va a caer. Confirmar con el libro, los talleres y los exámenes anteriores."
  ),
  chave: T(
  "Os ciclos se ligam às vias por poucos pontos: o oxalacetato decide se a acetil-CoA entra no Krebs ou vira cetona, o nitrogênio vira ureia no fígado enquanto o esqueleto carbonado vira glicose, e as pentoses entregam o NADPH da lipogênese.",
