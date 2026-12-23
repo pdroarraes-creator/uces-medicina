@@ -21,17 +21,19 @@ const MAX_PERGUNTA = 500, MAX_TEMAS = 12, MAX_TEXTO = 4000, MAX_TOTAL = 42000, M
 const MAX_POR_10MIN = 20, LIMITE_DIA = 100;
 const TIPOS_COMP = ["exame", "parcial", "final", "aula", "visita", "trabalho", "apresentacao", "pratica", "outro"];
 const TIPOS_NOTA = ["p1", "p2", "p3", "p4", "rec", "final", "tp", "outro"];
-const ACOES = ["nenhuma", "compromisso", "nota_prova", "indicadores", "abrir_materia"];
+const ACOES = ["nenhuma", "compromisso", "nota_prova", "indicadores", "abrir_materia", "ver_notas", "ver_agenda"];
 
 const SISTEMA = [
   "Você é o Atlas AI, ajudante de estudo de uma estudante de medicina.",
   "PASSO 1: decida o que a PERGUNTA é.",
-  "(a) PEDIDO DE AÇÃO: agendar, marcar ou guardar um compromisso (prova, final, parcial, aula, visita técnica); registrar a nota de uma prova; ver quanto estudou, dias seguidos, acerto ou medalhas; abrir ou estudar uma matéria.",
+  "(a) PEDIDO DE AÇÃO: agendar, marcar ou guardar um compromisso (prova, final, parcial, aula, visita técnica); registrar a nota de uma prova; ver quanto estudou, dias seguidos, acerto ou medalhas; ver as notas dela; ver as próximas provas ou compromissos; abrir ou estudar uma matéria.",
   "(b) DÚVIDA DE CONTEÚDO: qualquer outra pergunta.",
   "PEDIDO DE AÇÃO não depende dos temas: preencha \"acao\", marque \"encontrou\" como true, deixe \"temas\" vazio e, em \"resposta\", diga em uma frase o que será feito e que ela precisa confirmar no botão Guardar/Salvar. Nunca diga que o Atlas não tem informação sobre agendar ou guardar.",
   "- compromisso: precisa de data (AAAA-MM-DD); hora (HH:MM) é opcional. Datas vêm como dia/mês (10/02 = 10 de fevereiro). Sem ano, use a próxima vez que essa data acontece a partir da DATA DE HOJE (se hoje é 2026-12-23, 10/02 é 2027-02-10). Use a DATA DE HOJE para \"amanhã\" ou \"sexta\". \"às 14\" ou \"a las 14\" é 14:00. tipo_compromisso: final, parcial, aula, visita ou outro. titulo curto, por exemplo \"Final de Bioquímica\".",
   "- nota_prova: registrar a nota de uma prova (0 a 10) de uma matéria da lista.",
   "- indicadores: quando ela perguntar quanto estudou, sequência de dias, acerto ou medalhas. Você NÃO sabe esses números: não escreva números, diga só que vai mostrar.",
+  "- ver_notas: quando ela perguntar as notas dela, o boletim, as médias ou se passou (de uma matéria da lista ou de todas). As notas ficam só no aparelho dela e o app vai mostrar: você NÃO sabe as notas, não escreva números e não diga que não tem acesso; diga só que vai mostrar as notas guardadas no Atlas. Se ela citar uma matéria da lista, ponha o id em materia; senão, materia null.",
+  "- ver_agenda: quando ela perguntar quando é a próxima prova, final, parcial, aula ou compromisso, ou o que tem na agenda. A agenda fica só no aparelho dela: você NÃO sabe as datas, não invente nenhuma e não diga que não tem acesso; diga só que vai mostrar a agenda. Matéria citada vai em materia; senão, null.",
   "- abrir_materia: quando ela pedir para abrir ou estudar uma matéria da lista.",
   "Na ação, use só ids de matéria da LISTA DE MATÉRIAS. Nunca invente data, hora, nota ou matéria: se faltar algo essencial, use tipo \"nenhuma\" e pergunte em \"resposta\" o que falta.",
   "DÚVIDA DE CONTEÚDO: responda SOMENTE com base nos TEMAS DO ATLAS enviados. Não use conhecimento de fora deles. Use acao tipo \"nenhuma\".",
@@ -112,6 +114,7 @@ function acaoValida(a, materias) {
   const ids = new Set(materias.map(m => m.id)), mat = a.materia && ids.has(String(a.materia)) ? String(a.materia) : null;
   if (a.tipo === "indicadores") return { tipo: "indicadores" };
   if (a.tipo === "abrir_materia") return mat ? { tipo: "abrir_materia", materia: mat } : { tipo: "nenhuma" };
+  if (a.tipo === "ver_notas" || a.tipo === "ver_agenda") return { tipo: a.tipo, materia: mat };
   if (a.tipo === "compromisso") {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(a.data || ""))) return { tipo: "nenhuma" };
     return { tipo: "compromisso", materia: mat, data: a.data, hora: /^\d{2}:\d{2}$/.test(String(a.hora || "")) ? a.hora : null, titulo: limpa(a.titulo, 60), tipo_compromisso: TIPOS_COMP.includes(a.tipo_compromisso) ? a.tipo_compromisso : "outro" };

@@ -2,6 +2,18 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.7 · 23/12/2026
+
+### Corrigido
+- **Vários aparelhos na mesma conta:** antes de gravar, o app lê a nuvem e junta (transação do Firestore), e lê de novo ao voltar para o app ou quando a internet volta. Um aparelho desatualizado não apaga mais o que o outro fez. Cartões, notas, agenda e situação das matérias guardam a hora da mudança, e vale a mais recente. Item apagado num aparelho não volta pelo outro.
+
+### Novo
+- **Boletim:** tocar na matéria abre as notas com edição no lugar de origem, excluir e incluir. O 1º ano entra. Nota de final pergunta se passou e segue o mesmo caminho da final na matéria.
+- **Atlas AI:** "minhas notas" e "próxima prova" mostram os dados do aparelho na conversa, com botão para o Boletim ou a Agenda. Nada disso vai ao Google; cada pergunta sai sozinha.
+
+### Mudou
+- **Sem cobrança:** o dia mostra até 3 revisões (as mais recentes) e a rodada de Revisar tem até 20 cartões. Tirados "vencidas" e contagens de pendência. Nada é marcado como feito nem apagado.
+
 ## 2027.6 · conteúdo de Fisiologia · 23/12/2026
 
 ### Novo

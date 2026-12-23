@@ -595,10 +595,14 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 /* PUBLICO: o build da versão para colegas troca para true. Some: joinha, comentários, quem está online, ditado e tudo o que é pessoal. */
 const PUBLICO = true;
 /* versão do Atlas: muda a cada publicação que a Raquel vai notar (ver CHANGELOG.md) */
-const VERSAO = "2027.6", VERSAO_DATA = "2026-12-23";
+const VERSAO = "2027.7", VERSAO_DATA = "2026-12-23";
 /* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
 const ACEITE_V = 2;
 const NOVIDADES = [
+  ["Notebook, celular e tablet na mesma conta agora juntam o progresso: um aparelho não apaga mais o que o outro fez.", "Notebook, celular y tablet con la misma cuenta ahora juntan el progreso: un dispositivo ya no borra lo que hizo el otro."],
+  ["No Boletim, toque na matéria para editar ou incluir notas. Nota de final pergunta se você passou.", "En el Boletín, tocá la materia para editar o agregar notas. La nota de un final pregunta si aprobaste."],
+  ["Pergunte ao Atlas AI as suas notas ou a próxima prova: o app mostra aqui, sem enviar ao Google.", "Preguntale al Atlas AI tus notas o el próximo examen: la app lo muestra acá, sin enviarlo a Google."],
+  ["O dia mostra só algumas revisões. O que ficou para trás não vira cobrança: continua em Revisar.", "El día muestra solo algunos repasos. Lo que quedó atrás no se vuelve una deuda: sigue en Repasar."],
   ["Boletim virou um botão no Você, que abre a página com todas as matérias.", "El boletín ahora es un botón en Vos, que abre la página con todas las materias."],
   ["Logo e nome alinhados no topo. A abertura dura 4 segundos e volta a aparecer depois de cada atualização.", "Logo y nombre alineados arriba. La apertura dura 4 segundos y vuelve a aparecer después de cada actualización."],
   ["Logo novo: livro aberto com um coração feito de estetoscópio, no ícone, no topo e no rodapé.", "Logo nuevo: libro abierto con un corazón hecho de estetoscopio, en el ícono, arriba y al pie."],
@@ -621,13 +625,44 @@ let S = estadoVazio();
 try { const s = JSON.parse(localStorage.getItem(KEY_ATIVA)); if (s && s.cards) S = Object.assign(S, s); } catch (e) {}
 const CAP = { db: null, user: null, room: null, dic: null, id: null };
 let syncT = null, syncBusy = false;
+/* dois aparelhos na mesma conta: antes de gravar, lê a nuvem e junta (transação), para um aparelho desatualizado não apagar o que o outro fez */
+let sobeBusy = false, sobeDeNovo = false, lidaEm = 0;
+const estadoDaNuvem = d => { try { if (d && typeof d.json === "string") { const r = JSON.parse(d.json); if (r && r.cards) return Object.assign({ ts: d.ts || 0 }, r); } } catch (e) {} return null; };
+function aplicaJunto(m) { for (const k of Object.keys(m)) if (k !== "plano" && k !== "draft" && k !== "lang") S[k] = m[k]; try { localStorage.setItem(KEY_ATIVA, JSON.stringify(S)); } catch (e) {} }
+/* redesenha só se a pessoa não estiver no meio de algo (digitando, respondendo cartões, numa folha aberta ou num tema) */
+function ocupado() { const a = document.activeElement; return !!(sessao || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || document.querySelector(".fundo, dialog[open]") || !/^#?(inicio|perfil|boletim|agenda|explorar)?$/.test(location.hash)); }
+function redesenha() { if (!ocupado()) render(); }
+async function sobeNuvem(dono) {
+  if (!CAP.nuvem || !CAP.conta || CAP.conta.uid !== dono || !CAP.nuvemPronta) return;
+  if (sobeBusy) { sobeDeNovo = true; return; } sobeBusy = true; sobeDeNovo = false;
+  const N = CAP.nuvem; let m = null;
+  try {
+    if (N.gravarJunto) {
+      const r = await N.gravarJunto(d => { const rem = estadoDaNuvem(d); m = rem ? juntaEstados(S, rem) : Object.assign({}, S); m.ts = Math.max(m.ts || 0, S.ts || 0); return { json: JSON.stringify(m), ts: m.ts }; });
+      if (r && m && CAP.conta && CAP.conta.uid === dono && KEY_ATIVA === KEY + ":" + dono) { const antes = JSON.stringify(S); aplicaJunto(juntaEstados(S, m)); CAP.tsNuvem = r.ts; if (JSON.stringify(S) !== antes) redesenha(); }
+    } else await N.gravar(JSON.stringify(S), S.ts);
+    CAP.nuvemPendente = false; CAP.nuvemErro = false;
+  } catch (e) { CAP.nuvemPendente = true; CAP.nuvemErro = true; }
+  sobeBusy = false; if (sobeDeNovo) sobeNuvem(dono); }
+/* ao voltar para o app (ou à internet): lê a nuvem e junta o que veio do outro aparelho; no máximo uma leitura a cada 30 s */
+async function puxaNuvem(forca) {
+  if (!PUBLICO || !CAP.nuvem || !CAP.conta || CAP.conta.anon || !CAP.nuvemPronta) return;
+  if (!forca && Date.now() - lidaEm < 30000) return; lidaEm = Date.now(); const dono = CAP.conta.uid;
+  try { const rem = estadoDaNuvem(await CAP.nuvem.ler()); if (!CAP.conta || CAP.conta.uid !== dono) return;
+    if (rem && (rem.ts || 0) > (CAP.tsNuvem || 0)) { CAP.tsNuvem = rem.ts; const antes = JSON.stringify(S); aplicaJunto(juntaEstados(S, rem)); if (JSON.stringify(S) !== antes) redesenha(); }
+    CAP.nuvemErro = false; } catch (e) { return; }
+  if (CAP.nuvemPendente) sobeNuvem(dono); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) puxaNuvem(); });
+addEventListener("online", () => puxaNuvem(true));
+/* item apagado num aparelho não volta pelo outro: fica a marca (apagado ou de volta) com a hora */
+function marca(chave, apagado) { S.marcas = S.marcas || {}; S.marcas[chave] = { x: apagado ? 1 : 0, t: Date.now() }; }
 function save() { S.ts = Date.now(); try { localStorage.setItem(KEY_ATIVA, JSON.stringify(S)); } catch (e) {}
   /* só sincroniza depois de ler o que já está salvo: um aparelho vazio não pode apagar o progresso da nuvem */
   if (CAP.db && CAP.id && CAP.pronto) { clearTimeout(syncT); syncT = setTimeout(async function sync() { if (syncBusy) { syncT = setTimeout(sync, 1500); return; } syncBusy = true;
     try { await CAP.db.doc("data/users/" + CAP.id + "/estado").set({ json: JSON.stringify(S), ts: S.ts }); } catch (e) {} syncBusy = false; }, 2500); }
   if (PUBLICO && CAP.nuvem && CAP.conta && !CAP.conta.anon && CAP.nuvemPronta) { const dono = CAP.conta.uid; clearTimeout(syncT); syncT = setTimeout(() => {
     /* só grava se quem está usando ainda é a mesma conta: uma troca de conta no meio não leva os dados de uma para a outra */
-    if (!CAP.conta || CAP.conta.uid !== dono || !CAP.nuvemPronta || KEY_ATIVA !== KEY + ":" + dono) return; CAP.nuvem.gravar(JSON.stringify(S), S.ts).catch(() => { CAP.nuvemErro = true; }); if (S.perfil && S.perfil.nuvem) CAP.nuvem.perfil(resumoPerfil()).catch(() => {}); }, 2500); } }
+    if (!CAP.conta || CAP.conta.uid !== dono || !CAP.nuvemPronta || KEY_ATIVA !== KEY + ":" + dono) return; sobeNuvem(dono); if (S.perfil && S.perfil.nuvem) CAP.nuvem.perfil(resumoPerfil()).catch(() => {}); }, 2500); } }
 
 const T = (pt, es) => S.lang === "es" ? es : pt;
 const BUILD = {}, M = {};
@@ -832,7 +867,7 @@ const modoDe = g => g.modo && g.modo !== "pausa" ? g.modo : (g.manter ? "enamed"
 const arquivada = c => { const g = (S.grade || {})[c.id || c] || {}; return g.status === "aprovada" && modoDe(g) === "arquivo"; };
 const mesAno = ym => { const [y, m] = ym.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleDateString(S.lang === "es" ? "es-AR" : "pt-BR", { month: "long", year: "numeric" }); };
 const tentativa = (c, v, ok) => { const g = (S.grade || {})[c.id] || {}, f = provasDe(c).filter(p => p[0] !== "p" && new Date(p[1]) <= Date.now()).pop(); return (g.tentativas || []).concat([{ v, ok, dt: f ? f[1].slice(0, 10) : hoje() }]); };
-function setGrade(id, m) { S.grade = S.grade || {}; S.grade[id] = Object.assign({}, S.grade[id], m); S.plano = null; save(); }
+function setGrade(id, m) { S.grade = S.grade || {}; S.grade[id] = Object.assign({}, S.grade[id], m, { t: Date.now() }); S.plano = null; save(); }
 function anosVis() { const a = IDX.anos.map(x => x.ano); if (anoAtual() === 7 || CATALOGO.some(c => anoDe(c) === 7) || editGrade) a.push(7); return a; }
 let anoVer = null;
 const anoSel = () => anoVer || anoAtual();
@@ -864,10 +899,14 @@ function nFlags() { return Object.keys(M).filter(mid => !aprov(mid)).reduce((a, 
 function falar(txt) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt.replace(/\(!\)/g, "")); u.lang = S.lang === "es" ? "es-AR" : "pt-BR"; u.rate = .95; speechSynthesis.speak(u); } catch (e) {} }
 
 /* ===== plano de hoje: montado uma vez por dia; os itens guardam só ids, o texto sai no idioma atual ===== */
+/* sem cobrança: o dia mostra no máximo 3 revisões, as que ficaram para hoje mais recentemente; o que ela pulou sai do dia sem aviso e continua em Revisar e no tema */
+const REV_DIA = 3;
+function revDia(mids, n) { const h = hoje(), l = []; (mids || Object.keys(M)).forEach(mid => M[mid] && temas(M[mid]).forEach(t => { const r = proxRev(mid, t); if (r && r.data <= h) l.push({ mid, t, r }); }));
+  return l.sort((a, b) => b.r.data.localeCompare(a.r.data)).slice(0, n || REV_DIA); }
 function plano() {
   if (S.plano && S.plano.date === hoje()) return S.plano;
   const it = [], h = hoje();
-  for (const mid in M) temas(M[mid]).forEach(t => { const r = proxRev(mid, t); if (r && r.data <= h) it.push({ k: "rev:" + mid + ":" + t.id, tipo: "rev", mid, tid: t.id, passo: r.passo, done: false }); });
+  revDia().forEach(x => it.push({ k: "rev:" + x.mid + ":" + x.t.id, tipo: "rev", mid: x.mid, tid: x.t.id, passo: x.r.passo, done: false }));
   if (nFlags()) it.push({ k: "flags", tipo: "flags", done: false });
   const prox = provas()[0];
   if (prox) { const m = M[prox.c.id]; if (!m) { if (!PUBLICO) it.push({ k: "comecar:" + prox.c.id, tipo: "comecar", mid: prox.c.id, done: false }); }
@@ -1012,7 +1051,7 @@ function vInicio() {
   conta();
   const lista = pl.itens.length ? [el("div", { class: "plhead" }, el("div", { class: "track" }, barra), cont),
       el("ul", { class: "plan" }, verMais(itens, 2, T("Ver plano completo", "Ver plan completo"), T("Recolher plano", "Recoger plan")))]
-    : el("p", { class: "muted", style: "margin-top:12px" }, T("Nada vence hoje. As revisões aparecem 1, 3 e 7 dias depois de cada tema estudado.", "Nada vence hoy. Los repasos aparecen 1, 3 y 7 días después de cada tema estudiado."));
+    : el("p", { class: "muted", style: "margin-top:12px" }, T("Nada para revisar hoje. As revisões aparecem 1, 3 e 7 dias depois de cada tema estudado.", "Nada para repasar hoy. Los repasos aparecen 1, 3 y 7 días después de cada tema estudiado."));
   const tl = comps().map(linhaComp);
   return el("div", { class: "inner" }, avisoTopo ? el("p", { class: "note", style: "margin-top:16px", role: "status" }, avisoTopo) : null, avisosMudanca(), caixaImport(),
     el("header", { class: "saud" }, el("span", { class: "kicker" }, dataLonga(new Date())), el("h1", null, saudacao())),
@@ -1163,7 +1202,7 @@ function fila(modo) { let ids = []; for (const mid in M) M[mid].cartoes.forEach(
   return ids.filter(x => cs(x[0], x[1]).flag).concat(ids.filter(x => !cs(x[0], x[1]).flag)); }
 function iniciar(modo) { const q = fila(modo); deck = { modo, q, total: q.length, pos: 0, shown: false, erros: [] }; sessao = true; if (location.hash !== "#cartoes") location.hash = "#cartoes"; else render(); }
 function responder(ok) { const [mid, i] = deck.q[deck.pos], c = cs(mid, i);
-  if (ok) { c.streak++; if (c.streak >= 2) c.flag = false; } else { c.streak = 0; c.flag = true; if (!deck.erros.some(e => e[0] === mid && e[1] === i)) deck.erros.push([mid, i]); deck.q.push([mid, i]); }
+  c.t = Date.now(); if (ok) { c.streak++; if (c.streak >= 2) c.flag = false; } else { c.streak = 0; c.flag = true; if (!deck.erros.some(e => e[0] === mid && e[1] === i)) deck.erros.push([mid, i]); deck.q.push([mid, i]); }
   if (S.today.date !== hoje()) S.today = { date: hoje(), n: 0 }; S.today.n++; const hh = (S.hist = S.hist || {})[hoje()] || (S.hist[hoje()] = [0, 0]); hh[0]++; if (ok) hh[1]++; save(); deck.pos++; deck.shown = false; render();
   const f = document.getElementById("btn-show") || document.getElementById("btn-again"); if (f) f.focus(); }
 function vCartoes() {
@@ -1277,11 +1316,11 @@ function vHome() {
         el("span", { style: "display:flex;align-items:center;gap:10px" }, el("span", { style: "flex:1;font-size:13px;color:#c9ccd3" }, (u.curto || u.nome) + " · " + pg.f + T(" de ", " de ") + pg.tot + T(" temas", " temas")),
           el("span", { class: "go" }, ico("play"), T("Abrir", "Abrir"))),
         el("span", { class: "barra", style: "background:rgba(255,255,255,.18)" }, el("span", { style: "width:" + pg.pct + "%;background:#f3f1ec" }))))); }
-  const rev = []; (filtroIni !== "tudo" ? [filtroIni] : mats.map(c => c.id)).forEach(mid => temas(M[mid]).forEach(t => { const r = proxRev(mid, t); if (r && r.data <= h) rev.push({ mid, t }); }));
-  const revSec = el("section", { style: "display:flex;flex-direction:column;gap:12px" }, sh(T("Revisar hoje", "Repasar hoy"), el("span", { class: "mu" }, rev.length + T(" temas", " temas"))),
-    rev.length ? el("div", { class: "shelf2" }, rev.slice(0, 20).map(x => el("a", { class: "rv", href: "#t-" + x.mid + "-" + x.t.id }, capa(x.mid, "156px", "100px", 12, x.t.n, 28),
+  const rev = revDia(filtroIni !== "tudo" ? [filtroIni] : mats.map(c => c.id));
+  const revSec = el("section", { style: "display:flex;flex-direction:column;gap:12px" }, sh(T("Revisar hoje", "Repasar hoy"), el("a", { href: "#cartoes", class: "mu", style: "color:var(--tx2)" }, T("Mais em Revisar", "Más en Repasar"))),
+    rev.length ? el("div", { class: "shelf2" }, rev.map(x => el("a", { class: "rv", href: "#t-" + x.mid + "-" + x.t.id }, capa(x.mid, "156px", "100px", 12, x.t.n, 28),
       el("span", { style: "font-weight:600;font-size:15px;line-height:1.25" }, x.t.curto || x.t.nome), el("span", { class: "mu", style: "margin-top:-6px" }, M[x.mid].nome))))
-      : el("p", { class: "px mu", style: "font-size:14px" }, T("Nada vence hoje. As revisões aparecem 1, 3 e 7 dias depois de cada tema que você abre.", "Nada vence hoy. Los repasos aparecen 1, 3 y 7 días después de cada tema que abrís.")));
+      : el("p", { class: "px mu", style: "font-size:14px" }, T("Nada para revisar hoje. As revisões aparecem 1, 3 e 7 dias depois de cada tema que você abre.", "Nada para repasar hoy. Los repasos aparecen 1, 3 y 7 días después de cada tema que abrís.")));
   const doAno = CATALOGO.filter(c => anoDe(c) === anoAtual() && !oculta(c)).sort((a, b) => fav(b) - fav(a) || !!M[b.id] - !!M[a.id]);
   const subMat = c => { const g = (S.grade || {})[c.id] || {}, p = provasDe(c).find(x => new Date(x[1]) > Date.now());
     if (g.status === "repetir") return T("A repetir", "A rendir de nuevo") + (p ? " · " + fmt(p[1]) : "");
@@ -1479,7 +1518,7 @@ function cartoesTema(mid, cards) { let i = 0; const box = el("div", { class: "pa
     const [c, ci] = cards[i], f = el("button", { class: "flip", type: "button", "aria-label": T("Toque para virar", "Tocá para girar"), onclick: () => f.classList.toggle("on") },
       el("span", { class: "in" }, el("span", { class: "fa" }, el("span", { class: "k", style: "color:inherit;opacity:.6" }, (cs(mid, ci).flag ? "(!) " : "") + T("Pergunta", "Pregunta") + " · " + (i + 1) + "/" + cards.length), el("span", { class: "sf", style: "font-size:26px;line-height:1.15" }, c[2]), el("span", { style: "font-size:13px;opacity:.6" }, T("Toque para virar", "Tocá para girar"))),
         el("span", { class: "fb" }, el("span", { class: "k" }, T("Resposta", "Respuesta")), el("span", { style: "font-size:18px;line-height:1.4" }, c[3]), el("span", { class: "mu" }, T("Toque para virar", "Tocá para girar")))));
-    const resp = ok => { const s = cs(mid, ci); if (ok) { s.streak++; if (s.streak >= 2) s.flag = false; } else { s.streak = 0; s.flag = true; }
+    const resp = ok => { const s = cs(mid, ci); s.t = Date.now(); if (ok) { s.streak++; if (s.streak >= 2) s.flag = false; } else { s.streak = 0; s.flag = true; }
       if (S.today.date !== hoje()) S.today = { date: hoje(), n: 0 }; S.today.n++; const hh = (S.hist = S.hist || {})[hoje()] || (S.hist[hoje()] = [0, 0]); hh[0]++; if (ok) hh[1]++; save(); i++; pinta(); };
     box.replaceChildren(f, el("div", { class: "tiles2", style: "padding:0" }, el("button", { class: "bo", style: "justify-content:center", onclick: () => resp(false) }, T("Errei", "Fallé")), el("button", { class: "bw", style: "justify-content:center", onclick: () => resp(true) }, T("Acertei", "Acerté")))); };
   pinta(); return box; }
@@ -1578,11 +1617,11 @@ function vRevalida() {
 function rodadaHoje() { const h = hoje(), due = new Set(); for (const mid in M) temas(M[mid]).forEach(t => { const r = proxRev(mid, t); if (r && r.data <= h) due.add(mid + ":" + t.id); });
   const todos = fila("todos"); return todos.filter(x => cs(x[0], x[1]).flag || due.has(x[0] + ":" + M[x[0]].cartoes[x[1]][0])); }
 function vRev() { if (sessao && deck) return vSessao();
-  const q = rodadaHoje(), nf = nFlags();
+  const q = rodadaHoje().slice(0, 20), nf = nFlags(); /* rodada do dia com no máximo 20: o resto fica para quando ela quiser, em "Só os que errei" e por matéria */
   return el("div", { class: "v2 px", style: "gap:22px" }, el("h1", { class: "sf", style: "font-size:36px" }, T("Revisar", "Repasar")),
     el("div", { class: "cd", style: "padding:22px;display:flex;flex-direction:column;gap:4px" }, el("span", { class: "sf", style: "font-size:72px" }, String(q.length || 10)),
       el("b", { style: "font-size:17px" }, q.length ? T("cartões para hoje", "tarjetas para hoy") : T("cartões rápidos", "tarjetas rápidas")),
-      el("span", { class: "mu", style: "font-size:14px" }, q.length ? T("Os que você errou vêm primeiro.", "Las que fallaste vienen primero.") : T("Nada vence hoje. Que tal uma rodada curta?", "Nada vence hoy. ¿Una ronda corta?")),
+      el("span", { class: "mu", style: "font-size:14px" }, q.length ? T("Os que você errou vêm primeiro.", "Las que fallaste vienen primero.") : T("Nada marcado para hoje. Que tal uma rodada curta?", "Nada marcado para hoy. ¿Una ronda corta?")),
       el("button", { class: "bw", style: "margin-top:16px", onclick: () => { if (q.length) { deck = { modo: "hoje", q, total: q.length, pos: 0, shown: false, erros: [] }; sessao = true; render(); } else iniciarRapido(); } }, T("Começar", "Empezar"))),
     el("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, el("button", { class: "ch2", onclick: () => iniciar("flag"), disabled: !nf }, T("Só os que errei", "Solo las que fallé") + " (" + nf + ")"), el("button", { class: "ch2", onclick: () => iniciar("todos") }, T("Todos os cartões", "Todas las tarjetas"))),
     el("section", { style: "display:flex;flex-direction:column" }, el("h2", { class: "h2", style: "margin-bottom:6px" }, T("Por matéria", "Por materia")),
@@ -1773,17 +1812,39 @@ async function perguntarIA(q, pinta) { const achados = temasParaIA(q), turno = {
     const j = await r.json().catch(() => ({}));
     if (r.status === 429) iaRes = { erro: j.erro === "limite_dia" ? T("O limite de perguntas de hoje acabou. Amanhã volta.", "Se terminó el límite de preguntas de hoy. Mañana vuelve.") : T("Muitas perguntas seguidas. Espere uns minutos e tente de novo.", "Muchas preguntas seguidas. Esperá unos minutos y probá de nuevo.") };
     else if (!r.ok) iaRes = { erro: T("Não deu para responder agora. Tente de novo mais tarde.", "No se pudo responder ahora. Probá de nuevo más tarde.") };
-    else iaRes = { encontrou: !!j.encontrou, resposta: j.resposta || "", temas: (j.temas || []).map(k => k.split(":")).filter(x => M[x[0]] && tema(x[0], x[1])), acao: acaoIA(j.acao), feita: false };
+    else iaRes = { encontrou: !!j.encontrou, resposta: j.resposta || "", temas: (j.temas || []).map(k => k.split(":")).filter(x => M[x[0]] && tema(x[0], x[1])), acao: acaoIA(j.acao) || pedidoLocal(q), feita: false };
   } catch (e) { iaRes = { erro: T("Sem conexão. Tente de novo quando a internet voltar.", "Sin conexión. Probá de nuevo cuando vuelva internet.") }; }
   turno.res = iaRes; iaCarregando = false; pinta(); }
 /* a ação que a IA sugere é conferida aqui de novo e só é gravada depois do toque da Raquel; tudo fica nos dados dela */
 function acaoIA(a) { if (!a || !a.tipo || a.tipo === "nenhuma") return null; const c = a.materia ? CATALOGO.find(x => x.id === a.materia) : null;
   if (a.tipo === "indicadores") return { tipo: "indicadores" };
   if (a.tipo === "abrir_materia") return c ? { tipo: "abrir_materia", c } : null;
+  if (a.tipo === "ver_notas" || a.tipo === "ver_agenda") return { tipo: a.tipo, c };
   if (a.tipo === "compromisso" && /^\d{4}-\d{2}-\d{2}$/.test(a.data || "") && !isNaN(new Date(a.data + "T12:00:00"))) return { tipo: "compromisso", c, data: a.data, hora: /^\d{2}:\d{2}$/.test(a.hora || "") ? a.hora : "", titulo: String(a.titulo || "").slice(0, 60), tc: TIPOS[a.tipo_compromisso] ? a.tipo_compromisso : "outro" };
   if (a.tipo === "nota_prova" && c && isFinite(+a.valor) && +a.valor >= 0 && +a.valor <= 10) return { tipo: "nota_prova", c, v: Math.round(+a.valor * 10) / 10, tn: TIPOS_NOTA[a.tipo_nota] ? a.tipo_nota : "outro", data: /^\d{4}-\d{2}-\d{2}$/.test(a.data || "") ? a.data : "" };
   return null; }
+/* reserva no aparelho: se a IA não reconhecer um pedido claro de notas ou de agenda, o app mostra assim mesmo (nada disso sai daqui) */
+function pedidoLocal(q) { const n = String(q || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const ac = CATALOGO.find(c => !oculta(c) && [nomeM(c), c.nome || ""].some(x => { const w = String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/)[0]; return w.length >= 3 && n.includes(w.slice(0, Math.min(5, w.length))); })) || null;
+  if (/\b(minhas?|meus?|mis|mi)\s+(notas?|boletim|boletin|medias?|promedios?|calificaciones)\b/.test(n) || /\b(boletim|boletin)\b/.test(n) || /\b(quanto|cuanto)\s+(tirei|saquei|saque)\b/.test(n)) return { tipo: "ver_notas", c: ac };
+  if (/\bproxim[oa]s?\s+(prova|provas|final|finais|finales|parcial|parciais|parciales|examen|examenes|aula|aulas|clase|clases|compromissos?|compromisos?)\b/.test(n) || /\b(quando|cuando)\b.*\b(prova|final|parcial|examen)\b/.test(n) || /\b(minha|mi)\s+agenda\b/.test(n)) return { tipo: "ver_agenda", c: ac };
+  return null; }
+/* notas e agenda: o Gemini só reconhece o pedido; o que aparece aqui é lido neste aparelho e não vai para o Google (cada pergunta sai sozinha, sem a conversa anterior) */
+function cartaoNotasIA(c) { const n1 = v => String(Math.round(v * 10) / 10).replace(".", ","), N = todasNotas().filter(x => !c || x.mid === c.id), por = {};
+  N.forEach(x => (por[x.mid] = por[x.mid] || []).push(x)); const mids = Object.keys(por).sort((x, y) => nomeM(CATALOGO.find(k => k.id === x) || { nome: x }).localeCompare(nomeM(CATALOGO.find(k => k.id === y) || { nome: y })));
+  return el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:8px;border:1px solid var(--ln)" }, el("p", { class: "k" }, c ? T("Notas de ", "Notas de ") + nomeM(c) : T("Suas notas, deste aparelho", "Tus notas, de este dispositivo")),
+    mids.length ? el("ul", { style: "margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px" }, mids.map(mid => { const cM = CATALOGO.find(k => k.id === mid);
+      return el("li", null, el("b", null, cM ? nomeM(cM) : T("Sem matéria", "Sin materia")), ": " + por[mid].sort((x, y) => (x.dt || "").localeCompare(y.dt || "")).map(x => x.tipo + " " + n1(x.v)).join(" · ")); }))
+    : el("p", { style: "margin:0" }, c ? T("Nenhuma nota lançada em ", "Ninguna nota cargada en ") + nomeM(c) + "." : T("Nenhuma nota lançada ainda.", "Ninguna nota cargada todavía.")),
+    el("a", { href: "#boletim", style: "color:var(--tx);font-weight:600" }, T("Abrir o Boletim", "Abrir el Boletín"))); }
+function cartaoAgendaIA(c) { const l = comps(false).filter(p => !c || p.mid === c.id).slice(0, 5);
+  return el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:8px;border:1px solid var(--ln)" }, el("p", { class: "k" }, c ? T("Próximos de ", "Próximos de ") + nomeM(c) : T("Próximos compromissos", "Próximos compromisos")),
+    l.length ? el("ul", { style: "margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px" }, l.map(p => el("li", null, el("b", null, p.tipo + (p.titulo ? " · " + p.titulo : "")), " · " + fmt(p.dt) + horaTxt(p.dt))))
+    : el("p", { style: "margin:0" }, T("Nada marcado na agenda", "Nada marcado en la agenda") + (c ? T(" para ", " para ") + nomeM(c) : "") + "."),
+    el("a", { href: "#agenda", style: "color:var(--tx);font-weight:600" }, T("Abrir a Agenda", "Abrir la Agenda"))); }
 function cartaoAcao(a, pinta) {
+  if (a.tipo === "ver_notas") return cartaoNotasIA(a.c);
+  if (a.tipo === "ver_agenda") return cartaoAgendaIA(a.c);
   if (a.tipo === "abrir_materia") return el("a", { class: "bw", href: "#m-" + a.c.id, style: "align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center" }, T("Abrir ", "Abrir ") + nomeM(a.c));
   if (a.tipo === "indicadores") { const E0 = evolucao(), L = listaMedalhas(), tot = L.reduce((s, m) => s + nivelMed(m), 0), nv = NV();
     return el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:10px;border:1px solid var(--ln)" }, el("p", { class: "k" }, T("Seus números, deste aparelho", "Tus números, de este dispositivo")),
@@ -1795,14 +1856,13 @@ function cartaoAcao(a, pinta) {
   if (a.tipo === "compromisso") { txt = tipoTxt(a.tc) + (a.c ? " · " + nomeM(a.c) : "") + (a.titulo ? " · " + a.titulo : "") + " · " + fmt(a.data) + " " + a.data.slice(0, 4) + (a.hora ? ", " + a.hora : "");
     salvar = () => { (S.agenda = S.agenda || []).push({ id: "a" + Date.now().toString(36), tipo: a.tc, mid: a.c ? a.c.id : null, titulo: a.titulo, dt: a.data + "T" + (a.hora || "00:00") }); save(); a.feita = T("Salvo na Agenda.", "Guardado en la Agenda."); }; }
   else { txt = T(...TIPOS_NOTA[a.tn]) + " · " + nomeM(a.c) + " · " + T("nota ", "nota ") + a.v + (a.data ? " · " + fmt(a.data) : "");
-    salvar = () => { const l = ((S.notasM = S.notasM || {})[a.c.id] = (S.notasM || {})[a.c.id] || []); l.push({ id: "n" + Date.now().toString(36), tipo: a.tn, v: a.v, dt: a.data || "" }); save(); a.feita = T("Nota salva. Ela aparece em Você.", "Nota guardada. Aparece en Vos."); }; }
+    salvar = () => { const l = ((S.notasM = S.notasM || {})[a.c.id] = (S.notasM || {})[a.c.id] || []); l.push({ id: "n" + Date.now().toString(36), tipo: a.tn, v: a.v, dt: a.data || "", t: Date.now() }); save(); a.feita = T("Nota salva. Ela aparece em Você.", "Nota guardada. Aparece en Vos."); }; }
   return el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:10px;border:1px solid var(--rev)" }, el("p", { class: "k", style: "color:var(--rev)" }, a.tipo === "compromisso" ? T("Salvar na Agenda?", "¿Guardar en la Agenda?") : T("Salvar a nota?", "¿Guardar la nota?")),
     el("b", null, txt), el("div", { style: "display:flex;gap:10px;flex-wrap:wrap" }, el("button", { class: "bw", onclick: () => { salvar(); pinta(); } }, T("Salvar", "Guardar")), el("button", { class: "bo", onclick: () => { a.feita = T("Nada foi salvo.", "No se guardó nada."); pinta(); } }, T("Cancelar", "Cancelar")))); }
 /* sugestões a partir das pendências dela, calculadas no aparelho; só a pergunta que ela enviar sai daqui */
 function sugPend() { const out = [], h = hoje(), nomeT = t => t.curto || t.nome;
   const p = provas().find(x => M[x.c.id]); if (p) { const f = falta(p.dt), t = proxTema(p.c.id, temas(M[p.c.id])); if (f && f.d <= 30 && t) out.push({ rot: T("Prova de ", "Examen de ") + nomeM(p.c) + T(" em ", " en ") + dias(f.d), q: T("Quais são os pontos principais de ", "¿Cuáles son los puntos principales de ") + nomeT(t) + " (" + M[p.c.id].nome + ")?" }); }
-  const venc = []; for (const mid in M) temas(M[mid]).forEach(t => { const r = proxRev(mid, t); if (r && r.data <= h) venc.push([mid, t, r.data]); });
-  venc.sort((a, b) => a[2].localeCompare(b[2])).slice(0, 2).forEach(([mid, t]) => out.push({ rot: T("Revisão pendente: ", "Repaso pendiente: ") + nomeT(t), q: T("Me faz 3 perguntas rápidas sobre ", "Haceme 3 preguntas rápidas sobre ") + nomeT(t) + " (" + M[mid].nome + ")" }));
+  revDia(null, 2).forEach(({ mid, t }) => out.push({ rot: T("Para revisar: ", "Para repasar: ") + nomeT(t), q: T("Me faz 3 perguntas rápidas sobre ", "Haceme 3 preguntas rápidas sobre ") + nomeT(t) + " (" + M[mid].nome + ")" }));
   const nf = nFlags(); if (nf) out.push({ rot: nf + (nf === 1 ? T(" cartão errado para refazer", " tarjeta fallada para repetir") : T(" cartões errados para refazer", " tarjetas falladas para repetir")), ir: () => iniciar("flag") });
   CATALOGO.filter(c => M[c.id] && ((S.grade || {})[c.id] || {}).status === "repetir").slice(0, 1).forEach(c => out.push({ rot: T("Final a refazer: ", "Final a rendir: ") + nomeM(c), q: T("Quais temas o Atlas tem de ", "¿Qué temas tiene el Atlas de ") + nomeM(c) + T("?", "?") }));
   return out.slice(0, 4); }
@@ -1835,12 +1895,12 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
   const pinta = () => {
     const conv = el("div", { class: "conv", role: "log", "aria-live": "polite" },
       iaConv.length ? iaConv.map(turnoEls) : [el("p", { class: "msg ele" }, T("Oi! Pergunte sobre qualquer tema do Atlas. Também posso marcar uma prova na Agenda, guardar uma nota ou mostrar seus números e medalhas.", "¡Hola! Preguntá sobre cualquier tema del Atlas. También puedo agendar un examen, guardar una nota o mostrarte tus números y medallas.")),
-        pend.length ? el("p", { class: "mu", style: "margin:4px 0 -4px;font-size:13px" }, T("Das suas pendências", "De tus pendientes")) : null,
+        pend.length ? el("p", { class: "mu", style: "margin:4px 0 -4px;font-size:13px" }, T("Sugestões para hoje", "Sugerencias para hoy")) : null,
         el("div", { class: "seg" }, pend.length ? pend.map(x => el("button", { type: "button", class: "chip3", title: x.q || "", onclick: () => { if (x.ir) { x.ir(); return; } iaTxt = x.q; ta.value = x.q; ta.focus(); } }, x.rot))
           : sug.map(s => el("button", { type: "button", class: "chip3", onclick: () => { iaTxt = s; ta.value = s; ta.focus(); } }, s)))]);
     env.disabled = iaCarregando;
     box.replaceChildren(el("h1", { class: "sf", style: "font-size:36px" }, "Atlas AI"),
-      el("p", { class: "mu", style: "margin:-10px 0 0" }, T("Pergunta sobre os seus temas, pendências e provas", "Preguntá sobre tus temas, pendientes y exámenes")),
+      el("p", { class: "mu", style: "margin:-10px 0 0" }, T("Pergunte sobre os seus temas, notas e provas", "Preguntá sobre tus temas, notas y exámenes")),
       conv,
       el("div", { class: "escreve" }, ta, env),
       el("p", { class: "mu", style: "margin:-6px 0 0" }, T("A pergunta e o texto dos temas vão para o Google (Gemini). Não escreva dados pessoais. Seus números, notas e agenda não saem do Atlas.", "La pregunta y el texto de los temas van a Google (Gemini). No escribas datos personales. Tus números, notas y agenda no salen del Atlas."), " ",
@@ -2024,7 +2084,7 @@ const folha = (titulo, chips, corpo, rodape) => el("div", { class: "sheet", role
 function dialogoCal(itens) {
   const mud = itens.some(i => calSt(i) === "mudou"), todos = itens.every(i => calSt(i) === "ok");
   abrirFolha(fecha => {
-    const marcar = () => { S.cal = S.cal || {}; itens.forEach(i => { S.cal[i.uid] = { h: i.h, ts: hoje() }; }); save(); fecha(); render(); };
+    const marcar = () => { S.cal = S.cal || {}; itens.forEach(i => { S.cal[i.uid] = { h: i.h, ts: hoje() }; marca("cal:" + i.uid, false); }); save(); fecha(); render(); };
     const conf = el("div", { class: "cal-conf", hidden: true, role: "group" }, el("b", null, T("Salvou no calendário?", "¿Lo guardaste en el calendario?")),
       el("div", { class: "row" }, el("button", { class: "btn solid", onclick: marcar }, T("Sim, salvei", "Sí, lo guardé")), el("button", { class: "btn", onclick: fecha }, T("Não, depois", "No, después"))));
     const depois = () => { conf.hidden = false; conf.scrollIntoView({ block: "nearest" }); };
@@ -2038,7 +2098,7 @@ function dialogoCal(itens) {
     const rod = [el("button", { class: "btn solid", onclick: () => { baixarIcs(itens); depois(); } }, T("Baixar arquivo (.ics)", "Descargar archivo (.ics)")),
       itens.length === 1 ? el("button", { class: "btn", onclick: () => { window.open(urlGoogle(itens[0]), "_blank", "noopener"); depois(); } }, T("Abrir no Google Agenda", "Abrir en Google Calendar")) : null,
       el("button", { class: "btn ghost", onclick: marcar }, T("Já está no meu calendário", "Ya está en mi calendario")),
-      todos ? el("button", { class: "btn ghost", onclick: () => { itens.forEach(i => { delete (S.cal || {})[i.uid]; }); save(); fecha(); render(); } }, T("Tirar a marca ✓", "Quitar la marca ✓")) : null];
+      todos ? el("button", { class: "btn ghost", onclick: () => { itens.forEach(i => { delete (S.cal || {})[i.uid]; marca("cal:" + i.uid, true); }); save(); fecha(); render(); } }, T("Tirar a marca ✓", "Quitar la marca ✓")) : null];
     return folha(itens.length > 1 ? T("Levar ao calendário", "Llevar al calendario") + " (" + itens.length + ")" : T("Levar ao calendário", "Llevar al calendario"), null, corpo, rod); }); }
 
 /* ===== ficha da matéria (dados complementares, fora do caminho do estudo) ===== */
@@ -2050,7 +2110,7 @@ function continuar(mid, m, nome, leve) { const ts = temas(m), h = hoje(), rev = 
   const novo = rev ? null : ts.find(t => !t.parcial && !dataEstudo(mid, t)), t = rev || novo; if (!t) return null;
   const rot = rev ? T("Revisar", "Repasar") : ts.some(x => dataEstudo(mid, x)) ? T("Continuar", "Continuar") : T("Começar", "Empezar");
   return el("a", { class: "btn cta" + (leve ? "" : " solid"), href: "#t-" + mid + "-" + t.id }, el("span", null, el("small", null, (nome ? nome + " · " : "") + rot), el("b", null, t.curto || t.nome)), el("span", { "aria-hidden": "true" }, "→")); }
-/* tela inicial: voltar ao estudo, uma linha por matéria com conteúdo (revisão vencida primeiro, depois a prova mais próxima) */
+/* tela inicial: voltar ao estudo, uma linha por matéria com conteúdo (revisão do dia primeiro, depois a prova mais próxima) */
 function retomar() { const h = hoje(), pv = c => { const p = provasDe(c).find(x => new Date(x[1]) > Date.now()); return p ? +new Date(p[1]) : Infinity; };
   const ms = CATALOGO.filter(c => M[c.id] && !fora(c)).map(c => ({ c, rev: temas(M[c.id]).some(t => { const r = proxRev(c.id, t); return r && r.data <= h; }) })).sort((a, b) => b.rev - a.rev || pv(a.c) - pv(b.c));
   const nf = nFlags();
@@ -2181,9 +2241,7 @@ function comps(todos, comAprov) {
 function oQueFalta(mid) {
   const m = M[mid]; if (!mid) return ""; if (!m) return T("Sem conteúdo no atlas ainda.", "Sin contenido en el atlas todavía.");
   const pend = m.unidades.reduce((a, u) => a + (u.pendentes || []).length, 0), h = hoje();
-  const rev = temas(m).filter(t => { const r = proxRev(mid, t); return r && r.data <= h; }).length, fl = m.cartoes.filter((_, i) => cs(mid, i).flag).length;
-  const x = [pend ? pend + T(" temas a estudar", " temas por estudiar") : null, rev ? rev + T(" revisões vencidas", " repasos vencidos") : null, fl ? fl + T(" cartões com (!)", " tarjetas con (!)") : null].filter(Boolean);
-  return x.length ? T("Falta: ", "Falta: ") + x.join(" · ") : T("Em dia: nada pendente no atlas.", "Al día: nada pendiente en el atlas.");
+  void h; return pend ? T("Para estudar: ", "Para estudiar: ") + pend + T(pend === 1 ? " tema novo" : " temas novos", pend === 1 ? " tema nuevo" : " temas nuevos") : T("Todos os temas do atlas já foram abertos.", "Todos los temas del atlas ya se abrieron.");
 }
 function linhaComp(p) { const f = falta(p.dt); return el("li", { "data-m": p.mid || "fisiologia" }, el("span", { class: "d" }, fmt(p.dt)), el("span", { class: "dot" }),
   el("span", null, el("b", null, p.titulo || p.tipo), p.titulo ? " · " + p.tipo : ""), el("span", { class: "in" }, f ? T("em ", "en ") + (f.d > 0 ? dias(f.d) : f.h + " h") : "")); }
@@ -2212,11 +2270,11 @@ function vAgenda() {
   const cartao = (p, passado) => { const f = falta(p.dt), nk = p.ref ? null : p.k, notaAt = p.ref ? p.ref.nota : (S.notas || {})[nk];
     const nota = passado ? el("label", { class: "sm muted", style: "display:flex;gap:8px;align-items:center" }, T("Nota (opcional):", "Nota (opcional):"),
       el("input", { type: "number", min: "0", max: "10", step: "0.1", inputmode: "decimal", style: "width:90px", value: notaAt != null ? String(notaAt) : "",
-        onchange: e => { const v = e.target.value === "" ? null : Math.max(0, Math.min(10, +e.target.value)); if (p.ref) p.ref.nota = v; else { S.notas = S.notas || {}; if (v == null) delete S.notas[nk]; else S.notas[nk] = v; } save(); } })) : null;
+        onchange: e => { const v = e.target.value === "" ? null : Math.max(0, Math.min(10, +e.target.value)); if (p.ref) { p.ref.nota = v; p.ref.t = Date.now(); } else { S.notas = S.notas || {}; if (v == null) delete S.notas[nk]; else S.notas[nk] = v; marca("notas:" + nk, v == null); } save(); } })) : null;
     return el("div", { class: "comp", "data-m": p.mid || "fisiologia" }, el("div", { class: "top" }, el("b", null, p.tipo + (p.titulo ? " · " + p.titulo : "")), el("span", { class: "in" }, f ? T("faltam ", "faltan ") + faltaTxt(f) : T("já passou", "ya pasó"))),
       el("span", { class: "sm muted" }, fmt(p.dt) + " " + p.dt.slice(0, 4) + horaTxt(p.dt)), !passado && p.mid ? el("span", { class: "sm" }, oQueFalta(p.mid)) : null, nota,
       el("div", { class: "row" }, !passado && p.mid && M[p.mid] ? el("a", { class: "pill", href: "#m-" + p.mid }, T("Estudar", "Estudiar")) : null, !passado && p.cal ? botaoCal([p.cal]) : null,
-        p.ref ? el("button", { class: "pill", onclick: e => { const b = e.currentTarget; if (!b.dataset.ok) { b.dataset.ok = "1"; b.textContent = T("Toque de novo para excluir", "Tocá de nuevo para eliminar"); return; } S.agenda = S.agenda.filter(a => a !== p.ref); save(); render(); } }, T("Excluir", "Eliminar")) : null)); };
+        p.ref ? el("button", { class: "pill", onclick: e => { const b = e.currentTarget; if (!b.dataset.ok) { b.dataset.ok = "1"; b.textContent = T("Toque de novo para excluir", "Tocá de nuevo para eliminar"); return; } S.agenda = S.agenda.filter(a => a !== p.ref); if (p.ref.id) marca("agenda:" + p.ref.id, true); save(); render(); } }, T("Excluir", "Eliminar")) : null)); };
   return el("div", { class: "v2 px", style: "gap:14px" },
     calMes(),
     el("div", { class: "row", style: "margin-top:14px" }, el("button", { class: "btn solid", onclick: () => { formAberto = !formAberto; render(); if (formAberto) { const fd = document.getElementById("ag-data"); if (fd && agDia) fd.value = agDia; document.getElementById("ag-tipo").focus(); } } }, "+ " + T("Incluir novo compromisso", "Agregar nuevo compromiso"))),
@@ -2230,9 +2288,9 @@ function vAgenda() {
 /* notas: as da agenda, as lançadas no Perfil e a nota final da matéria (⋯). Média simples por enquanto: a regra da UCES entra depois. */
 const TIPOS_NOTA = { p1: ["1º parcial", "1º parcial"], p2: ["2º parcial", "2º parcial"], p3: ["3º parcial", "3º parcial"], p4: ["4º parcial", "4º parcial"], rec: ["Recuperatório", "Recuperatorio"], final: ["Final", "Final"], tp: ["Trabalho", "Trabajo práctico"], outro: ["Outra", "Otra"] };
 function todasNotas() {
-  const a = comps(true, true).map(p => ({ mid: p.mid, fin: /^Final/.test(p.tipo), tipo: p.tipo + (p.ref && p.ref.titulo ? " · " + p.ref.titulo : ""), v: p.ref ? p.ref.nota : (S.notas || {})[p.k], dt: p.dt, origem: "agenda" })).filter(x => x.v != null);
+  const a = comps(true, true).map(p => ({ mid: p.mid, fin: /^Final/.test(p.tipo), tipo: p.tipo + (p.ref && p.ref.titulo ? " · " + p.ref.titulo : ""), v: p.ref ? p.ref.nota : (S.notas || {})[p.k], dt: p.dt, origem: "agenda", ag: p.ref || null, k: p.k })).filter(x => x.v != null);
   const b = Object.entries(S.notasM || {}).flatMap(([mid, l]) => l.map(x => ({ mid, fin: x.tipo === "final", tipo: T(...(TIPOS_NOTA[x.tipo] || TIPOS_NOTA.outro)), v: x.v, dt: x.dt || "", origem: "perfil", ref: x })));
-  const c = Object.entries(S.grade || {}).flatMap(([mid, g]) => (g.tentativas || []).length ? g.tentativas.filter(x => x.v != null).map((x, i, l) => ({ mid, fin: true, tipo: T("Final", "Final") + (l.length > 1 ? " · " + (i + 1) + T("ª tentativa", "º intento") : "") + (x.ok ? "" : T(" (não passou)", " (no aprobó)")), v: x.v, dt: x.dt || "", origem: "materia" }))
+  const c = Object.entries(S.grade || {}).flatMap(([mid, g]) => (g.tentativas || []).length ? g.tentativas.filter(x => x.v != null).map((x, i, l) => ({ mid, fin: true, tipo: T("Final", "Final") + (l.length > 1 ? " · " + (i + 1) + T("ª tentativa", "º intento") : "") + (x.ok ? "" : T(" (não passou)", " (no aprobó)")), v: x.v, dt: x.dt || "", origem: "materia", ti: x }))
     : g.status === "aprovada" && g.final != null ? [{ mid, fin: true, tipo: T("Nota final", "Nota final"), v: g.final, dt: "", origem: "materia" }] : []);
   return a.concat(b, c);
 }
@@ -2301,27 +2359,66 @@ function vPerfil() {
     contaPerfil());
 }
 let formNota = false;
+/* Boletim: a matéria aberta mostra as notas com edição no lugar de origem (Agenda, Boletim ou final da matéria), excluir e incluir */
+const notasAbertas = new Set(); let seguirFinal = null;
+const campoNota = (v, rot, onv) => el("input", { type: "number", min: "0", max: "10", step: "0.1", inputmode: "decimal", value: v != null ? String(v) : "", "aria-label": rot, style: "width:72px;min-height:40px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:inherit;text-align:center",
+  onchange: e => { const t = e.target.value.trim(); onv(t === "" ? null : Math.max(0, Math.min(10, +t.replace(",", ".")))); } });
+function mudaNota(x, v) { const mid = x.mid;
+  if (x.origem === "perfil") { if (v == null) return; x.ref.v = v; x.ref.t = Date.now(); save(); }
+  else if (x.origem === "agenda") { if (x.ag) { x.ag.nota = v; x.ag.t = Date.now(); } else { S.notas = S.notas || {}; if (v == null) delete S.notas[x.k]; else S.notas[x.k] = v; marca("notas:" + x.k, v == null); } save(); }
+  else { const g = (S.grade || {})[mid] || {}; if (v == null) return;
+    if (x.ti) { const tt = (g.tentativas || []).map(y => y === x.ti ? Object.assign({}, y, { v }) : y), ult = tt[tt.length - 1], m = { tentativas: tt }; if (g.status === "aprovada" && ult && ult.ok && (g.tentativas || [])[tt.length - 1] === x.ti) m.final = v; setGrade(mid, m); }
+    else setGrade(mid, { final: v }); }
+  render(); }
+function incluiNota(mid, tipo, v, dt, passou) { const c = CATALOGO.find(x => x.id === mid);
+  if (tipo === "final" && c) { const tent = tentativa(c, v, passou); if (dt) tent[tent.length - 1].dt = dt;
+    notasAbertas.add(mid); if (passou) { seguirFinal = { mid, v, tent }; render(); return; }
+    setGrade(mid, { status: "repetir", naoFez: false, tentativas: tent }); render(); return; }
+  const l = ((S.notasM = S.notasM || {})[mid] = S.notasM[mid] || []); l.push({ id: "n" + Date.now().toString(36), tipo, v, dt: dt || "", t: Date.now() }); notasAbertas.add(mid); save(); render(); }
+/* botões de salvar: nota de final pergunta se passou (mesmo caminho da final na matéria); a nota mínima da UCES não está confirmada, então o app não decide sozinho */
+function botoesNota(fMat, fTipo, fV, fD, st, cancela) { const box = el("div", { class: "row", style: "flex-wrap:wrap;gap:8px;align-items:center" });
+  const le = () => { if (fV.value.trim() === "") { st.textContent = T("Digite a nota.", "Escribí la nota."); fV.focus(); return null; } return Math.max(0, Math.min(10, +fV.value.replace(",", "."))); };
+  const pinta = () => { const fin = fTipo.value === "final";
+    box.replaceChildren(...(fin ? [el("span", { class: "sm", style: "font-weight:600" }, T("Você passou?", "¿Aprobaste?")),
+        el("button", { class: "btn solid", onclick: () => { const v = le(); if (v != null) incluiNota(fMat.value, "final", v, fD.value, true); } }, T("Passei", "Aprobé")),
+        el("button", { class: "btn", onclick: () => { const v = le(); if (v != null) incluiNota(fMat.value, "final", v, fD.value, false); } }, T("Não passei", "No aprobé"))]
+      : [el("button", { class: "btn solid", onclick: () => { const v = le(); if (v != null) incluiNota(fMat.value, fTipo.value, v, fD.value); } }, T("Salvar nota", "Guardar nota"))]),
+      el("button", { class: "btn", onclick: cancela }, T("Cancelar", "Cancelar")), st); };
+  fTipo.addEventListener("change", pinta); pinta(); return box; }
+function editorNotas(mid, l) { const c = CATALOGO.find(x => x.id === mid);
+  if (seguirFinal && seguirFinal.mid === mid && c) { const sf = seguirFinal;
+    return el("div", { style: "display:flex;flex-direction:column;gap:8px;padding-top:4px" }, el("b", null, T("Nota ", "Nota ") + String(sf.v).replace(".", ",") + " · " + T("Como você quer seguir com ", "¿Cómo querés seguir con ") + nomeM(c) + "?"),
+      opcoesSeguir(c, modo => { setGrade(mid, { status: "aprovada", modo, manter: modo === "enamed", janela: null, final: sf.v, tentativas: sf.tent }); seguirFinal = null; render(); }),
+      el("button", { class: "linkb", style: "align-self:flex-start", onclick: () => { seguirFinal = null; render(); } }, T("Cancelar", "Cancelar"))); }
+  const st = el("span", { class: "sm muted", "aria-live": "polite" });
+  const fTipo = el("select", { "aria-label": T("Tipo", "Tipo") }, Object.keys(TIPOS_NOTA).map(k => el("option", { value: k }, T(...TIPOS_NOTA[k]))));
+  const fV = el("input", { type: "number", min: "0", max: "10", step: "0.1", inputmode: "decimal", "aria-label": T("Nota (0 a 10)", "Nota (0 a 10)"), style: "width:80px" }), fD = el("input", { type: "date", "aria-label": T("Data (opcional)", "Fecha (opcional)") });
+  const fMat = { value: mid };
+  const item = x => el("li", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:8px" }, campoNota(x.v, T("Nota: ", "Nota: ") + x.tipo, v => mudaNota(x, v)),
+    el("span", null, x.tipo + (x.dt ? " · " + fmt(x.dt) : "")),
+    x.origem === "perfil" ? el("button", { class: "linkb", onclick: e => { const bt = e.currentTarget; if (!bt.dataset.ok) { bt.dataset.ok = "1"; bt.textContent = T("confirmar", "confirmar"); return; } S.notasM[mid] = S.notasM[mid].filter(y => y !== x.ref); if (x.ref.id) marca("nota:" + x.ref.id, true); save(); render(); } }, T("excluir", "eliminar"))
+    : x.origem === "agenda" ? el("button", { class: "linkb", onclick: () => mudaNota(x, null) }, T("limpar", "borrar")) : el("small", { class: "muted" }, T("(final da matéria)", "(final de la materia)")));
+  return el("div", { style: "display:flex;flex-direction:column;gap:10px;padding-top:4px" },
+    l.length ? el("ul", { style: "list-style:none;padding:0" }, l.map(item)) : el("p", { class: "sm muted", style: "margin:0" }, T("Sem notas ainda.", "Sin notas todavía.")),
+    el("div", { style: "display:flex;flex-wrap:wrap;gap:8px;align-items:center" }, el("b", { class: "sm" }, T("Incluir nota", "Agregar nota")), fTipo, fV, fD),
+    botoesNota(fMat, fTipo, fV, fD, st, () => { notasAbertas.delete(mid); render(); })); }
 function secNotas() {
   const N = todasNotas(), por = {}; N.forEach(x => (por[x.mid || "_"] = por[x.mid || "_"] || []).push(x));
   const nome = mid => { const c = CATALOGO.find(x => x.id === mid); return c ? nomeM(c) : T("Sem matéria", "Sin materia"); };
-  const mats = CATALOGO.filter(c => !oculta(c) && (anoDe(c) === anoAtual() || por[c.id])).sort((a, b) => anoDe(a) - anoDe(b));
+  const mats = CATALOGO.filter(c => !oculta(c) && (anoDe(c) <= anoAtual() || por[c.id])).sort((a, b) => anoDe(b) - anoDe(a) || nomeM(a).localeCompare(nomeM(b)));
   const fMat = el("select", { id: "nt-mat" }, mats.map(c => el("option", { value: c.id }, nomeM(c) + " (" + (anoDe(c) === 7 ? "Extra" : anoDe(c) + "º") + ")")));
   const fTipo = el("select", { id: "nt-tipo" }, Object.keys(TIPOS_NOTA).map(k => el("option", { value: k }, T(...TIPOS_NOTA[k]))));
   const fV = el("input", { id: "nt-v", type: "number", min: "0", max: "10", step: "0.1", inputmode: "decimal" }), fD = el("input", { id: "nt-d", type: "date" });
   const st = el("span", { class: "sm muted", "aria-live": "polite" });
   const form = el("div", { class: "card", hidden: !formNota }, el("div", { class: "form" }, el("label", null, T("Matéria", "Materia"), fMat), el("label", null, T("Tipo", "Tipo"), fTipo),
       el("label", null, T("Nota (0 a 10)", "Nota (0 a 10)"), fV), el("label", null, T("Data (opcional)", "Fecha (opcional)"), fD)),
-    el("div", { class: "row" }, el("button", { class: "btn solid", onclick: () => { if (fV.value === "") { st.textContent = T("Digite a nota.", "Escribí la nota."); fV.focus(); return; }
-        const l = ((S.notasM = S.notasM || {})[fMat.value] = S.notasM[fMat.value] || []); l.push({ id: "n" + Date.now().toString(36), tipo: fTipo.value, v: Math.max(0, Math.min(10, +fV.value)), dt: fD.value || "" });
-        formNota = false; save(); render(); } }, T("Salvar nota", "Guardar nota")), el("button", { class: "btn", onclick: () => { formNota = false; render(); } }, T("Cancelar", "Cancelar")), st));
+    botoesNota(fMat, fTipo, fV, fD, st, () => { formNota = false; render(); }));
   const n1 = v => (Math.round(v * 10) / 10).toString().replace(".", ","), med = l => l.length ? l.reduce((s, x) => s + x.v, 0) / l.length : null;
   const linha = mid => { const l = por[mid].slice().sort((x, y) => (x.dt || "").localeCompare(y.dt || "")), par = l.filter(x => !x.fin), fins = l.filter(x => x.fin), fin = fins.length ? fins[fins.length - 1].v : null, m = med(par);
-    const det = el("tr", { class: "det", hidden: true }, el("td", { colspan: "4" }, l.length ? null : el("p", { class: "sm muted", style: "margin:0" }, T("Sem notas ainda. Use “Lançar nota”.", "Sin notas todavía. Usá “Cargar nota”.")), el("ul", null, l.map(x => el("li", null, el("b", null, n1(x.v)), " · " + x.tipo + (x.dt ? " · " + fmt(x.dt) : ""),
-      x.origem === "perfil" ? el("button", { class: "linkb", style: "margin-left:8px", onclick: e => { const bt = e.currentTarget; if (!bt.dataset.ok) { bt.dataset.ok = "1"; bt.textContent = T("confirmar", "confirmar"); return; } S.notasM[mid] = S.notasM[mid].filter(y => y !== x.ref); save(); render(); } }, T("excluir", "eliminar"))
-      : el("small", { class: "muted" }, x.origem === "agenda" ? T(" (da agenda)", " (de la agenda)") : T(" (da matéria)", " (de la materia)")))))));
+    const det = el("tr", { class: "det", hidden: !notasAbertas.has(mid) }, el("td", { colspan: "4" }, editorNotas(mid, l)));
     const cM = CATALOGO.find(x => x.id === mid), gM = cM ? ((S.grade || {})[mid] || {}) : {};
     const sit = !cM ? "" : gM.status === "aprovada" ? T("Aprovada", "Aprobada") : gM.status === "repetir" ? T("A repetir", "A rendir de nuevo") + (gM.janela ? " · " + mesAno(gM.janela) : "") : finalPendente(cM) ? T("Final a responder", "Final a responder") : (anoDe(cM) < anoAtual() || !emAulas()) ? (l.length ? "" : T("Sem nota lançada", "Sin nota cargada")) : T("Cursando", "Cursando");
-    const bt = el("button", { class: "nmat", "aria-expanded": "false", onclick: () => { det.hidden = !det.hidden; bt.setAttribute("aria-expanded", String(!det.hidden)); } }, nome(mid), sit ? el("small", { class: "muted", style: "display:block;font-weight:400" }, sit) : null);
+    const bt = el("button", { class: "nmat", "aria-expanded": String(!det.hidden), onclick: () => { det.hidden = !det.hidden; if (det.hidden) notasAbertas.delete(mid); else notasAbertas.add(mid); bt.setAttribute("aria-expanded", String(!det.hidden)); } }, nome(mid), sit ? el("small", { class: "muted", style: "display:block;font-weight:400" }, sit) : null);
     return { ref: fin != null ? fin : m, trs: [el("tr", null, el("th", { scope: "row" }, bt), el("td", { class: "par" }, par.length ? par.map(x => el("span", { title: x.tipo }, n1(x.v))) : el("span", { class: "vz" }, "—")),
       el("td", { class: "num" }, m != null ? n1(m) : "—"), el("td", { class: "num fin" }, fin != null ? el("b", null, n1(fin)) : "—")), det] }; };
   CATALOGO.filter(c => !oculta(c) && anoDe(c) <= anoAtual() && anoDe(c) !== 7).forEach(c => { por[c.id] = por[c.id] || []; });
@@ -2333,7 +2430,7 @@ function secNotas() {
         el("tbody", null, ls.map(x => x.trs)))); });
   return [el("div", { class: "row" }, el("button", { class: "btn solid", onclick: () => { formNota = !formNota; render(); const f = document.getElementById("nt-v"); if (formNota && f) f.focus(); } }, "+ " + T("Lançar nota", "Cargar nota"))), form,
     grupos.length ? grupos : el("p", { class: "sm muted" }, T("Nenhuma nota ainda. Você pode lançar aqui, na Agenda (provas que já passaram) ou no ⋯ da matéria, quando for aprovada.", "Ninguna nota todavía. Podés cargarlas acá, en la Agenda (exámenes que ya pasaron) o en el ⋯ de la materia, cuando la apruebes.")),
-    el("p", { class: "sm muted" }, T("Toque na matéria para ver ou excluir cada nota. As médias são simples, só para acompanhar: a do ano usa a final de cada matéria ou, sem final, a média dos parciais. A regra oficial entra depois.", "Tocá la materia para ver o eliminar cada nota. Los promedios son simples, solo para seguimiento: el del año usa el final de cada materia o, sin final, el promedio de los parciales. La regla oficial se agrega después."))];
+    el("p", { class: "sm muted" }, T("Toque na matéria para ver, editar, excluir ou incluir notas. As médias são simples, só para acompanhar: a do ano usa a final de cada matéria ou, sem final, a média dos parciais. A regra oficial entra depois.", "Tocá la materia para ver, editar, eliminar o agregar notas. Los promedios son simples, solo para seguimiento: el del año usa el final de cada materia o, sin final, el promedio de los parciales. La regla oficial se agrega después."))];
 }
 function resumoPerfil() { const P = S.perfil || {}, E = evolucao(); return { nome: P.nome || "", tel: P.tel || "", inicio: P.inicio || null, interesse: P.interesse || "", destino: P.destino || "", seq: E.seq, sem: E.s7[0], media: E.media != null ? +E.media.toFixed(1) : null }; }
 function painelAlunos() {
@@ -2419,20 +2516,27 @@ function temProgresso(x) { return !!x && (Object.values(x.cards || {}).some(c =>
 function juntaEstados(a, b) { a = a || {}; b = b || {}; const nv = (a.ts || 0) >= (b.ts || 0) ? a : b, vl = nv === a ? b : a, r = Object.assign({}, vl, nv);
   const une = (x, y, f) => { const o = Object.assign({}, x || {}); for (const k in (y || {})) o[k] = k in o ? f(o[k], y[k], k) : y[k]; return o; };
   const doNovo = k => (x, y) => (nv[k] && k in nv ? x : y);
-  r.cards = Object.assign({}, vl.cards || {}, nv.cards || {});
+  const pega = (n, v) => ((v && v.t) || 0) > ((n && n.t) || 0) ? v : n; /* fica o mais recente pela hora do item; empate, o do estado mais novo */
+  r.cards = une(vl.cards, nv.cards, (v, n) => pega(n, v));
   r.quiz = Object.assign({}, vl.quiz || {}, nv.quiz || {});
   r.rev = une(vl.rev, nv.rev, (x, y) => Math.max(+x || 0, +y || 0));
   r.hist = une(vl.hist, nv.hist, (x, y) => [Math.max((x || [0])[0] || 0, (y || [0])[0] || 0), Math.max((x || [0, 0])[1] || 0, (y || [0, 0])[1] || 0)]);
   r.vistos = une(vl.vistos, nv.vistos, (x, y) => (x < y ? x : y));
   r.conhecidos = une(vl.conhecidos, nv.conhecidos, (x, y) => (x < y ? x : y));
-  r.grade = Object.assign({}, vl.grade || {}, nv.grade || {});
+  r.grade = une(vl.grade, nv.grade, (v, n) => pega(n, v));
   r.notas = Object.assign({}, vl.notas || {}, nv.notas || {});
-  const porId = (x, y) => { const m = new Map(); (x || []).concat(y || []).forEach(i => { if (i && i.id) m.set(i.id, i); }); return [...m.values()]; };
+  r.cal = Object.assign({}, vl.cal || {}, nv.cal || {});
+  r.marcas = une(vl.marcas, nv.marcas, (v, n) => pega(n, v));
+  const porId = (x, y) => { const m = new Map(); (x || []).forEach(i => { if (i && i.id) m.set(i.id, i); }); (y || []).forEach(i => { if (i && i.id) m.set(i.id, m.has(i.id) ? pega(i, m.get(i.id)) : i); }); return [...m.values()]; };
   r.agenda = porId(vl.agenda, nv.agenda);
   r.notasM = {}; new Set(Object.keys(vl.notasM || {}).concat(Object.keys(nv.notasM || {}))).forEach(mid => { r.notasM[mid] = porId((vl.notasM || {})[mid], (nv.notasM || {})[mid]); });
   r.ultimos = [...new Set((nv.ultimos || []).concat(vl.ultimos || []))].slice(0, 12);
   r.revalidaN = Math.max(vl.revalidaN || 0, nv.revalidaN || 0);
   const ta = (a.today || {}), tb = (b.today || {}); r.today = ta.date === tb.date ? { date: ta.date || "", n: Math.max(ta.n || 0, tb.n || 0) } : ((ta.date || "") > (tb.date || "") ? ta : tb);
+  const mk = r.marcas || {}, morto = k => mk[k] && mk[k].x, velho = Date.now() - 400 * 864e5;
+  r.agenda = r.agenda.filter(i => !morto("agenda:" + i.id)); for (const mid in r.notasM) r.notasM[mid] = r.notasM[mid].filter(i => !morto("nota:" + i.id));
+  for (const k of Object.keys(r.notas)) if (morto("notas:" + k)) delete r.notas[k]; for (const k of Object.keys(r.cal)) if (morto("cal:" + k)) delete r.cal[k];
+  for (const k of Object.keys(mk)) if ((mk[k].t || 0) < velho) delete mk[k];
   r.plano = null; r.ts = Math.max(a.ts || 0, b.ts || 0); return r; }
 /* quem está usando: cada conta lê e grava só a sua cópia; sair volta para o uso sem conta, que fica vazio depois de ser juntado a uma conta */
 async function trocaConta(u, N) { clearTimeout(syncT); CAP.conta = u; CAP.nuvemPronta = false; const lang = S.lang;
@@ -2449,7 +2553,7 @@ async function trocaConta(u, N) { clearTimeout(syncT); CAP.conta = u; CAP.nuvemP
     /* cópia de segurança do que havia antes da primeira junção desta conta neste aparelho (fica guardada, não é apagada) */
     const COPIA = "atlas-medicina-copia:" + u.uid;
     try { if (!localStorage.getItem(COPIA) && (semConta || nuvem)) localStorage.setItem(COPIA, JSON.stringify({ quando: new Date().toISOString(), aparelho: local || semConta, nuvem })); } catch (e) {}
-    if (nuvem) base = juntaEstados(base, nuvem);
+    if (nuvem) { base = juntaEstados(base, nuvem); CAP.tsNuvem = nuvem.ts || 0; }
     S = Object.assign(estadoVazio(), base); S.lang = lang || S.lang; KEY_ATIVA = chave; migrarCartoes();
     try { localStorage.setItem(CONTA_ATIVA, u.uid); localStorage.setItem(chave, JSON.stringify(S)); if (semConta) localStorage.removeItem(KEY); } catch (e) {}
     CAP.nuvemPronta = !CAP.nuvemErro; if (CAP.nuvemPronta) save();
