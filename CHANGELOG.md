@@ -14,6 +14,16 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A
 ### Mudou
 - **Sem cobrança:** o dia mostra até 3 revisões (as mais recentes) e a rodada de Revisar tem até 20 cartões. Tirados "vencidas" e contagens de pendência. Nada é marcado como feito nem apagado.
 
+## 2027.6 · conteúdo de Fisiologia · 23/12/2026
+
+### Novo
+- **Fisiologia, parcial 4 completo:** 5 temas novos: sistema sensorial, sentidos especiais, sistema motor, escala de Glasgow e casos clínicos de endócrino. 46 cartões novos, sempre no fim da lista de cada tema, para não mexer no progresso dos antigos.
+- **Neuro II:** receptores com dupla inervação e fármacos, líquor na meningite, medidas para baixar a pressão intracraniana.
+- **Endócrino e Reprodutivo:** complementos do apunte de Endocrinologia 1 em tireoide, pâncreas, GH, suprarrenal, hipófise posterior, masculino e ciclo.
+
+### Mudou
+- Valores que mudam entre fontes (ureia na osmolaridade, PIC, Glasgow, receptor da bexiga) aparecem em "Para confirmar com o professor".
+
 ## 2027.6 · 23/12/2026
 
 ### Mudou
