@@ -512,11 +512,11 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 #abre { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; background: var(--mar-s); color: var(--mar-t); overflow: hidden; transition: opacity .35s ease }
 #abre.sai { opacity: 0; pointer-events: none }
 #abre .marca { display: flex; align-items: center; gap: 14px }
-#abre .globo { width: 60px; height: 60px; animation: abreGira 1.3s cubic-bezier(.3,.7,.2,1) both }
+#abre .globo { width: 60px; height: 60px; animation: abreGira 1.9s cubic-bezier(.3,.7,.2,1) both }
 #abre .w { display: flex; font: 400 52px var(--fs) }
 #abre .w span { opacity: 0; animation: abreLetra .45s cubic-bezier(.2,.8,.2,1) both }
-#abre .w span:nth-child(1) { animation-delay: .55s } #abre .w span:nth-child(2) { animation-delay: .62s } #abre .w span:nth-child(3) { animation-delay: .69s } #abre .w span:nth-child(4) { animation-delay: .76s } #abre .w span:nth-child(5) { animation-delay: .83s }
-#abre .anel { position: absolute; width: 20px; height: 20px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--mar) 30%, transparent); animation: abreOnda 1.8s .15s ease-out both }
+#abre .w span:nth-child(1) { animation-delay: .9s } #abre .w span:nth-child(2) { animation-delay: 1.02s } #abre .w span:nth-child(3) { animation-delay: 1.14s } #abre .w span:nth-child(4) { animation-delay: 1.26s } #abre .w span:nth-child(5) { animation-delay: 1.38s }
+#abre .anel { position: absolute; width: 20px; height: 20px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--mar) 30%, transparent); animation: abreOnda 2.6s .2s ease-out both }
 @keyframes abreGira { from { transform: rotate(-200deg) scale(.2); opacity: 0 } 60% { opacity: 1 } to { transform: none } }
 @keyframes abreLetra { from { opacity: 0; transform: translateX(-12px) } to { opacity: 1; transform: none } }
 @keyframes abreOnda { from { transform: scale(1); opacity: 1 } to { transform: scale(40); opacity: 0 } }
@@ -1752,9 +1752,10 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
     const ult = conv.lastElementChild; if (iaConv.length && ult && ult.scrollIntoView) try { ult.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} };
   pinta(); return box; }
 /* abertura: uma vez por sessão, some sozinha ou com um toque */
-(function () { const a = document.getElementById("abre"); if (!a) return; let ja = false; try { ja = sessionStorage.getItem("abriu") === "1"; sessionStorage.setItem("abriu", "1"); } catch (e) {}
+(function () { const a = document.getElementById("abre"); if (!a) return; /* completa só na primeira abertura do dia (cerca de 3 s); um toque pula */
+  let ja = false; try { const d = new Date().toDateString(); ja = localStorage.getItem("atlas-abriu") === d; localStorage.setItem("atlas-abriu", d); } catch (e) {}
   const sai = () => { a.classList.add("sai"); setTimeout(() => a.remove(), 400); };
-  if (ja || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { a.remove(); return; } a.addEventListener("click", sai); setTimeout(sai, 1700); })();
+  if (ja || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { a.remove(); return; } a.addEventListener("click", sai); setTimeout(sai, 3000); })();
 /* computador: carrossel ganha setas (só com mouse; no toque o dedo rola) */
 function carrosseis(raiz) { if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   raiz.querySelectorAll(".shelf2").forEach(sh => { if (sh.parentNode && sh.parentNode.classList.contains("carro")) return;
