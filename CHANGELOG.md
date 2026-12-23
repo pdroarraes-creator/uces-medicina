@@ -2,6 +2,11 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.8 · 23/12/2026
+
+### Mudou
+- **Boletim editável no lugar:** cada parcial e a final viram um campo na própria tabela. Toque, escreva e saia do campo: fica salvo. Campo vazio no fim da linha para o próximo parcial; esvaziar um campo apaga a nota (sem voltar pelo outro aparelho). Saiu o botão "Lançar nota" com formulário. Nota de final pergunta "Você passou?" logo abaixo da matéria, como antes. Recuperatório e trabalho entram ao tocar na matéria, em "Outra nota". Notas vindas da Agenda ou da final da matéria são editadas no lugar de origem, sem duplicar.
+
 ## 2027.7 · 23/12/2026
 
 ### Corrigido
