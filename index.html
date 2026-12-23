@@ -385,7 +385,8 @@ main#view { padding-left: 0; padding-right: 0 }
 :root[data-theme="dark"] .brand .glb { color: var(--mar) } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .glb { color: var(--tx) } }
 .brand .bt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1 }
 .brand .bn1 { font: 400 24px var(--fs); line-height: 1 }
-.brand small { font: 600 10.5px var(--fb); letter-spacing: .12em; text-transform: uppercase; color: var(--mu); margin-top: 3px }
+.brand small { font: 600 10.5px var(--fb); letter-spacing: .08em; text-transform: uppercase; color: var(--mu); margin-top: 3px; white-space: nowrap }
+@media (max-width: 420px) { .brand small { font-size: 9.5px; letter-spacing: .05em } .brand .bn1 { font-size: 22px } }
 .rod { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 28px 16px 0; border-top: 1px solid var(--ln); margin-top: 24px; color: var(--mu); font-size: 13px; line-height: 1.5 }
 .rod .marca { display: flex; align-items: center; gap: 8px; color: var(--tx); font: 400 20px var(--fs) }
 .rod .marca svg { width: 22px; height: 22px; color: var(--mar) }
@@ -594,10 +595,11 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 /* PUBLICO: o build da versão para colegas troca para true. Some: joinha, comentários, quem está online, ditado e tudo o que é pessoal. */
 const PUBLICO = true;
 /* versão do Atlas: muda a cada publicação que a Raquel vai notar (ver CHANGELOG.md) */
-const VERSAO = "2027.5", VERSAO_DATA = "2026-12-23";
+const VERSAO = "2027.6", VERSAO_DATA = "2026-12-23";
 /* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
 const ACEITE_V = 2;
 const NOVIDADES = [
+  ["Logo e nome alinhados no topo, sem quebrar linha no celular. A abertura nova aparece de novo depois de cada atualização.", "Logo y nombre alineados arriba, sin cortar la línea en el celular. La apertura nueva aparece otra vez después de cada actualización."],
   ["Logo novo: livro aberto com um coração feito de estetoscópio, no ícone, no topo e no rodapé.", "Logo nuevo: libro abierto con un corazón hecho de estetoscopio, en el ícono, arriba y al pie."],
   ["Abertura nova: o coração com pulso e o estetoscópio se juntam e viram o logo. Um toque pula.", "Apertura nueva: el corazón con pulso y el estetoscopio se juntan y forman el logo. Un toque la saltea."]]
 const PUB_URL = "https://pdroarraes-creator.github.io/uces-medicina/";
@@ -1845,7 +1847,7 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
   pinta(); return box; }
 /* abertura: uma vez por sessão, some sozinha ou com um toque */
 (function () { const a = document.getElementById("abre"); if (!a) return; /* completa só na primeira abertura do dia (cerca de 4 s); um toque pula */
-  let ja = false; try { const d = new Date().toDateString(); ja = localStorage.getItem("atlas-abriu") === d; localStorage.setItem("atlas-abriu", d); } catch (e) {} if (/[?&]abertura\b/.test(location.search)) ja = false;
+  let ja = false; try { const d = new Date().toDateString(); const k = d + " " + VERSAO; ja = localStorage.getItem("atlas-abriu") === k; localStorage.setItem("atlas-abriu", k); } catch (e) {} if (/[?&]abertura\b/.test(location.search)) ja = false;
   const sai = () => { a.classList.add("sai"); setTimeout(() => a.remove(), 400); };
   if (ja || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { a.remove(); return; } a.addEventListener("click", sai); setTimeout(sai, 4000); })();
 /* computador: carrossel ganha setas (só com mouse; no toque o dedo rola) */
