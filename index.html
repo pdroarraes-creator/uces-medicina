@@ -599,7 +599,8 @@ const VERSAO = "2027.6", VERSAO_DATA = "2026-12-23";
 /* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
 const ACEITE_V = 2;
 const NOVIDADES = [
-  ["Logo e nome alinhados no topo, sem quebrar linha no celular. A abertura nova aparece de novo depois de cada atualização.", "Logo y nombre alineados arriba, sin cortar la línea en el celular. La apertura nueva aparece otra vez después de cada actualización."],
+  ["Boletim virou um botão no Você, que abre a página com todas as matérias.", "El boletín ahora es un botón en Vos, que abre la página con todas las materias."],
+  ["Logo e nome alinhados no topo. A abertura dura 4 segundos e volta a aparecer depois de cada atualização.", "Logo y nombre alineados arriba. La apertura dura 4 segundos y vuelve a aparecer después de cada actualización."],
   ["Logo novo: livro aberto com um coração feito de estetoscópio, no ícone, no topo e no rodapé.", "Logo nuevo: libro abierto con un corazón hecho de estetoscopio, en el ícono, arriba y al pie."],
   ["Abertura nova: o coração com pulso e o estetoscópio se juntam e viram o logo. Um toque pula.", "Apertura nueva: el corazón con pulso y el estetoscopio se juntan y forman el logo. Un toque la saltea."]]
 const PUB_URL = "https://pdroarraes-creator.github.io/uces-medicina/";
@@ -1643,6 +1644,7 @@ function cabecalho(h) { const p = h.split("-"), b = document.getElementById("vol
   if (p[0] === "t" && tema(p[1], p[2])) { const ui = uniDe(p[1], p[2]), u = M[p[1]].unidades[ui]; alvo = "#m-" + p[1] + "-" + ui; rot = u.curto || u.nome; }
   else if (p[0] === "m" && p[2] != null && M[p[1]] && M[p[1]].unidades[+p[2]]) { alvo = "#m-" + p[1]; rot = M[p[1]].nome; }
   else if (p[0] === "m") { alvo = "#explorar"; rot = T("Explorar", "Explorar"); }
+  else if (h === "boletim" || h === "revalida") { alvo = h === "boletim" ? "#perfil" : "#explorar"; rot = h === "boletim" ? T("Você", "Vos") : T("Explorar", "Explorar"); }
   else if (h === "cartoes" && sessao) { alvo = "#cartoes"; rot = T("Revisar", "Repasar"); }
   if (!b) return; b.hidden = !alvo; br.hidden = !!alvo;
   if (alvo) { b.innerHTML = IC.volta; b.append(document.createTextNode(rot)); b.onclick = () => { if (h === "cartoes") { sessao = false; render(); } else location.hash = alvo; }; } }
@@ -1849,7 +1851,9 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
 (function () { const a = document.getElementById("abre"); if (!a) return; /* completa só na primeira abertura do dia (cerca de 4 s); um toque pula */
   let ja = false; try { const d = new Date().toDateString(); const k = d + " " + VERSAO; ja = localStorage.getItem("atlas-abriu") === k; localStorage.setItem("atlas-abriu", k); } catch (e) {} if (/[?&]abertura\b/.test(location.search)) ja = false;
   const sai = () => { a.classList.add("sai"); setTimeout(() => a.remove(), 400); };
-  if (ja || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { a.remove(); return; } a.addEventListener("click", sai); setTimeout(sai, 4000); })();
+  if (ja || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { a.remove(); return; } a.addEventListener("click", sai);
+  /* conta os 4 s a partir do primeiro quadro pintado, não do carregamento do script */
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(sai, 4000))); })();
 /* computador: carrossel ganha setas (só com mouse; no toque o dedo rola) */
 function carrosseis(raiz) { if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   raiz.querySelectorAll(".shelf2").forEach(sh => { if ((sh.parentNode && sh.parentNode.classList.contains("carro")) || sh.getAttribute("role") === "group") return; /* filas de filtros ficam só com a barra fina */
@@ -1863,7 +1867,7 @@ function render() {
   marcaConhecidos(); const h = location.hash.slice(1), p = h.split("-"); let v, nav = "inicio";
   if (PUBLICO && (!S.aceite || verPriv || (S.aceite.v || 1) < ACEITE_V)) v = vPriv();
   else if (p[0] === "m" && (M[p[1]] || CATALOGO.some(x => x.id === p[1]))) { v = p[2] != null && M[p[1]] && M[p[1]].unidades[+p[2]] ? vUni(p[1], +p[2]) : vMat(p[1]); nav = "m"; } else if (p[0] === "t" && tema(p[1], p[2])) { v = vTem(p[1], p[2], p[3]); nav = "m"; }
-  else if (h === "cartoes") { v = vRev(); nav = "cartoes"; } else if (h === "explorar") { v = vExplorar(); nav = "explorar"; } else if (h === "revalida") { v = vRevalida(); nav = "explorar"; } else if (h === "agenda") { v = vAgenda(); nav = "agenda"; } else if (h === "ia") { v = vIA(); nav = "ia"; } else if (h === "perfil") { v = vPerfil(); nav = "perfil"; } else v = vHome();
+  else if (h === "cartoes") { v = vRev(); nav = "cartoes"; } else if (h === "explorar") { v = vExplorar(); nav = "explorar"; } else if (h === "revalida") { v = vRevalida(); nav = "explorar"; } else if (h === "agenda") { v = vAgenda(); nav = "agenda"; } else if (h === "ia") { v = vIA(); nav = "ia"; } else if (h === "perfil") { v = vPerfil(); nav = "perfil"; } else if (h === "boletim") { v = vBoletim(); nav = "perfil"; } else v = vHome();
   if (h !== "cartoes") sessao = false;
   view.replaceChildren(v); document.documentElement.style.setProperty("--barh", barh() + "px");
   document.documentElement.lang = S.lang === "es" ? "es" : "pt-BR";
@@ -2243,6 +2247,19 @@ function evolucao() {
   const media = notas.length ? notas.reduce((a, x) => a + x.v, 0) / notas.length : null;
   return { ds, n, max, seq, s7, vistos, total: todos.length, revs, notas, media, flags: nFlags() };
 }
+function resumoBoletim() {
+  const mats = CATALOGO.filter(c => !oculta(c) && anoDe(c) <= anoAtual() && anoDe(c) !== 7), G = S.grade || {};
+  const rep = mats.filter(c => (G[c.id] || {}).status === "repetir").length, fin = mats.filter(c => (G[c.id] || {}).status !== "aprovada" && (G[c.id] || {}).status !== "repetir" && finalPendente(c)).length;
+  const p = [mats.length + " " + T(mats.length === 1 ? "matéria" : "matérias", mats.length === 1 ? "materia" : "materias")];
+  if (fin) p.push(fin + " " + T(fin === 1 ? "final a responder" : "finais a responder", fin === 1 ? "final a responder" : "finales a responder"));
+  if (rep) p.push(rep + " " + T("a repetir", "a rendir de nuevo"));
+  return p.join(" · "); }
+const botaoBoletim = () => el("a", { class: "rb", href: "#boletim", style: "margin-top:8px;border:1px solid var(--ln);border-radius:14px;padding:14px 16px;text-decoration:none;background:var(--s1)" },
+  el("span", { class: "tx" }, el("b", { style: "font-size:17px" }, T("Boletim", "Boletín")), el("span", { class: "mu" }, resumoBoletim())), el("span", { "aria-hidden": "true", class: "mu", style: "margin-left:auto;font-size:22px" }, "›"));
+function vBoletim() {
+  return el("div", { class: "inner" }, el("h1", { class: "sf", style: "font-size:36px;padding-top:6px" }, T("Boletim", "Boletín")),
+    el("p", { class: "mu", style: "margin:0 0 10px" }, T("Todas as matérias até o ano atual, do mais recente ao mais antigo.", "Todas las materias hasta el año actual, de la más reciente a la más antigua.")),
+    el("section", { id: "boletim", style: "display:flex;flex-direction:column;gap:10px" }, secNotas())); }
 function vPerfil() {
   const P = S.perfil || {}, E = evolucao(), logado = CAP.conta && !CAP.conta.anon, st = el("span", { class: "sm muted", "aria-live": "polite" });
   const anoH = new Date().getFullYear();
@@ -2262,8 +2279,8 @@ function vPerfil() {
     else if (fOk.checked) msg += " " + T("Para guardar na nuvem, aceite a conexão online e entre com Google.", "Para guardarlo en la nube, aceptá la conexión en línea y entrá con Google.");
     st.textContent = msg; };
   return el("div", { class: "inner" }, el("h1", { class: "sf", style: "font-size:36px;padding-top:6px" }, T("Você", "Vos")),
-    /* o boletim abre primeiro, com todas as matérias (pedido do Pedro, 23/12) */
-    el("section", { id: "boletim", style: "display:flex;flex-direction:column;gap:10px;margin-top:6px" }, el("h2", { class: "sf", style: "margin:0;font-size:24px" }, T("Boletim", "Boletín")), secNotas()),
+    /* boletim como botão no topo do Você; abre a página própria (pedido do Pedro, 23/12) */
+    botaoBoletim(),
     aparencia(), el("p", { class: "mu", style: "margin:22px 0 0;font-size:14px" }, T("Perfil: tudo aqui é opcional e fica neste aparelho. Só sai daqui se você aceitar compartilhar o perfil, lá embaixo.", "Perfil: todo acá es optativo y queda en este dispositivo. Solo sale de acá si aceptás compartir el perfil, más abajo.")),
     el("details", { class: "sec2" }, el("summary", { class: "rb ln" }, el("b", null, T("Sua evolução", "Tu evolución"))),
       el("div", { class: "stats", style: "grid-template-columns:repeat(auto-fit,minmax(110px,1fr))" }, tile(E.seq, T(E.seq === 1 ? "dia seguido" : "dias seguidos", E.seq === 1 ? "día seguido" : "días seguidos")),
