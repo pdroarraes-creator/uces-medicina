@@ -380,7 +380,19 @@ main#view { padding-left: 0; padding-right: 0 }
 .bar { border-bottom: 0; background: color-mix(in srgb, var(--bg) 92%, transparent) }
 .bar .inner { max-width: 760px; min-height: 52px; padding: 4px 12px 4px 10px; gap: 8px }
 .bar .pill[data-n] { display: none !important }
-.brand { font: 400 24px var(--fs); padding: 0 0 0 6px; color: var(--tx) } .brand i { display: none }
+.brand { font: 400 24px var(--fs); padding: 0 0 0 6px; color: var(--tx); gap: 10px } .brand i { display: none }
+.brand .glb { width: 30px; height: 30px; flex: none; color: var(--logo, #5a1823) }
+:root[data-theme="dark"] .brand .glb { color: var(--tx) } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .glb { color: var(--tx) } }
+.brand .bt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1 }
+.brand .bn1 { font: 400 24px var(--fs); line-height: 1 }
+.brand small { font: 600 10.5px var(--fb); letter-spacing: .12em; text-transform: uppercase; color: var(--mu); margin-top: 3px }
+.rod { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 28px 16px 0; border-top: 1px solid var(--ln); margin-top: 24px; color: var(--mu); font-size: 13px; line-height: 1.5 }
+.rod .marca { display: flex; align-items: center; gap: 8px; color: var(--tx); font: 400 20px var(--fs) }
+.rod .marca svg { width: 22px; height: 22px; color: var(--logo, #5a1823) }
+:root[data-theme="dark"] .rod .marca svg { color: var(--tx) } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rod .marca svg { color: var(--tx) } }
+.rod .lks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px }
+.rod .lks a, .rod .lks button { color: var(--tx); font: 600 13px var(--fb); min-height: 44px; display: inline-flex; align-items: center }
+.rod p { margin: 0; max-width: 52ch }
 .voltar { display: flex; align-items: center; gap: 2px; min-height: 44px; border: 0; background: none; color: var(--tx); font: 600 15px var(--fb); cursor: pointer; padding: 0 6px 0 0; max-width: 220px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
 .voltar svg { flex: 0 0 auto }
 .tbtn { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--s2); color: var(--tx) }
@@ -548,7 +560,7 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 <div id="abre" aria-hidden="true"><span class="anel"></span><span class="marca"><svg class="globo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="27"/><ellipse cx="32" cy="32" rx="12" ry="27"/><path d="M5 32h54M9 18h46M9 46h46"/></svg><span class="w"><span>A</span><span>t</span><span>l</span><span>a</span><span>s</span></span></span></div>
 <div id="app">
   <div class="bar gut"><div class="inner">
-    <button class="voltar" id="voltarBtn" type="button" hidden></button><button class="brand" id="homeBtn"><i></i><span>Atlas</span></button>
+    <button class="voltar" id="voltarBtn" type="button" hidden></button><button class="brand" id="homeBtn" aria-label="Atlas · Medicina UCES"><svg class="glb" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="27"/><ellipse cx="32" cy="32" rx="12" ry="27"/><path d="M5 32h54M9 18h46M9 46h46"/></svg><span class="bt"><span class="bn1">Atlas</span><small>Medicina · UCES</small></span></button>
     <div class="sp"></div>
     <a class="pill" href="#inicio" id="navI" data-n="inicio"></a><a class="pill" href="#explorar" id="navE" data-n="explorar"></a><a class="pill" href="#cartoes" id="navC" data-n="cartoes"></a><a class="pill" href="#perfil" id="navP" data-n="perfil"></a>
     <a class="av2" id="avBtn" href="#perfil" data-n="perfil"></a><button class="tbtn" id="temaBtn" type="button"></button>
@@ -566,6 +578,14 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 /* ===== catálogo do 2º ano: uma entrada por matéria. O conteúdo de cada uma vem de um arquivo em materias/ ===== */
 /* PUBLICO: o build da versão para colegas troca para true. Some: joinha, comentários, quem está online, ditado e tudo o que é pessoal. */
 const PUBLICO = true;
+/* versão do Atlas: muda a cada publicação que a Raquel vai notar (ver CHANGELOG.md) */
+const VERSAO = "2027.1", VERSAO_DATA = "2026-12-23";
+const NOVIDADES = [
+  ["Atlas AI: pergunte sobre os temas, marque provas na Agenda, guarde notas e veja seus números, sempre com a fonte e com confirmação antes de salvar.", "Atlas AI: preguntá sobre los temas, agendá exámenes, guardá notas y mirá tus números, siempre con la fuente y con confirmación antes de guardar."],
+  ["Progresso por conta: cada conta Google tem o seu histórico, que vai junto em qualquer aparelho e não se mistura com o de outra pessoa.", "Progreso por cuenta: cada cuenta de Google tiene su historial, que va con vos en cualquier dispositivo y no se mezcla con el de otra persona."],
+  ["Agenda com aulas, provas e visitas técnicas; depois da final, o Atlas pergunta como seguir.", "Agenda con clases, exámenes y visitas técnicas; después del final, el Atlas pregunta cómo seguir."],
+  ["Medalhas com regras fixas, dias seguidos, % de acerto e temas novos marcados com bolinha vermelha.", "Medallas con reglas fijas, días seguidos, % de acierto y temas nuevos marcados con un punto rojo."],
+  ["Botão Revalida em cada tema, com questões marcadas pela origem: prova real, simulado ou criada por IA.", "Botón Revalida en cada tema, con preguntas marcadas por su origen: examen real, simulacro o creada por IA."]];
 const PUB_URL = "https://pdroarraes-creator.github.io/uces-medicina/";
 const LINK = location.href.split("#")[0];
 /* catálogo do curso: vem de materias/indice.js (anos, matérias, provas e arquivos de cada matéria) */
@@ -1423,12 +1443,14 @@ function cartoesTema(mid, cards) { let i = 0; const box = el("div", { class: "pa
     box.replaceChildren(f, el("div", { class: "tiles2", style: "padding:0" }, el("button", { class: "bo", style: "justify-content:center", onclick: () => resp(false) }, T("Errei", "Fallé")), el("button", { class: "bw", style: "justify-content:center", onclick: () => resp(true) }, T("Acertei", "Acerté")))); };
   pinta(); return box; }
 /* aba ENAMED e Revalida: um pedido pronto para o Claude da pessoa montar questões no estilo da prova */
-function abaRevalida(m, t) { const ped = T("Me faça 3 questões no estilo do ENAMED e do Revalida sobre \"", "Haceme 3 preguntas al estilo del ENAMED y del Revalida (Brasil) sobre \"") + t.nome + "\" (" + m.nome + T("). Use caso clínico curto, 4 alternativas e explicação de cada uma. Diga também em que grande área esse tema costuma cair e como ele aparece na prova.", "). Usá un caso clínico corto, 4 opciones y la explicación de cada una. Decime también en qué gran área suele caer este tema y cómo aparece en el examen.");
+function abaRevalida(m, t) { const ped = T("Quero treinar \"" + t.nome + "\" (" + m.nome + ") para o ENAMED e o Revalida. Primeiro procure questões reais de provas anteriores do Inep (Revalida e ENAMED) sobre esse tema e traga até 3, conferindo enunciado e gabarito no documento oficial do Inep. Em cada questão, diga a origem: \"Prova real\" com prova, ano, número da questão e o link da fonte oficial; \"Simulado\" com o nome do simulado, resumindo em vez de copiar o texto; ou \"Criada por IA\" quando você mesmo escrever. Se não achar questões reais, diga isso e crie no estilo da prova, marcando como \"Criada por IA\". Use 4 alternativas, explique cada uma e diga em que grande área o tema costuma cair.",
+    "Quiero practicar \"" + t.nome + "\" (" + m.nome + ") para el ENAMED y el Revalida (Brasil). Primero buscá preguntas reales de exámenes anteriores del Inep (Revalida y ENAMED) sobre este tema y traé hasta 3, verificando enunciado y respuesta en el documento oficial del Inep. En cada pregunta, decí el origen: \"Examen real\" con examen, año, número de pregunta y el link de la fuente oficial; \"Simulacro\" con el nombre del simulacro, resumiendo en lugar de copiar el texto; o \"Creada por IA\" cuando la escribas vos. Si no encontrás preguntas reales, decilo y creá al estilo del examen, marcadas como \"Creada por IA\". Usá 4 opciones, explicá cada una y decí en qué gran área suele caer el tema.");
   const st = el("span", { class: "mu", "aria-live": "polite" });
   return el("div", { style: "display:flex;flex-direction:column;gap:16px" },
     el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:8px;border:1px solid var(--ln)" }, el("p", { class: "k" }, T("Como cai na prova", "Cómo cae en el examen")),
       el("p", { style: "margin:0;color:var(--tx2)" }, T("ENAMED e Revalida cobram casos clínicos curtos, com foco no SUS, em clínica médica, cirurgia, ginecologia e obstetrícia, pediatria, medicina de família e saúde coletiva.", "ENAMED y Revalida evalúan casos clínicos cortos, con foco en el SUS, en clínica médica, cirugía, ginecología y obstetricia, pediatría, medicina familiar y salud colectiva."))),
-    el("p", { class: "k" }, T("Treine com o seu Claude", "Practicá con tu Claude")), el("p", { class: "sf", style: "font-size:20px;line-height:1.3" }, ped),
+    el("p", { class: "k" }, T("Treine com o seu Claude", "Practicá con tu Claude")),
+    el("p", { style: "margin:0;color:var(--tx2)" }, T("Cada questão vem com a origem: prova real (com ano e link do Inep), simulado ou criada por IA. Questão sem fonte conferida não conta como prova real.", "Cada pregunta viene con su origen: examen real (con año y link del Inep), simulacro o creada por IA. Una pregunta sin fuente verificada no cuenta como examen real.")), el("p", { class: "sf", style: "font-size:20px;line-height:1.3" }, ped),
     el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, el("button", { class: "bw", onclick: () => { (navigator.clipboard ? navigator.clipboard.writeText(ped) : Promise.reject()).then(() => { S.revalidaN = (S.revalidaN || 0) + 1; save(); st.textContent = T("Copiado. Cole na conversa com o Claude.", "Copiado. Pegalo en la conversación con Claude."); }).catch(() => { st.textContent = T("Não deu para copiar. Selecione o texto acima.", "No se pudo copiar. Seleccioná el texto de arriba."); }); } }, T("Copiar pedido", "Copiar pedido")), st),
     el("p", { class: "mu", style: "margin:0" }, T("Pela lei de 06/11/2026, o ENAMED substitui a etapa teórica do Revalida; a etapa prática continua. Confira as regras do seu caso perto da formatura.", "Según la ley del 06/11/2026, el ENAMED reemplaza la etapa teórica del Revalida; la etapa práctica sigue. Confirmá las reglas de tu caso cerca de la graduación."))); }
 
@@ -1600,7 +1622,7 @@ function desafios() { const H = S.hist || {}, h = hoje(), seg = new Date(h + "T1
       el("span", { class: "tx", style: "gap:5px" }, el("b", null, d.t), el("span", { class: "mu" }, d.v >= d.m ? T("Feito", "Hecho") : d.v + T(" de ", " de ") + d.m), el("span", { class: "barra" }, el("span", { style: "width:" + Math.round(d.v / Math.max(1, d.m) * 100) + "%" + (d.v >= d.m ? ";background:var(--ok)" : "") })))))));
   pinta(); return el("section", { style: "display:flex;flex-direction:column;gap:10px" }, el("h2", { class: "h2" }, T("Desafios", "Desafíos")), box); }
 /* Atlas AI. IA_URL vazio: a tela diz que ainda não está ligado e só copia a pergunta para o Claude.
-   Com IA_URL: procura os temas do próprio Atlas que tratam da pergunta, manda só esse texto ao servidor (api/atlas-ai.js),
+   Com IA_URL: procura os temas do próprio Atlas que tratam da pergunta, manda só esse texto ao servidor (servidor/worker.js, Cloudflare),
    que pergunta ao Gemini, e mostra a resposta com os temas de origem. Nada pessoal vai junto (nem nome, nem provas, nem progresso). */
 const IA_URL = "https://uces-medicina.pdroarraes.workers.dev";
 let iaTxt = "", iaRes = null, iaCarregando = false, iaConv = [];
@@ -1618,7 +1640,7 @@ function temasParaIA(q) { const ws = [...new Set(tokIA(q))]; if (!ws.length) ret
 const chipTema = (mid, t) => el("a", { href: "#t-" + mid + "-" + t.id }, M[mid].nome + " · " + (t.curto || t.nome));
 async function perguntarIA(q, pinta) { const achados = temasParaIA(q), turno = { q, res: null };
   iaConv.push(turno); if (iaConv.length > 20) iaConv.shift(); iaCarregando = true; iaRes = null; pinta();
-  try { const r = await fetch(IA_URL + "/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pergunta: q, hoje: hoje(),
+  try { const r = await fetch(IA_URL + "/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pergunta: q, idioma: S.lang === "es" ? "es" : "pt", hoje: hoje(),
       materias: CATALOGO.filter(c => !oculta(c)).map(c => ({ id: c.id, nome: nomeM(c) })),
       temas: achados.map(x => ({ id: x.mid + ":" + x.t.id, titulo: x.t.nome, materia: M[x.mid].nome, texto: textoTema(x.mid, x.t) })) }) });
     const j = await r.json().catch(() => ({}));
@@ -1710,8 +1732,17 @@ function render() {
   { const ow = document.getElementById("onlineWrap"); if (ow) ow.hidden = h !== "perfil"; } /* quantas pessoas estão usando: só no Você */
   document.querySelectorAll(".bn a").forEach(a => { if (!a.querySelector("svg")) a.insertAdjacentHTML("afterbegin", svgNav(NAVI[a.dataset.n])); });
   const avisoTxt = PUBLICO ? T("Resumos de estudo feitos por alunos, com base no Costanzo e em guias de estudo. Não substituem o livro nem as aulas: confira sempre com o material oficial. Sem entrar com Google, o progresso fica só neste aparelho.", "Resúmenes de estudio hechos por alumnos, basados en el Costanzo y en guías de estudio. No reemplazan el libro ni las clases: confirma siempre con el material oficial. Sin entrar con Google, el progreso queda solo en este dispositivo.") : T("Modelo simplificado para estudo, feito a partir das suas anotações. Confira sempre com o livro adotado ou com o professor.", "Modelo simplificado para estudiar, hecho a partir de tus apuntes. Confirma siempre con el libro adoptado o con el profesor.");
-  document.getElementById("foot").replaceChildren(el("button", { class: "linkb", style: "min-height:44px", onclick: () => abrirFolha(fecha => folha(T("Sobre o Atlas", "Sobre el Atlas"), [], [el("p", null, avisoTxt)],
-    [PUBLICO ? el("button", { class: "btn", onclick: () => { fecha(); verPriv = true; render(); scrollTo(0, 0); } }, T("Privacidade e dados", "Privacidad y datos")) : null, el("button", { class: "btn solid", onclick: fecha }, T("Fechar", "Cerrar"))].filter(Boolean))) }, T("Aviso e privacidade", "Aviso y privacidad")));
+  const sobre = () => abrirFolha(fecha => folha(T("Sobre o Atlas", "Sobre el Atlas"), [], [el("p", null, avisoTxt)],
+    [PUBLICO ? el("button", { class: "btn", onclick: () => { fecha(); verPriv = true; render(); scrollTo(0, 0); } }, T("Privacidade e dados", "Privacidad y datos")) : null, el("button", { class: "btn solid", onclick: fecha }, T("Fechar", "Cerrar"))].filter(Boolean)));
+  const novidades = () => abrirFolha(fecha => folha(T("Novidades da versão ", "Novedades de la versión ") + VERSAO, [], [el("ul", { style: "margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px" }, NOVIDADES.map(n => el("li", null, T(n[0], n[1]))))],
+    [el("button", { class: "btn solid", onclick: fecha }, T("Fechar", "Cerrar"))]));
+  document.getElementById("foot").replaceChildren(el("div", { class: "rod" },
+    el("span", { class: "marca", html: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="27"/><ellipse cx="32" cy="32" rx="12" ry="27"/><path d="M5 32h54M9 18h46M9 46h46"/></svg>Atlas · Medicina UCES' }),
+    el("p", null, T("Projeto independente de estudantes, sem vínculo oficial com a UCES. Material de estudo: confira sempre com o livro, as aulas e o material oficial.", "Proyecto independiente de estudiantes, sin vínculo oficial con la UCES. Material de estudio: confirmá siempre con el libro, las clases y el material oficial.")),
+    el("div", { class: "lks" }, el("button", { class: "linkb", onclick: sobre }, T("Aviso e privacidade", "Aviso y privacidad")),
+      el("a", { href: "https://github.com/pdroarraes-creator/uces-medicina/blob/main/docs/METODOLOGIA.md", target: "_blank", rel: "noopener" }, T("Como o Atlas é feito", "Cómo se hace el Atlas")),
+      el("button", { class: "linkb", onclick: novidades }, T("Novidades", "Novedades"))),
+    el("p", { style: "font-variant-numeric:tabular-nums" }, T("Versão ", "Versión ") + VERSAO + " · " + VERSAO_DATA.split("-").reverse().join("/"))));
   const navAt = nav === "m" ? "explorar" : nav;
   document.querySelectorAll(".bn a, .bar .pill[data-n], #avBtn").forEach(a => { if (a.dataset.n === navAt) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.querySelectorAll(".lang").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === S.lang)));

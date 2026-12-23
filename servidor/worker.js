@@ -37,7 +37,8 @@ const SISTEMA = [
   "Se os temas não trazem a resposta, ou trazem só parte dela, diga isso claramente em \"resposta\", marque \"encontrou\" como false e não complete com informação de fora.",
   "Nunca invente valores, doses, números ou referências.",
   "Em \"temas\", liste os ids exatos dos temas de onde tirou a resposta. Se não encontrou, liste os temas mais próximos.",
-  "Responda em no máximo 6 frases curtas, no idioma da pergunta (português ou espanhol), em texto simples, sem markdown.",
+  "IDIOMA: escreva \"resposta\" sempre no IDIOMA DO APP indicado na mensagem (es = espanhol, pt = português), mesmo que as instruções estejam em português.",
+  "Responda em no máximo 6 frases curtas, em texto simples, sem markdown.",
 ].join("\n");
 
 const ESQUEMA = {
@@ -77,14 +78,14 @@ function textoDaResposta(r) { /* Interactions API: steps[].type "model_output" c
 async function conta(env, k, ttl) { if (!env.ATLAS) return 0; const n = (Number(await env.ATLAS.get(k)) || 0) + 1; await env.ATLAS.put(k, String(n), { expirationTtl: ttl }); return n; }
 async function le(env, k) { return env.ATLAS ? Number(await env.ATLAS.get(k)) || 0 : 0; }
 
-async function perguntaAoGemini(env, pergunta, temas, hoje, materias) {
+async function perguntaAoGemini(env, pergunta, temas, hoje, materias, idioma) {
   const blocos = temas.length ? temas.map(t => "### id: " + t.id + "\nMatéria: " + t.materia + "\nTema: " + t.titulo + "\n" + t.texto).join("\n\n") : "(nenhum tema do Atlas trata disso)";
   const lista = materias.map(m => m.id + " = " + m.nome).join("; ");
   const corpo = {
     model: env.GEMINI_MODEL || MODELO_PADRAO,
     store: false,
     system_instruction: SISTEMA,
-    input: "PERGUNTA: " + pergunta + "\n\nDATA DE HOJE: " + hoje + "\nLISTA DE MATÉRIAS: " + lista + "\n\nTEMAS DO ATLAS (só para dúvidas de conteúdo):\n\n" + blocos + "\n\nPERGUNTA (de novo): " + pergunta,
+    input: "PERGUNTA: " + pergunta + "\nIDIOMA DO APP: " + idioma + "\n\nDATA DE HOJE: " + hoje + "\nLISTA DE MATÉRIAS: " + lista + "\n\nTEMAS DO ATLAS (só para dúvidas de conteúdo):\n\n" + blocos + "\n\nPERGUNTA (de novo): " + pergunta,
     response_format: { type: "text", mime_type: "application/json", schema: ESQUEMA },
     generation_config: { max_output_tokens: 900 },
   };
@@ -131,7 +132,7 @@ export default {
 
     const pergunta = limpa(b.pergunta, MAX_PERGUNTA);
     const temas = (Array.isArray(b.temas) ? b.temas : []).slice(0, MAX_TEMAS).map(t => ({ id: limpa(t && t.id, 80), titulo: limpa(t && t.titulo, 120), materia: limpa(t && t.materia, 60), texto: limpa(t && t.texto, MAX_TEXTO) })).filter(t => t.id && t.texto);
-    const hoje = /^\d{4}-\d{2}-\d{2}$/.test(String(b.hoje || "")) ? b.hoje : new Date().toISOString().slice(0, 10);
+    const hoje = /^\d{4}-\d{2}-\d{2}$/.test(String(b.hoje || "")) ? b.hoje : new Date().toISOString().slice(0, 10), idioma = b.idioma === "pt" ? "pt" : "es";
     const materias = (Array.isArray(b.materias) ? b.materias : []).slice(0, 80).map(m => ({ id: limpa(m && m.id, 40), nome: limpa(m && m.nome, 60) })).filter(m => /^[a-z0-9_-]+$/.test(m.id));
     if (pergunta.length < 3) return json({ erro: "pergunta" }, 400);
 
@@ -142,7 +143,7 @@ export default {
     await conta(env, "ip:" + ip + ":" + dez, 700); await conta(env, "dia:" + dia, 9e4);
 
     try {
-      const o = await perguntaAoGemini(env, pergunta, temas, hoje, materias), ids = new Set(temas.map(t => t.id));
+      const o = await perguntaAoGemini(env, pergunta, temas, hoje, materias, idioma), ids = new Set(temas.map(t => t.id));
       const usados = (Array.isArray(o.temas) ? o.temas : []).map(String).filter(x => ids.has(x));
       const res = { encontrou: o.encontrou === true && usados.length > 0, resposta: limpa(o.resposta, 1500), temas: usados.length ? usados : temas.map(t => t.id), acao: acaoValida(o.acao, materias) };
       return json(res);
