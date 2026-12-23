@@ -1758,13 +1758,13 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
   if (ja || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { a.remove(); return; } a.addEventListener("click", sai); setTimeout(sai, 3000); })();
 /* computador: carrossel ganha setas (só com mouse; no toque o dedo rola) */
 function carrosseis(raiz) { if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  raiz.querySelectorAll(".shelf2").forEach(sh => { if (sh.parentNode && sh.parentNode.classList.contains("carro")) return;
+  raiz.querySelectorAll(".shelf2").forEach(sh => { if ((sh.parentNode && sh.parentNode.classList.contains("carro")) || sh.getAttribute("role") === "group") return; /* filas de filtros ficam só com a barra fina */
     const w = el("div", { class: "carro" }); sh.replaceWith(w); w.append(sh);
     const passo = d => sh.scrollBy({ left: d * Math.max(200, sh.clientWidth * .8), behavior: "smooth" });
     const ant = el("button", { type: "button", class: "seta ant", "aria-label": T("Ver anteriores", "Ver anteriores"), onclick: () => passo(-1) }, "\u2039");
     const prx = el("button", { type: "button", class: "seta prx", "aria-label": T("Ver mais", "Ver más"), onclick: () => passo(1) }, "\u203a");
     const atual = () => { ant.hidden = sh.scrollLeft < 8; prx.hidden = sh.scrollLeft + sh.clientWidth >= sh.scrollWidth - 8; };
-    sh.addEventListener("scroll", atual, { passive: true }); addEventListener("resize", atual, { passive: true }); w.append(ant, prx); requestAnimationFrame(atual); }); }
+    sh.addEventListener("scroll", atual, { passive: true }); addEventListener("resize", atual, { passive: true }); w.append(ant, prx); atual(); requestAnimationFrame(atual); setTimeout(atual, 300); }); }
 function render() {
   marcaConhecidos(); const h = location.hash.slice(1), p = h.split("-"); let v, nav = "inicio";
   if (PUBLICO && (!S.aceite || verPriv || (S.aceite.v || 1) < ACEITE_V)) v = vPriv();
