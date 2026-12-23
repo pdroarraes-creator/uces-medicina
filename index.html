@@ -119,6 +119,7 @@ input.txt { font: inherit; color: var(--ink); background: var(--sunk); border: 1
 .ntab .num { text-align: right; width: 3rem; white-space: nowrap } .ntab thead th.num { letter-spacing: .03em } .ntab thead th:first-child { width: 40% } .ntab td.fin b { display: inline-block; min-width: 2.2em; text-align: center; padding: 3px 7px; border-radius: 9px; background: var(--cs); color: var(--c); font-weight: 800 }
 .ntab tbody th { font-weight: 400 } .nmat { all: unset; cursor: pointer; font: 700 .92rem/1.25 var(--fb); color: var(--ink); overflow-wrap: break-word; hyphens: auto; min-height: 28px; display: block } .nmat:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; border-radius: 6px } .nmat::after { content: "▾"; color: var(--muted); margin-left: 6px; font-size: .8em } .nmat[aria-expanded=true]::after { content: "▴" }
 .ntab .par span { display: inline-block; min-width: 1.9em; text-align: center; padding: 2px 5px; margin: 1px 3px 1px 0; border-radius: 7px; background: var(--sunk); font-weight: 600; font-size: .9rem } .ntab .par .vz { background: none; color: var(--muted) }
+.ntab .cels { display: flex; flex-wrap: wrap; gap: 4px } .celn { width: 44px; min-height: 40px; box-sizing: border-box; border: 1px solid var(--ln, var(--line)); border-radius: 9px; background: var(--s1, transparent); color: var(--tx, var(--ink)); font: 600 15px var(--fb); text-align: center; padding: 0 2px; font-variant-numeric: tabular-nums } .celn:placeholder-shown { border-style: dashed } .celn:focus { outline: 2px solid var(--bl, #3a6ea8); outline-offset: 1px } .celn[aria-invalid="true"] { border-color: #b3261e } .ntab td.fin .celn { background: var(--sunk, transparent) }
 .ntab tr.det td { border-top: 0; padding: 0 4px 10px } .ntab tr.det ul { margin: 0; padding-left: 1.1em; font-size: .9rem; display: flex; flex-direction: column; gap: 4px }
 .cmp.hep { min-width: 600px; table-layout: fixed } .cmp.hep tbody th { width: 76px; position: sticky; left: 0; z-index: 1; background: var(--surface) } .cmp.hep td:first-child { position: sticky; left: 0; background: var(--surface) }
 .cmp.hep .cel { font-size: .7rem; min-height: 52px; overflow-wrap: anywhere; hyphens: auto } .cel.boca { background: color-mix(in srgb, #3f7fbf 9%, var(--surface)) } .cel.sang { background: color-mix(in srgb, #b9302a 7%, var(--surface)) }
@@ -595,10 +596,11 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 /* PUBLICO: o build da versão para colegas troca para true. Some: joinha, comentários, quem está online, ditado e tudo o que é pessoal. */
 const PUBLICO = true;
 /* versão do Atlas: muda a cada publicação que a Raquel vai notar (ver CHANGELOG.md) */
-const VERSAO = "2027.7", VERSAO_DATA = "2026-12-23";
+const VERSAO = "2027.8", VERSAO_DATA = "2026-12-23";
 /* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
 const ACEITE_V = 2;
 const NOVIDADES = [
+  ["Boletim: toque no campo da nota e escreva. Fica salvo ali mesmo, sem formulário. Nota de final pergunta se você passou.", "Boletín: tocá el campo de la nota y escribí. Se guarda ahí mismo, sin formulario. La nota de un final pregunta si aprobaste."],
   ["Notebook, celular e tablet na mesma conta agora juntam o progresso: um aparelho não apaga mais o que o outro fez.", "Notebook, celular y tablet con la misma cuenta ahora juntan el progreso: un dispositivo ya no borra lo que hizo el otro."],
   ["No Boletim, toque na matéria para editar ou incluir notas. Nota de final pergunta se você passou.", "En el Boletín, tocá la materia para editar o agregar notas. La nota de un final pregunta si aprobaste."],
   ["Pergunte ao Atlas AI as suas notas ou a próxima prova: o app mostra aqui, sem enviar ao Google.", "Preguntale al Atlas AI tus notas o el próximo examen: la app lo muestra acá, sin enviarlo a Google."],
@@ -2385,23 +2387,38 @@ function botoesNota(fMat, fTipo, fV, fD, st, cancela) { const box = el("div", { 
       : [el("button", { class: "btn solid", onclick: () => { const v = le(); if (v != null) incluiNota(fMat.value, fTipo.value, v, fD.value); } }, T("Salvar nota", "Guardar nota"))]),
       el("button", { class: "btn", onclick: cancela }, T("Cancelar", "Cancelar")), st); };
   fTipo.addEventListener("change", pinta); pinta(); return box; }
+/* células do Boletim: a nota é editada no próprio campo; vazio apaga (a marca impede que volte pelo outro aparelho) */
+const celInput = (v, rot, onv) => el("input", { type: "text", inputmode: "decimal", class: "celn", value: v != null ? String(Math.round(v * 10) / 10).replace(".", ",") : "", placeholder: "—", "aria-label": rot, maxlength: "4",
+  onkeydown: e => { if (e.key === "Enter") e.target.blur(); },
+  onchange: e => { const t = e.target.value.trim().replace(",", "."); if (t !== "" && !(isFinite(+t) && +t >= 0 && +t <= 10)) { e.target.value = v != null ? String(v).replace(".", ",") : ""; e.target.setAttribute("aria-invalid", "true"); return; } onv(t === "" ? null : Math.round(+t * 10) / 10); } });
+function celNota(x, rot) { return celInput(x.v, T("Nota: ", "Nota: ") + rot + " · " + nomeM(CATALOGO.find(c => c.id === x.mid) || { nome: [x.mid, x.mid] }), v => {
+  if (v == null && x.origem === "perfil") { S.notasM[x.mid] = (S.notasM[x.mid] || []).filter(y => y !== x.ref); if (x.ref.id) marca("nota:" + x.ref.id, true); save(); render(); return; }
+  if (v == null && x.origem === "materia") { render(); return; } mudaNota(x, v); }); }
+function celNova(mid, par) { const usados = new Set(par.map(x => x.ref && x.ref.tipo).filter(Boolean)), tipo = ["p1", "p2", "p3", "p4"].find(k => !usados.has(k)) || "outro";
+  return celInput(null, T("Nova nota de parcial · ", "Nueva nota de parcial · ") + nomeM(CATALOGO.find(c => c.id === mid) || { nome: [mid, mid] }), v => { if (v == null) return;
+    const l = ((S.notasM = S.notasM || {})[mid] = S.notasM[mid] || []); l.push({ id: "n" + Date.now().toString(36), tipo, v, dt: "", t: Date.now() }); save(); render(); }); }
+/* final digitada: pergunta se passou na linha da matéria, sem decidir sozinho (mesmo caminho da final na matéria) */
+let finalPend = null;
+function celFinal(mid) { return celInput(null, T("Nota da final · ", "Nota del final · ") + nomeM(CATALOGO.find(c => c.id === mid) || { nome: [mid, mid] }), v => { if (v == null) return; finalPend = { mid, v }; notasAbertas.add(mid); render(); }); }
 function editorNotas(mid, l) { const c = CATALOGO.find(x => x.id === mid);
   if (seguirFinal && seguirFinal.mid === mid && c) { const sf = seguirFinal;
     return el("div", { style: "display:flex;flex-direction:column;gap:8px;padding-top:4px" }, el("b", null, T("Nota ", "Nota ") + String(sf.v).replace(".", ",") + " · " + T("Como você quer seguir com ", "¿Cómo querés seguir con ") + nomeM(c) + "?"),
       opcoesSeguir(c, modo => { setGrade(mid, { status: "aprovada", modo, manter: modo === "enamed", janela: null, final: sf.v, tentativas: sf.tent }); seguirFinal = null; render(); }),
       el("button", { class: "linkb", style: "align-self:flex-start", onclick: () => { seguirFinal = null; render(); } }, T("Cancelar", "Cancelar"))); }
-  const st = el("span", { class: "sm muted", "aria-live": "polite" });
-  const fTipo = el("select", { "aria-label": T("Tipo", "Tipo") }, Object.keys(TIPOS_NOTA).map(k => el("option", { value: k }, T(...TIPOS_NOTA[k]))));
-  const fV = el("input", { type: "number", min: "0", max: "10", step: "0.1", inputmode: "decimal", "aria-label": T("Nota (0 a 10)", "Nota (0 a 10)"), style: "width:80px" }), fD = el("input", { type: "date", "aria-label": T("Data (opcional)", "Fecha (opcional)") });
-  const fMat = { value: mid };
-  const item = x => el("li", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:8px" }, campoNota(x.v, T("Nota: ", "Nota: ") + x.tipo, v => mudaNota(x, v)),
+  if (finalPend && finalPend.mid === mid && c) { const fp = finalPend;
+    return el("div", { style: "display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px" }, el("b", null, T("Final ", "Final ") + String(fp.v).replace(".", ",") + ". " + T("Você passou?", "¿Aprobaste?")),
+      el("button", { class: "btn solid", onclick: () => { finalPend = null; incluiNota(mid, "final", fp.v, "", true); } }, T("Passei", "Aprobé")),
+      el("button", { class: "btn", onclick: () => { finalPend = null; incluiNota(mid, "final", fp.v, "", false); } }, T("Não passei", "No aprobé")),
+      el("button", { class: "linkb", onclick: () => { finalPend = null; render(); } }, T("Cancelar", "Cancelar"))); }
+  const fTipo = el("select", { "aria-label": T("Tipo", "Tipo") }, Object.keys(TIPOS_NOTA).filter(k => k !== "final").map(k => el("option", { value: k, selected: k === "rec" }, T(...TIPOS_NOTA[k]))));
+  const item = x => el("li", { style: "display:flex;flex-wrap:wrap;align-items:center;gap:8px" }, celNota(x, x.tipo),
     el("span", null, x.tipo + (x.dt ? " · " + fmt(x.dt) : "")),
     x.origem === "perfil" ? el("button", { class: "linkb", onclick: e => { const bt = e.currentTarget; if (!bt.dataset.ok) { bt.dataset.ok = "1"; bt.textContent = T("confirmar", "confirmar"); return; } S.notasM[mid] = S.notasM[mid].filter(y => y !== x.ref); if (x.ref.id) marca("nota:" + x.ref.id, true); save(); render(); } }, T("excluir", "eliminar"))
     : x.origem === "agenda" ? el("button", { class: "linkb", onclick: () => mudaNota(x, null) }, T("limpar", "borrar")) : el("small", { class: "muted" }, T("(final da matéria)", "(final de la materia)")));
   return el("div", { style: "display:flex;flex-direction:column;gap:10px;padding-top:4px" },
     l.length ? el("ul", { style: "list-style:none;padding:0" }, l.map(item)) : el("p", { class: "sm muted", style: "margin:0" }, T("Sem notas ainda.", "Sin notas todavía.")),
-    el("div", { style: "display:flex;flex-wrap:wrap;gap:8px;align-items:center" }, el("b", { class: "sm" }, T("Incluir nota", "Agregar nota")), fTipo, fV, fD),
-    botoesNota(fMat, fTipo, fV, fD, st, () => { notasAbertas.delete(mid); render(); })); }
+    el("div", { style: "display:flex;flex-wrap:wrap;gap:8px;align-items:center" }, el("span", { class: "sm" }, T("Outra nota:", "Otra nota:")), fTipo,
+      celInput(null, T("Outra nota", "Otra nota"), v => { if (v != null) incluiNota(mid, fTipo.value, v, ""); }))); }
 function secNotas() {
   const N = todasNotas(), por = {}; N.forEach(x => (por[x.mid || "_"] = por[x.mid || "_"] || []).push(x));
   const nome = mid => { const c = CATALOGO.find(x => x.id === mid); return c ? nomeM(c) : T("Sem matéria", "Sin materia"); };
@@ -2419,8 +2436,8 @@ function secNotas() {
     const cM = CATALOGO.find(x => x.id === mid), gM = cM ? ((S.grade || {})[mid] || {}) : {};
     const sit = !cM ? "" : gM.status === "aprovada" ? T("Aprovada", "Aprobada") : gM.status === "repetir" ? T("A repetir", "A rendir de nuevo") + (gM.janela ? " · " + mesAno(gM.janela) : "") : finalPendente(cM) ? T("Final a responder", "Final a responder") : (anoDe(cM) < anoAtual() || !emAulas()) ? (l.length ? "" : T("Sem nota lançada", "Sin nota cargada")) : T("Cursando", "Cursando");
     const bt = el("button", { class: "nmat", "aria-expanded": String(!det.hidden), onclick: () => { det.hidden = !det.hidden; if (det.hidden) notasAbertas.delete(mid); else notasAbertas.add(mid); bt.setAttribute("aria-expanded", String(!det.hidden)); } }, nome(mid), sit ? el("small", { class: "muted", style: "display:block;font-weight:400" }, sit) : null);
-    return { ref: fin != null ? fin : m, trs: [el("tr", null, el("th", { scope: "row" }, bt), el("td", { class: "par" }, par.length ? par.map(x => el("span", { title: x.tipo }, n1(x.v))) : el("span", { class: "vz" }, "—")),
-      el("td", { class: "num" }, m != null ? n1(m) : "—"), el("td", { class: "num fin" }, fin != null ? el("b", null, n1(fin)) : "—")), det] }; };
+    return { ref: fin != null ? fin : m, trs: [el("tr", null, el("th", { scope: "row" }, bt), el("td", { class: "par" }, el("div", { class: "cels" }, par.map(x => celNota(x, x.tipo)), par.length < 6 ? celNova(mid, par) : null)),
+      el("td", { class: "num" }, m != null ? n1(m) : "—"), el("td", { class: "num fin" }, fins.length ? celNota(fins[fins.length - 1], T("Final", "Final")) : celFinal(mid))), det] }; };
   CATALOGO.filter(c => !oculta(c) && anoDe(c) <= anoAtual() && anoDe(c) !== 7).forEach(c => { por[c.id] = por[c.id] || []; });
   const anoMid = mid => { const c = CATALOGO.find(x => x.id === mid); return c ? anoDe(c) : 99; };
   const anosN = [...new Set(Object.keys(por).map(anoMid))].sort((x, y) => (x === 99) - (y === 99) || y - x); /* ano mais recente primeiro */
@@ -2428,9 +2445,9 @@ function secNotas() {
     return el("div", { class: "card nano" }, el("div", { class: "ntop" }, el("b", null, a === 99 ? T("Sem matéria", "Sin materia") : a === 7 ? "Extra" : rotAno(a)), mg != null ? el("span", { class: "sm muted" }, T("média do ano ", "promedio del año ") + n1(mg)) : null),
       el("table", { class: "ntab" }, el("thead", null, el("tr", null, el("th", { scope: "col" }, T("Matéria", "Materia")), el("th", { scope: "col" }, T("Parciais", "Parciales")), el("th", { scope: "col", class: "num" }, T("Média", "Prom.")), el("th", { scope: "col", class: "num" }, T("Final", "Final")))),
         el("tbody", null, ls.map(x => x.trs)))); });
-  return [el("div", { class: "row" }, el("button", { class: "btn solid", onclick: () => { formNota = !formNota; render(); const f = document.getElementById("nt-v"); if (formNota && f) f.focus(); } }, "+ " + T("Lançar nota", "Cargar nota"))), form,
+  void form; return [
     grupos.length ? grupos : el("p", { class: "sm muted" }, T("Nenhuma nota ainda. Você pode lançar aqui, na Agenda (provas que já passaram) ou no ⋯ da matéria, quando for aprovada.", "Ninguna nota todavía. Podés cargarlas acá, en la Agenda (exámenes que ya pasaron) o en el ⋯ de la materia, cuando la apruebes.")),
-    el("p", { class: "sm muted" }, T("Toque na matéria para ver, editar, excluir ou incluir notas. As médias são simples, só para acompanhar: a do ano usa a final de cada matéria ou, sem final, a média dos parciais. A regra oficial entra depois.", "Tocá la materia para ver, editar, eliminar o agregar notas. Los promedios son simples, solo para seguimiento: el del año usa el final de cada materia o, sin final, el promedio de los parciales. La regla oficial se agrega después."))];
+    el("p", { class: "sm muted" }, T("Toque no campo da nota para escrever ou mudar; fica salvo ao sair do campo. Toque na matéria para ver tudo e incluir recuperatório ou trabalho. As médias são simples, só para acompanhar: a do ano usa a final de cada matéria ou, sem final, a média dos parciais. A regra oficial entra depois.", "Tocá el campo de la nota para escribir o cambiar; se guarda al salir del campo. Tocá la materia para ver todo y agregar recuperatorio o trabajo. Los promedios son simples, solo para seguimiento: el del año usa el final de cada materia o, sin final, el promedio de los parciales. La regla oficial se agrega después."))];
 }
 function resumoPerfil() { const P = S.perfil || {}, E = evolucao(); return { nome: P.nome || "", tel: P.tel || "", inicio: P.inicio || null, interesse: P.interesse || "", destino: P.destino || "", seq: E.seq, sem: E.s7[0], media: E.media != null ? +E.media.toFixed(1) : null }; }
 function painelAlunos() {
