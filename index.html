@@ -521,6 +521,20 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 .lig2 .cad a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--s2); color: var(--tx); text-decoration: none; font: 600 13px var(--fb) }
 .op2 { display: flex; flex-direction: column; gap: 2px; text-align: left; width: 100%; padding: 14px; border: 1px solid var(--ln); border-radius: 14px; background: var(--s1); color: var(--tx); font: inherit; cursor: pointer }
 .op2 b { font-size: 15px }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
+.ia2 .conv { display: flex; flex-direction: column; gap: 10px }
+.ia2 .msg { max-width: 86%; padding: 10px 14px; border-radius: 18px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; margin: 0 }
+.ia2 .msg.eu { align-self: flex-end; background: var(--tx); color: var(--bg); border-bottom-right-radius: 6px }
+.ia2 .msg.ele { align-self: flex-start; background: var(--s1); border: 1px solid var(--ln); border-bottom-left-radius: 6px }
+.ia2 .msg .k { display: block; margin: 0 0 4px }
+.ia2 .seg { display: flex; gap: 6px; flex-wrap: wrap; align-self: flex-start; max-width: 92% }
+.ia2 .seg > * { align-self: flex-start }
+.ia2 .bloco { align-self: flex-start; width: min(100%, 420px) }
+.chip3 { display: inline-flex; align-items: center; min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--ln); background: var(--s1); color: var(--tx); font: 600 13px var(--fb); text-decoration: none; cursor: pointer }
+.ia2 .comp { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 5; display: flex; gap: 8px; align-items: flex-end; padding: 8px 0; background: var(--bg) }
+.ia2 .comp textarea { flex: 1; min-height: 48px; max-height: 140px; border-radius: 24px; padding: 12px 16px; resize: none }
+.ia2 .env { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 0; background: var(--tx); color: var(--bg); display: grid; place-items: center; cursor: pointer }
+.ia2 .env:disabled { opacity: .5; cursor: default }
 .ia2 textarea { width: 100%; min-height: 110px; border-radius: 14px; border: 1px solid var(--ln); background: var(--s1); color: var(--tx); font: 16px/1.45 var(--fb); padding: 12px 14px; resize: vertical }
 </style>
 
@@ -1589,7 +1603,7 @@ function desafios() { const H = S.hist || {}, h = hoje(), seg = new Date(h + "T1
    Com IA_URL: procura os temas do próprio Atlas que tratam da pergunta, manda só esse texto ao servidor (api/atlas-ai.js),
    que pergunta ao Gemini, e mostra a resposta com os temas de origem. Nada pessoal vai junto (nem nome, nem provas, nem progresso). */
 const IA_URL = "https://uces-medicina.pdroarraes.workers.dev";
-let iaTxt = "", iaRes = null, iaCarregando = false;
+let iaTxt = "", iaRes = null, iaCarregando = false, iaConv = [];
 const STOPIA = new Set("que qual quais como para por porque com sem uma uns umas dos das nos nas pelo pela isso esse essa este esta sobre entre mais menos muito muita quando onde quem cual cuales cómo como para por porque con sin una unos unas los las del al eso ese esa este esta sobre entre más menos mucho mucha cuando donde quien explica explicar explique diferenca diferencia".split(" "));
 const tokIA = s => norm(s).split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !STOPIA.has(w));
 const planoIA = x => x == null ? "" : typeof x === "string" ? x : Array.isArray(x) ? x.map(plano).join(" ") : typeof x === "object" ? Object.values(x).map(plano).join(" ") : String(x);
@@ -1602,8 +1616,8 @@ function temasParaIA(q) { const ws = [...new Set(tokIA(q))]; if (!ws.length) ret
   r.sort((a, b) => b.s - a.s); const top = r.slice(0, 4); top.slice(0, 2).forEach(x => ligados(x.mid, x.t.id).forEach(y => { if (top.length < 5 && !top.some(z => z.mid === y.mid && z.t.id === y.t.id)) top.push({ mid: y.mid, t: y.t, s: 0 }); }));
   return top; }
 const chipTema = (mid, t) => el("a", { href: "#t-" + mid + "-" + t.id }, M[mid].nome + " · " + (t.curto || t.nome));
-async function perguntarIA(q, pinta) { const achados = temasParaIA(q);
-  iaCarregando = true; iaRes = null; pinta();
+async function perguntarIA(q, pinta) { const achados = temasParaIA(q), turno = { q, res: null };
+  iaConv.push(turno); if (iaConv.length > 20) iaConv.shift(); iaCarregando = true; iaRes = null; pinta();
   try { const r = await fetch(IA_URL + "/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pergunta: q, hoje: hoje(),
       materias: CATALOGO.filter(c => !oculta(c)).map(c => ({ id: c.id, nome: nomeM(c) })),
       temas: achados.map(x => ({ id: x.mid + ":" + x.t.id, titulo: x.t.nome, materia: M[x.mid].nome, texto: textoTema(x.mid, x.t) })) }) });
@@ -1612,7 +1626,7 @@ async function perguntarIA(q, pinta) { const achados = temasParaIA(q);
     else if (!r.ok) iaRes = { erro: T("Não deu para responder agora. Tente de novo mais tarde.", "No se pudo responder ahora. Probá de nuevo más tarde.") };
     else iaRes = { encontrou: !!j.encontrou, resposta: j.resposta || "", temas: (j.temas || []).map(k => k.split(":")).filter(x => M[x[0]] && tema(x[0], x[1])), acao: acaoIA(j.acao), feita: false };
   } catch (e) { iaRes = { erro: T("Sem conexão. Tente de novo quando a internet voltar.", "Sin conexión. Probá de nuevo cuando vuelva internet.") }; }
-  iaCarregando = false; pinta(); }
+  turno.res = iaRes; iaCarregando = false; pinta(); }
 /* a ação que a IA sugere é conferida aqui de novo e só é gravada depois do toque da Raquel; tudo fica nos dados dela */
 function acaoIA(a) { if (!a || !a.tipo || a.tipo === "nenhuma") return null; const c = a.materia ? CATALOGO.find(x => x.id === a.materia) : null;
   if (a.tipo === "indicadores") return { tipo: "indicadores" };
@@ -1646,21 +1660,32 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
     el("p", { style: "margin:0;color:var(--tx2)" }, T("O Atlas AI ainda não está ligado: ele não responde aqui. Por enquanto, escreva a pergunta. O Atlas junta os temas que tratam disso e você cola no seu Claude.", "El Atlas AI todavía no está conectado: no responde acá. Por ahora, escribí la pregunta. El Atlas junta los temas que tratan eso y lo pegás en tu Claude.")),
     ta, chips, el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, el("button", { class: "bw", onclick: copiar }, T("Copiar para o Claude", "Copiar para Claude")), st));
   const box = el("div", { class: "v2 px ia2", style: "gap:16px" });
+  ta.rows = 1; ta.placeholder = T("Escreva sua pergunta", "Escribí tu pregunta");
+  const envia = () => { const q = ta.value.trim(); if (q.length < 3) { st.textContent = T("Escreva a pergunta primeiro.", "Escribí la pregunta primero."); ta.focus(); return; } st.textContent = ""; iaTxt = ""; ta.value = ""; perguntarIA(q, pinta); };
+  ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && window.matchMedia && matchMedia("(pointer:fine)").matches) { e.preventDefault(); envia(); } };
+  const env = el("button", { class: "env", type: "button", onclick: envia },
+    el("svg", null), el("span", { class: "sr" }, T("Perguntar", "Preguntar")));
+  env.querySelector("svg").outerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  const turnoEls = t => { const r = t.res, out = [el("p", { class: "msg eu" }, t.q)];
+    if (!r) { out.push(el("p", { class: "msg ele mu", role: "status" }, T("Procurando no Atlas…", "Buscando en el Atlas…"))); return out; }
+    if (r.erro) { out.push(el("p", { class: "msg ele", role: "alert", style: "color:var(--rev)" }, r.erro)); return out; }
+    out.push(el("p", { class: "msg ele" }, r.acao ? null : el("span", { class: "k", style: "color:" + (r.encontrou ? "var(--ok)" : "var(--rev)") }, r.encontrou ? T("Do seu Atlas", "De tu Atlas") : T("Não está no Atlas", "No está en el Atlas")), r.resposta));
+    if (r.temas.length && !r.acao) out.push(el("div", { class: "seg" }, r.encontrou ? null : el("span", { class: "mu", style: "width:100%" }, T("Temas mais próximos", "Temas más cercanos")),
+      r.temas.map(x => { const tt = tema(x[0], x[1]); return el("a", { class: "chip3", href: "#t-" + x[0] + "-" + tt.id }, T("Abrir ", "Abrir ") + M[x[0]].nome + " · " + (tt.curto || tt.nome)); })));
+    if (r.acao) out.push(el("div", { class: "bloco" }, cartaoAcao(r.acao, pinta)));
+    return out; };
   const pinta = () => {
-    const resp = iaCarregando ? el("p", { class: "mu", role: "status", style: "margin:0" }, T("Procurando no Atlas…", "Buscando en el Atlas…"))
-      : iaRes && iaRes.erro ? el("p", { class: "note", role: "alert", style: "margin:0" }, iaRes.erro)
-      : iaRes ? el("div", { style: "display:flex;flex-direction:column;gap:12px" }, el("div", { class: "cd", role: "status", style: "display:flex;flex-direction:column;gap:10px;border:1px solid var(--ln)" },
-            iaRes.acao ? null : el("p", { class: "k", style: "color:" + (iaRes.encontrou ? "var(--ok)" : "var(--rev)") }, iaRes.encontrou ? T("Do seu Atlas", "De tu Atlas") : T("Não está no Atlas", "No está en el Atlas")),
-            el("p", { style: "margin:0;white-space:pre-wrap;line-height:1.5" }, iaRes.resposta),
-            iaRes.temas.length && !iaRes.acao ? el("div", { class: "lig2", style: "border-style:solid;border-color:var(--ln)" }, el("p", { class: "k" }, iaRes.encontrou ? T("De onde veio", "De dónde salió") : T("Temas mais próximos", "Temas más cercanos")), el("div", { class: "cad" }, iaRes.temas.map(x => chipTema(x[0], tema(x[0], x[1]))))) : null),
-          iaRes.acao ? cartaoAcao(iaRes.acao, pinta) : null) : null;
+    const conv = el("div", { class: "conv", role: "log", "aria-live": "polite" },
+      iaConv.length ? iaConv.map(turnoEls) : [el("p", { class: "msg ele" }, T("Oi! Pergunte sobre qualquer tema do Atlas. Também posso marcar uma prova na Agenda, guardar uma nota ou mostrar seus números e medalhas.", "¡Hola! Preguntá sobre cualquier tema del Atlas. También puedo agendar un examen, guardar una nota o mostrarte tus números y medallas.")),
+        el("div", { class: "seg" }, sug.map(s => el("button", { type: "button", class: "chip3", onclick: () => { iaTxt = s; ta.value = s; ta.focus(); } }, s)))]);
+    env.disabled = iaCarregando;
     box.replaceChildren(el("h1", { class: "sf", style: "font-size:36px" }, "Atlas AI"),
-      el("p", { style: "margin:0;color:var(--tx2)" }, T("Pergunte sobre o conteúdo do Atlas, peça para marcar uma prova ou guardar uma nota, ou veja seus números. Ele responde só com o que está nos seus temas.", "Preguntá sobre el contenido del Atlas, pedí que agende un examen o guarde una nota, o mirá tus números. Responde solo con lo que está en tus temas.")),
-      ta, chips,
-      el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, el("button", { class: "bw", disabled: iaCarregando, onclick: () => { const q = ta.value.trim(); if (q.length < 3) { st.textContent = T("Escreva a pergunta primeiro.", "Escribí la pregunta primero."); ta.focus(); return; } perguntarIA(q, pinta); } }, T("Perguntar", "Preguntar")),
-        el("button", { class: "linkb", onclick: copiar }, T("Copiar para o Claude", "Copiar para Claude")), st),
-      resp || "",
-      el("p", { class: "mu", style: "margin:0" }, T("A pergunta e o texto dos temas vão para o Google (Gemini). Não escreva dados pessoais. Seus números, notas e agenda não saem do Atlas.", "La pregunta y el texto de los temas van a Google (Gemini). No escribas datos personales. Tus números, notas y agenda no salen del Atlas."))); };
+      el("p", { class: "mu", style: "margin:-10px 0 0" }, T("Pergunta sobre os seus temas, pendências e provas", "Preguntá sobre tus temas, pendientes y exámenes")),
+      conv,
+      el("div", { class: "comp" }, ta, env),
+      el("p", { class: "mu", style: "margin:-6px 0 0" }, T("A pergunta e o texto dos temas vão para o Google (Gemini). Não escreva dados pessoais. Seus números, notas e agenda não saem do Atlas.", "La pregunta y el texto de los temas van a Google (Gemini). No escribas datos personales. Tus números, notas y agenda no salen del Atlas."), " ",
+        el("button", { class: "linkb", onclick: copiar }, T("Copiar para o Claude", "Copiar para Claude")), " ", st));
+    const ult = conv.lastElementChild; if (iaConv.length && ult && ult.scrollIntoView) try { ult.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} };
   pinta(); return box; }
 /* abertura: uma vez por sessão, some sozinha ou com um toque */
 (function () { const a = document.getElementById("abre"); if (!a) return; let ja = false; try { ja = sessionStorage.getItem("abriu") === "1"; sessionStorage.setItem("abriu", "1"); } catch (e) {}
