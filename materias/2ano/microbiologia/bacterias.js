@@ -436,11 +436,10 @@ window.registrarUnidade("microbiologia", "bacterias", 5, (T, U, H) => {
  fonte: T("Atlas de bactérias (16/12) e sessão de voz de 16/12/2026", "Atlas de bacterias (16/12) y sesión de voz del 16/12/2026"),
  temas,
  pendentes: [
- T("Ainda falta no Atlas: bacilos Gram + em diante (clostrídios, enterobactérias, não fermentadores, micobactérias...), fungos, parasitas e antibióticos. O atlas completo da Raquel tem tudo.", "Falta en el Atlas: bacilos Gram + en adelante (clostridios, enterobacterias, no fermentadores, micobacterias...), hongos, parásitos y antibióticos. El atlas completo de Raquel tiene todo."),
  T("Conferir: hemólise do enterococo (atlas: não hemolítico ou α; voz: gama) e o prazo para prevenir a febre reumática", "Confirmar: hemólisis del enterococo (atlas: no hemolítico o α; voz: gama) y el plazo para prevenir la fiebre reumática"),
  T("Perguntar ao professor se MRSA (mecA, PBP2a) cai", "Preguntar al profesor si SAMR (mecA, PBP2a) entra")
  ],
- nota: null
+ nota: T("Enterococo, bacilos, Gram negativos, ITS, micobactérias e antibióticos estão nas unidades Bactérias II, III e IV.", "Enterococo, bacilos, Gram negativos, ITS, micobacterias y antibióticos están en las unidades Bacterias II, III y IV.")
  }
  };
 });
