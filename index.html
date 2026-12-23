@@ -7,8 +7,13 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0B1B33">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#F3F5F1">
+<script>
+try { var _t = localStorage.getItem("atlas-tema"); if (_t === "claro") document.documentElement.dataset.theme = "light"; else if (_t === "escuro") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap">
 </head>
 <body>
 <style>
@@ -16,25 +21,31 @@
    Tema = figuras interativas (esq.) + resumo, esquema, mapa mental, pergunta guiada, quiz, termos e cartões (dir.).
    Cor: cada matéria tem a sua. Nas figuras: verde = estimula (+), vermelho = inibe (–), sempre com símbolo e rótulo. */
 :root {
-  --bg: #f5f6fb; --surface: #ffffff; --sunk: #eef0f8; --line: #e1e4f0; --ink: #14152e; --muted: #5a5f7b; --on: #ffffff;
-  --vi: #6548d8; --vi-s: #ebe6fd; --gr: #108a70; --gr-s: #d7f2ea; --am: #b96d08; --am-s: #fbecd2;
-  --bl: #2c62cf; --bl-s: #e0e9fc; --rs: #c0386a; --rs-s: #fbe1ec; --rd: #cc3a43; --rd-s: #fbe2e4;
-  --sh: 0 1px 2px rgba(20,21,46,.05), 0 14px 34px -18px rgba(20,21,46,.25);
-  --sh-s: 0 1px 2px rgba(20,21,46,.06), 0 6px 16px -10px rgba(20,21,46,.2);
-  --r: 20px;
-  --fd: "Plus Jakarta Sans", "Figtree", "Segoe UI", system-ui, sans-serif;
-  --fb: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --bg: #F3F5F1; --surface: #FFFFFF; --sunk: #EBEFE9; --line: #D9E0D9; --ink: #15211D; --muted: #56635D; --on: #FFFFFF;
+  --acc: #0F5A47; --acc-s: #DFEDE7;
+  --vi: #6548d8; --vi-s: #ebe6fd; --gr: #108a70; --gr-s: #d7f2ea; --am: #8A5A0F; --am-s: #F4E9D3;
+  --bl: #255a8a; --bl-s: #e0ebf6; --rs: #85405f; --rs-s: #f4e3eb; --rd: #a93a35; --rd-s: #f8e2df;
+  --sh: 0 1px 2px rgba(15,32,26,.04), 0 16px 36px -26px rgba(15,32,26,.35);
+  --sh-s: 0 1px 2px rgba(15,32,26,.05), 0 4px 14px -9px rgba(15,32,26,.2);
+  --r: 16px;
+  --fd: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --fb: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --fr: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0f1020; --surface: #191a2d; --sunk: #14152b; --line: #2b2d48; --ink: #eeeef9; --muted: #a3a6c2; --on: #0f1020;
-  --vi: #a590ff; --vi-s: #272049; --gr: #45cdb0; --gr-s: #12322c; --am: #f5b04f; --am-s: #362713;
-  --bl: #7a9eff; --bl-s: #1a2549; --rs: #f27ea6; --rs-s: #3a1a29; --rd: #ff7078; --rd-s: #3b1a1f;
+  --bg: #0E1412; --surface: #151D1A; --sunk: #1B2521; --line: #2A3731; --ink: #E8EFEA; --muted: #9BABA3; --on: #0B1310;
+  --acc: #79D4B8; --acc-s: #16352C;
+  --vi: #a590ff; --vi-s: #272049; --gr: #45cdb0; --gr-s: #12322c; --am: #e3b15e; --am-s: #34270f;
+  --bl: #82aef2; --bl-s: #182743; --rs: #e58dae; --rs-s: #361b28; --rd: #f0857d; --rd-s: #3a1b18;
   --sh: 0 1px 2px rgba(0,0,0,.4), 0 14px 34px -18px rgba(0,0,0,.7); --sh-s: 0 6px 16px -10px rgba(0,0,0,.7); color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #0f1020; --surface: #191a2d; --sunk: #14152b; --line: #2b2d48; --ink: #eeeef9; --muted: #a3a6c2; --on: #0f1020;
-  --vi: #a590ff; --vi-s: #272049; --gr: #45cdb0; --gr-s: #12322c; --am: #f5b04f; --am-s: #362713;
-  --bl: #7a9eff; --bl-s: #1a2549; --rs: #f27ea6; --rs-s: #3a1a29; --rd: #ff7078; --rd-s: #3b1a1f;
+  --bg: #0E1412; --surface: #151D1A; --sunk: #1B2521; --line: #2A3731; --ink: #E8EFEA; --muted: #9BABA3; --on: #0B1310;
+  --acc: #79D4B8; --acc-s: #16352C;
+  --vi: #a590ff; --vi-s: #272049; --gr: #45cdb0; --gr-s: #12322c; --am: #e3b15e; --am-s: #34270f;
+  --bl: #82aef2; --bl-s: #182743; --rs: #e58dae; --rs-s: #361b28; --rd: #f0857d; --rd-s: #3a1b18;
   --sh: 0 1px 2px rgba(0,0,0,.4), 0 14px 34px -18px rgba(0,0,0,.7); --sh-s: 0 6px 16px -10px rgba(0,0,0,.7); color-scheme: dark }
+:root[data-theme="light"] { color-scheme: light }
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--ink); font-family: var(--fb); font-size: 16.5px; line-height: 1.55 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
@@ -362,6 +373,310 @@ a.exam { text-decoration: none } a.exam .ir { font-weight: 700; font-size: .85re
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
 </style>
+<style id="atlas-v2">
+/* ===== Atlas v2: navegação em três níveis, busca, leitura longa e tema claro/escuro ===== */
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { font-family: var(--fb); font-size: 16.5px; line-height: 1.55; -webkit-font-smoothing: antialiased; letter-spacing: -.005em; }
+h1, h2, h3, h4 { font-family: var(--fd); }
+a { color: inherit; }
+mark { background: var(--am-s); color: var(--ink); border-radius: 3px; padding: 0 2px; }
+[data-m="fisiologia"], [data-m="microbiologia"], [data-m="bioquimica"], [data-m="ipc"], [data-m="profissionalismo"] { --c: var(--acc); --cs: var(--acc-s); }
+#app { --c: var(--acc); --cs: var(--acc-s); }
+.kicker { font: 600 .7rem var(--fd); letter-spacing: .12em; color: var(--muted); }
+.muted { color: var(--muted); } .sm { font-size: .86rem; }
+
+/* barra superior + trilha */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px) saturate(1.3); border-bottom: 1px solid var(--line); }
+.bar .inner { display: flex; align-items: center; gap: 10px; padding-block: 8px; min-height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 2px; font: 700 1.05rem var(--fd); letter-spacing: -.02em; color: var(--ink); text-decoration: none; background: none; border: 0; cursor: pointer; }
+.brand i { width: 30px; height: 30px; border-radius: 9px; background: var(--acc); color: var(--on); display: grid; place-items: center; font: 700 .92rem var(--fd); font-style: normal; letter-spacing: 0; }
+.topnav { display: flex; gap: 2px; margin-left: 14px; }
+.topnav a { font: 500 .9rem var(--fb); color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 10px; }
+.topnav a:hover { color: var(--ink); background: var(--sunk); }
+.topnav a[aria-current="page"] { color: var(--ink); background: var(--sunk); font-weight: 600; }
+.ibtn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer; text-decoration: none; flex: 0 0 auto; }
+.ibtn:hover { color: var(--ink); background: var(--sunk); }
+.ibtn svg, .tema-sol svg, .tema-lua svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tema-sol, .tema-lua { display: grid; place-items: center; }
+.tema-btn .tema-lua { display: none; }
+:root[data-theme="dark"] .tema-btn .tema-sol { display: none; }
+:root[data-theme="dark"] .tema-btn .tema-lua { display: grid; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tema-btn .tema-sol { display: none; }
+  :root:not([data-theme="light"]) .tema-btn .tema-lua { display: grid; }
+}
+.langs { display: inline-flex; padding: 2px; gap: 2px; border: 0; border-radius: 10px; background: var(--sunk); }
+.lang { font: 600 .68rem var(--fd); letter-spacing: .04em; border: 0; background: transparent; color: var(--muted); padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+.lang[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-s); }
+.crumbwrap { padding-block: 0 8px; }
+.crumbwrap[hidden] { display: none !important; }
+.crumb { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 6px; font: 500 .8rem var(--fb); color: var(--muted); overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+.crumb::-webkit-scrollbar { display: none; }
+.crumb a { color: var(--muted); text-decoration: none; padding: 2px 0; }
+.crumb a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.crumb-sep { color: var(--line); flex: 0 0 auto; }
+.crumb [aria-current="page"] { color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; max-width: 48vw; }
+
+/* botões e controles */
+.btn { border-radius: 12px; font-weight: 600; box-shadow: none; border-color: var(--line); transition: background .15s, border-color .15s, color .15s; }
+.btn:hover { border-color: color-mix(in srgb, var(--ink) 28%, var(--line)); }
+.btn.solid { background: var(--acc); color: var(--on); border-color: var(--acc); box-shadow: none; }
+.btn.solid:hover { background: color-mix(in srgb, var(--acc) 88%, var(--ink)); border-color: var(--acc); }
+.btn.ghost { background: transparent; }
+.btn.ok { border-color: var(--gr); color: var(--gr); background: var(--gr-s); }
+.btn.miss { border-color: var(--rd); color: var(--rd); background: var(--rd-s); }
+.pill { border-radius: 10px; font: 600 .86rem var(--fb); padding: 7px 12px; box-shadow: none; }
+.pill:hover { border-color: color-mix(in srgb, var(--ink) 28%, var(--line)); }
+.backpill { align-self: flex-start; background: transparent; color: var(--muted); padding: 6px 11px; font-size: .82rem; min-height: 36px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.backpill:hover { color: var(--ink); border-color: var(--ink); }
+.btn.cta { border-radius: 14px; padding: 13px 15px; border: 1px solid var(--line); background: var(--surface); box-shadow: none; max-width: none; min-height: 60px; }
+.btn.cta.solid { background: var(--acc); border-color: var(--acc); color: var(--on); }
+.btn.cta small { color: inherit; opacity: .7; letter-spacing: .07em; }
+.btn.cta b { font: 600 1rem/1.25 var(--fd); white-space: normal; overflow: visible; text-overflow: clip; }
+.btn.cta:hover { border-color: color-mix(in srgb, var(--ink) 25%, var(--line)); }
+.btn.cta.solid:hover { border-color: var(--acc); }
+.vmais { background: var(--sunk); color: var(--ink); font: 600 .84rem var(--fb); padding: 9px 14px; border-radius: 10px; min-height: 40px; }
+.vmais::after { color: var(--muted); }
+.track { height: 5px; border-radius: 99px; background: var(--sunk); overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 99px; background: var(--acc); }
+.badge { font: 600 .68rem var(--fd); letter-spacing: .02em; padding: 3px 8px; border-radius: 999px; background: var(--acc-s); color: var(--acc); }
+.badge.todo { background: var(--sunk); color: var(--muted); }
+.badge.part { background: var(--am-s); color: var(--am); }
+.badge.ok { background: var(--gr-s); color: var(--gr); }
+.ic { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.ic svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.linkb { background: none; border: 0; padding: 0; font: 600 .84rem var(--fb); color: var(--acc); text-decoration: none; cursor: pointer; }
+.linkb:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sec-h h2 { font-size: 1.12rem; font-weight: 700; letter-spacing: -.015em; }
+
+/* início */
+.home-head { padding-block: 28px 16px; display: flex; flex-direction: column; gap: 8px; }
+.home-head h1 { font-size: clamp(2rem, 7vw, 3rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.02; }
+.home-head p { max-width: 60ch; color: var(--muted); }
+.home-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.home-main, .home-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.home-side { gap: 12px; }
+.home-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.home-go .retomar { gap: 8px; }
+.home-go .retomar .btn.cta { background: var(--sunk); border-color: transparent; min-height: 56px; }
+.home-go .retomar .btn.cta.solid { background: var(--acc); }
+.home-go .retomar .btn.cta:hover { border-color: var(--line); }
+.home-sec { padding-block: 16px 4px; display: flex; flex-direction: column; gap: 12px; }
+.home-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.home-stats .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; }
+.home-stats .stat b { font: 600 1.28rem/1.1 var(--fd); letter-spacing: -.02em; }
+.home-stats .stat span { font-size: .73rem; line-height: 1.25; color: var(--muted); }
+@media (max-width: 860px) { .home-grid { grid-template-columns: 1fr; } }
+.exam { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; box-shadow: none; gap: 6px; display: flex; flex-direction: column; }
+.exam:hover { border-color: color-mix(in srgb, var(--ink) 28%, var(--line)); }
+.exam .kicker { color: var(--muted); opacity: 1; }
+.exam .count { font: 600 clamp(1.45rem, 4.2vw, 1.95rem)/1.12 var(--fd); letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.exam b { font-weight: 600; font-size: .94rem; }
+.exam > span:not(.kicker):not(.count):not(.ir) { color: var(--muted); font-size: .86rem; }
+.exam .ir { color: var(--acc); font-size: .82rem; font-weight: 600; margin-top: 4px; }
+.plan li { border-left: 0; border-radius: 12px; padding: 11px 12px; box-shadow: none; background: var(--surface); border: 1px solid var(--line); gap: 10px; align-items: center; }
+.plan li.done { background: var(--sunk); border-color: transparent; }
+.plan input { accent-color: var(--acc); width: 20px; height: 20px; margin: 0; }
+.plan label { font-weight: 500; font-size: .92rem; line-height: 1.35; font-family: var(--fb); }
+.plan a { color: var(--acc); text-decoration: none; font-size: .8rem; font-weight: 600; }
+.plhead b { font: 600 .84rem var(--fd); }
+.quick-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.quick-col { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.quick-col .lb { font: 600 .68rem var(--fd); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.qlist { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.qitem { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; text-decoration: none; border-top: 1px solid var(--line); color: var(--ink); }
+.qitem:first-child { border-top: 0; }
+.qitem:hover { background: var(--sunk); }
+.qitem-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.qitem-t { font: 600 .9rem/1.3 var(--fb); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qitem-s { font-size: .76rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qitem-go { color: var(--muted); display: inline-flex; }
+.qitem-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+@media (max-width: 760px) { .quick-cols { grid-template-columns: 1fr; } }
+.tl li { grid-template-columns: 4.4em 10px minmax(0, 1fr) auto; padding: 11px 0; }
+.tl .dot { width: 9px; height: 9px; background: var(--acc); }
+.tl .in { color: var(--muted); font-weight: 600; }
+.tl .d { font-weight: 600; font-family: var(--fb); font-size: .88rem; }
+.online { padding-block: 10px 0; }
+
+/* listas de matérias e unidades */
+.mlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 10px; }
+.home-sec .mlist { grid-template-columns: 1fr; }
+.mrow { display: flex; align-items: flex-start; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-decoration: none; color: var(--ink); min-width: 0; transition: border-color .15s; }
+.mrow:hover { border-color: color-mix(in srgb, var(--ink) 28%, var(--line)); }
+.mrow-mono { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 10px; background: var(--sunk); color: var(--ink); display: grid; place-items: center; font: 700 .95rem var(--fd); }
+.mrow.sem .mrow-mono { color: var(--muted); background: transparent; border: 1px dashed var(--line); }
+.mrow-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.mrow-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.mrow-nome { font: 600 1rem/1.28 var(--fd); display: flex; gap: 5px; align-items: baseline; flex-wrap: wrap; }
+.fav-mini { color: var(--am); font-size: .82rem; }
+.mrow-go { color: var(--muted); flex: 0 0 auto; display: inline-flex; padding-top: 2px; }
+.mrow-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mrow-meta { font-size: .82rem; color: var(--muted); line-height: 1.4; }
+.mrow-prox { font-size: .78rem; color: var(--muted); }
+.mrow-track { height: 3px; margin-top: 4px; border-radius: 99px; }
+.mrow.sem .mrow-nome { color: var(--muted); font-weight: 500; }
+.mhead { padding-block: 24px 6px; display: flex; flex-direction: column; gap: 10px; }
+.mhead-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mhead-acts { display: flex; align-items: center; gap: 8px; }
+.mhead h1 { font-size: clamp(1.8rem, 5.4vw, 2.5rem); font-weight: 700; letter-spacing: -.038em; line-height: 1.06; }
+.mstat { font-size: .92rem; color: var(--muted); margin: 0; }
+.mstat b { color: var(--ink); font-weight: 600; }
+.mprogress { display: flex; align-items: center; gap: 10px; max-width: 460px; margin-top: 2px; }
+.mprogress .track { flex: 1; }
+.unidades-sec { padding-block: 20px 8px; display: flex; flex-direction: column; gap: 12px; }
+.ulist { display: flex; flex-direction: column; gap: 8px; max-width: 900px; }
+.urow { display: flex; gap: 14px; align-items: flex-start; padding: 15px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); text-decoration: none; color: var(--ink); transition: border-color .15s; }
+.urow:hover { border-color: var(--acc); }
+.urow-n { font: 600 .76rem var(--fd); color: var(--muted); letter-spacing: .05em; font-variant-numeric: tabular-nums; padding-top: 4px; min-width: 1.7em; }
+.urow-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.urow-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.urow-name { font: 600 1rem/1.32 var(--fd); letter-spacing: -.012em; }
+.urow-go { color: var(--muted); display: inline-flex; padding-top: 2px; }
+.urow-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.urow-meta { font-size: .82rem; color: var(--muted); }
+.utrack { height: 3px; border-radius: 99px; margin-top: 3px; }
+
+/* unidade e temas */
+.uhead .backpill { margin-bottom: 2px; }
+.tlist { display: flex; flex-direction: column; gap: 8px; max-width: 900px; }
+.trow { display: grid; grid-template-columns: 3em minmax(0, 1fr) auto; gap: 10px 12px; align-items: flex-start; text-align: left; width: 100%; background: var(--surface); border: 1px solid var(--line); border-left: 0; border-radius: 14px; padding: 14px; cursor: pointer; font: inherit; color: var(--ink); box-shadow: none; min-height: 56px; text-decoration: none; transition: border-color .15s; }
+.trow:hover { border-color: var(--acc); }
+.trow .num { font: 600 .76rem/1.5 var(--fd); color: var(--muted); letter-spacing: .02em; padding-top: 1px; }
+.trow .tbody { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.trow .tt { display: block; font: 600 .98rem/1.32 var(--fd); }
+.trow .ts { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; color: var(--muted); line-height: 1.4; margin-top: 0; }
+.trow .badge { display: inline-block; margin-top: 6px; white-space: nowrap; align-self: flex-start; }
+.trow-go { color: var(--muted); display: inline-flex; padding-top: 3px; }
+.trow-go svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.trow.pg { grid-template-columns: minmax(0, 1fr) auto; text-decoration: none; }
+.trow.pend { border-style: dashed; border-color: var(--line); box-shadow: none; background: transparent; cursor: default; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.unav { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; padding-block: 20px 10px; max-width: 900px; }
+.unav .btn { max-width: 100%; }
+details.mini-sec { border-top: 1px solid var(--line); padding-top: 2px; margin-top: 14px; }
+details.mini-sec > summary { font: 600 .95rem var(--fd); gap: 8px; }
+details.mini-sec > summary::before { color: var(--muted); }
+details.mini-sec > summary small { color: var(--muted); font-weight: 500; font-size: .8rem; }
+
+/* tema e leitura longa */
+.thead { padding-block: 20px 10px; display: flex; flex-direction: column; gap: 10px; }
+.thead-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.thead .num { color: var(--muted); font: 500 .82rem/1.45 var(--fb); letter-spacing: 0; }
+.thead h1 { font-size: clamp(1.55rem, 4.8vw, 2.3rem); font-weight: 700; letter-spacing: -.032em; line-height: 1.1; max-width: 34ch; }
+.star-btn { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.star-btn:hover { color: var(--ink); border-color: var(--ink); }
+.star-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.star-btn[aria-pressed="true"] { color: var(--am); border-color: color-mix(in srgb, var(--am) 45%, var(--line)); background: var(--am-s); }
+.star-btn[aria-pressed="true"] svg { fill: currentColor; }
+.abas { background: color-mix(in srgb, var(--bg) 92%, transparent); margin-top: 10px; }
+.aba { font: 600 .92rem var(--fb); color: var(--muted); padding: 13px 14px 11px; min-height: 46px; gap: 7px; }
+.aba small { font-weight: 600; background: var(--sunk); color: var(--muted); }
+.aba[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--acc); font-weight: 600; }
+.aba[aria-selected="true"] small { background: var(--acc-s); color: var(--acc); }
+.aba:hover { color: var(--ink); }
+.pgrid { gap: 20px; max-width: 1080px; }
+.card { border-radius: var(--r); padding: 22px; box-shadow: none; gap: 14px; border-color: var(--line); }
+.card.rail::before { display: none; }
+.ct { font: 600 .7rem var(--fd); letter-spacing: .12em; color: var(--muted); }
+.card h3 { font-size: .98rem; font-weight: 600; letter-spacing: -.01em; }
+.card ul { font-size: .95rem; line-height: 1.55; }
+.resumo-card { padding: 26px 24px; }
+.resumo-card .ct { margin-bottom: 2px; }
+.resumo-card p, .resumo-card li { font-family: var(--fr); font-size: 1.08rem; line-height: 1.68; color: var(--ink); }
+.resumo-card .key { font: 500 1.1rem/1.62 var(--fr); background: var(--acc-s); border-left: 0; border-radius: 12px; padding: 14px 16px; }
+.resumo-card ul { gap: 8px; padding-left: 1.15em; }
+.resumo-card li { padding-left: 2px; }
+@media (min-width: 900px) { .resumo-card p, .resumo-card li { max-width: 64ch; } }
+.fig { border-radius: var(--r); padding: 18px; box-shadow: none; gap: 13px; }
+.fig .desc { border-radius: 12px; background: var(--sunk); line-height: 1.55; }
+.fig figcaption { line-height: 1.45; }
+.key { border-left: 0; border-radius: 12px; background: var(--acc-s); }
+.ans { border-left: 0; border-radius: 12px; background: var(--gr-s); }
+.note { border-left: 0; border-radius: 12px; background: var(--am-s); }
+.mistake { border-left: 0; border-radius: 12px; background: var(--rd-s); }
+.card.memo { background: var(--surface); border: 1px solid color-mix(in srgb, var(--acc) 30%, var(--line)); }
+.qo { border-radius: 12px; }
+.qo.good { background: var(--gr-s); border-color: var(--gr); } .qo.bad { background: var(--rd-s); border-color: var(--rd); }
+.hints li { background: var(--acc-s); border-radius: 10px; }
+.qe { border-radius: 10px; }
+.mini .f, .mini .bk { border-radius: 14px; box-shadow: none; }
+.mini .bk { background: var(--acc-s); border-color: var(--acc); }
+.terms dt { font-size: .8rem; } .terms dd { color: var(--acc); }
+.tfb { padding-top: 14px; }
+.tfoot { padding-block: 16px 28px; max-width: 900px; }
+footer { font-size: .8rem; line-height: 1.6; padding-block: 26px 34px; }
+
+/* abas, chips e cartões existentes */
+.chips { gap: 7px; }
+.chip { border-radius: 10px; font: 600 .84rem var(--fb); padding: 7px 12px; min-height: 38px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.seg-tema { display: inline-flex; gap: 4px; padding: 4px; background: var(--sunk); border-radius: 12px; max-width: 100%; }
+.seg-tema .chip { border: 0; background: transparent; min-height: 38px; padding: 7px 14px; color: var(--muted); }
+.seg-tema .chip[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-s); }
+.deck h1 { font-weight: 700; letter-spacing: -.03em; }
+.fc { box-shadow: none; border-radius: var(--r); }
+.onl { border-radius: 12px; }
+.peer { border-radius: 999px; }
+
+/* busca */
+.busca-box { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 8px 4px 14px; box-shadow: var(--sh-s); }
+.busca-box:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 16%, transparent); }
+.busca-ico { color: var(--muted); display: inline-flex; }
+.busca-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.busca-in { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 500 1.02rem var(--fb); padding: 12px 0; outline: none; }
+.busca-in::-webkit-search-cancel-button { display: none; }
+.busca-clear { border: 0; background: var(--sunk); color: var(--muted); width: 32px; height: 32px; border-radius: 9px; font-size: 1.15rem; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.busca-clear:hover { color: var(--ink); }
+.busca-res { display: flex; flex-direction: column; gap: 18px; padding-block: 18px 10px; }
+.res-conta { margin: 0; }
+.res-grupo { display: flex; flex-direction: column; gap: 12px; }
+.res-mat { font: 600 .74rem var(--fd); letter-spacing: .11em; text-transform: uppercase; color: var(--muted); }
+.res-un { display: flex; flex-direction: column; gap: 6px; }
+.res-un-nome { font: 600 .88rem var(--fb); color: var(--ink); margin: 0; }
+.res-itens { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.res-item { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; text-decoration: none; color: var(--ink); border-top: 1px solid var(--line); }
+.res-item:first-child { border-top: 0; }
+.res-item:hover { background: var(--sunk); }
+.res-item-t { font: 600 .96rem/1.32 var(--fd); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.res-n { font: 600 .7rem var(--fd); color: var(--muted); background: var(--sunk); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+.res-item-s { font-size: .84rem; color: var(--muted); line-height: 1.42; }
+.res-fav { color: var(--am); }
+.vazio { border: 1px dashed var(--line); border-radius: 14px; padding: 22px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+.vazio b { font: 600 1rem var(--fd); }
+.busca-start { display: flex; flex-direction: column; gap: 18px; }
+.busca-atalhos { display: flex; flex-wrap: wrap; gap: 8px; }
+.busca-atalhos a { text-decoration: none; }
+
+/* boas-vindas e privacidade */
+.hero h1 em, .bv h1 em { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: inherit; font-style: normal; }
+.bv h1 { font-weight: 700; letter-spacing: -.04em; }
+.priv h2 { font-weight: 700; }
+textarea.ta, input.txt { border-radius: 12px; }
+
+/* celular: barra inferior e ajustes de toque */
+@media (max-width: 760px) {
+  body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+  .topnav { display: none; }
+  .topbusca { display: none; }
+  .bar .inner { min-height: 54px; }
+  .crumbwrap { padding-bottom: 7px; }
+  .bn { display: flex; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 6px max(8px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-right, 0px)); gap: 2px; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(18px); border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: 0 -8px 24px -20px rgba(0, 0, 0, .35); }
+  .bn a { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; text-decoration: none; color: var(--muted); font: 600 .67rem/1.15 var(--fb); padding: 7px 2px 5px; border-radius: 12px; min-height: 52px; }
+  .bn a svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .bn a[aria-current="page"] { background: var(--acc-s); color: var(--acc); }
+  .home-head { padding-top: 22px; }
+  .card { padding: 18px; }
+  .resumo-card { padding: 20px 18px; }
+  .resumo-card p, .resumo-card li { font-size: 1.06rem; }
+  .thead h1 { font-size: 1.55rem; }
+  .mrow { padding: 13px; }
+  .urow { padding: 14px; gap: 11px; }
+  .trow { padding: 13px; grid-template-columns: 2.6em minmax(0, 1fr) auto; gap: 8px 10px; }
+  .home-stats .stat span { font-size: .7rem; }
+}
+@media (min-width: 761px) { .bn { display: none; } }
+</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <marker id="ah-gr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" class="s-gr"/></marker>
@@ -371,16 +686,37 @@ a.exam { text-decoration: none } a.exam .ir { font-weight: 700; font-size: .85re
 </defs></svg>
 
 <div id="app">
-  <div class="bar gut"><div class="inner">
-    <button class="brand" id="homeBtn"><i></i><span>Atlas</span></button>
-    <div class="sp"></div>
-    <a class="pill" href="#inicio" id="navI"></a><a class="pill" href="#cartoes" id="navC"></a><a class="pill" href="#perfil" id="navP"></a>
-    <div class="langs" role="group" aria-label="Idioma / Idioma"><button class="lang" data-l="pt">PT</button><button class="lang" data-l="es">ES</button></div>
-  </div></div>
+  <header class="bar" id="bar">
+    <div class="gut"><div class="inner barrow">
+      <a class="brand" id="homeBtn" href="#inicio" aria-label="Atlas de Medicina — Início"><i aria-hidden="true">A</i><span>Atlas</span></a>
+      <nav class="topnav" aria-label="Principal">
+        <a href="#inicio" data-n="inicio"><span class="nav-txt">Início</span></a>
+        <a href="#materias" data-n="materias"><span class="nav-txt">Matérias</span></a>
+        <a href="#cartoes" data-n="cartoes"><span class="nav-txt">Cartões</span></a>
+        <a href="#perfil" data-n="perfil"><span class="nav-txt">Perfil</span></a>
+      </nav>
+      <div class="sp"></div>
+      <a class="ibtn topbusca" href="#buscar" id="topBusca" aria-label="Buscar temas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </a>
+      <button class="ibtn tema-btn" id="temaBtn" type="button" aria-label="Mudar aparência">
+        <span class="tema-sol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg></span>
+        <span class="tema-lua" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z"/></svg></span>
+      </button>
+      <div class="langs" role="group" aria-label="Idioma / Idioma"><button class="lang" data-l="pt" type="button">PT</button><button class="lang" data-l="es" type="button">ES</button></div>
+    </div></div>
+    <div class="crumbwrap gut" id="crumbwrap" hidden><nav class="crumb" id="crumb" aria-label="Trilha de navegação"></nav></div>
+  </header>
   <div class="gut"><div class="inner online" id="online" hidden></div></div>
   <main id="view" class="gut"></main>
   <footer class="gut" id="foot"></footer>
-  <nav class="bn" aria-label="Seções"><a href="#inicio" data-n="inicio" id="bnI"></a><a href="#m-fisiologia" data-n="m" id="bnM"></a><a href="#cartoes" data-n="cartoes" id="bnC"></a><a href="#perfil" data-n="perfil" id="bnP"></a></nav>
+  <nav class="bn" aria-label="Seções">
+    <a href="#inicio" data-n="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg><span class="bn-txt">Início</span></a>
+    <a href="#materias" data-n="materias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8-.8 5.3-.4 8 1.2 2.7-1.6 5.2-2 8-1.2V19c-2.8-.8-5.3-.4-8 1.2-2.7-1.6-5.2-2-8-1.2z"/><path d="M12 6.7v13.5"/></svg><span class="bn-txt">Matérias</span></a>
+    <a href="#buscar" data-n="buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="bn-txt">Buscar</span></a>
+    <a href="#cartoes" data-n="cartoes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3.5" width="11" height="15" rx="2"/><path d="M3.5 7.5v11a2 2 0 0 0 2 2h9"/></svg><span class="bn-txt">Cartões</span></a>
+    <a href="#perfil" data-n="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.7 4-5.5 7.5-5.5s6.3 1.8 7.5 5.5"/></svg><span class="bn-txt">Perfil</span></a>
+  </nav>
 </div>
 
 <script src="materias/indice.js"></script>
@@ -398,7 +734,7 @@ const TIPO = { p: ["Parcial", "Parcial"], f: ["Final", "Final"], fc: ["Final (da
 
 /* ===== estado: salvo neste aparelho e, quando a conta permite, também na conta ===== */
 const KEY = "atlas-medicina-v1";
-let S = { lang: "es", nick: "", cards: {}, rev: {}, quiz: {}, draft: {}, fb: {}, plano: null, today: { date: "", n: 0 }, ts: 0 };
+let S = { lang: "es", nick: "", cards: {}, rev: {}, quiz: {}, draft: {}, fb: {}, plano: null, today: { date: "", n: 0 }, tema: "", topicFav: {}, recentes: [], ts: 0 };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.cards) S = Object.assign(S, s); } catch (e) {}
 const CAP = { db: null, user: null, room: null, dic: null, id: null };
 let syncT = null, syncBusy = false;
@@ -410,6 +746,53 @@ function save() { S.ts = Date.now(); try { localStorage.setItem(KEY, JSON.string
 
 const T = (pt, es) => S.lang === "es" ? es : pt;
 const BUILD = {}, M = {};
+let CACHE_BUSCA = null;
+
+/* ===== tema claro / escuro / sistema ===== */
+const TEMA_KEY = "atlas-tema";
+const temaMq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+function temaEscolhido() {
+  if (S.tema === "claro" || S.tema === "escuro" || S.tema === "sistema") return S.tema;
+  try { const t = localStorage.getItem(TEMA_KEY); if (t === "claro" || t === "escuro") return t; } catch (e) {}
+  return "sistema";
+}
+function pintarTemaBtn() {
+  const b = document.getElementById("temaBtn"); if (!b) return;
+  const escuro = document.documentElement.dataset.theme === "dark";
+  const rot = escuro ? T("Usar tema claro", "Usar tema claro") : T("Usar tema escuro", "Usar tema oscuro");
+  b.setAttribute("aria-label", rot); b.title = rot;
+}
+function aplicarTema() {
+  const escolha = temaEscolhido();
+  const escuro = escolha === "escuro" || (escolha === "sistema" && temaMq && temaMq.matches);
+  document.documentElement.dataset.theme = escuro ? "dark" : "light";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = escuro ? "#0E1412" : "#F3F5F1";
+  pintarTemaBtn();
+}
+function mudarTema(escolha) {
+  S.tema = escolha; save();
+  try { if (escolha === "claro" || escolha === "escuro") localStorage.setItem(TEMA_KEY, escolha); else localStorage.removeItem(TEMA_KEY); } catch (e) {}
+  aplicarTema();
+}
+if (temaMq) {
+  const aoMudarSistema = () => { if (temaEscolhido() === "sistema") aplicarTema(); };
+  if (temaMq.addEventListener) temaMq.addEventListener("change", aoMudarSistema); else if (temaMq.addListener) temaMq.addListener(aoMudarSistema);
+}
+
+/* ===== ícones de interface (SVG inline) ===== */
+const IC = {
+  seta: '<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',
+  busca: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
+  estrela: '<svg viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>'
+};
+const ic = nome => el("span", { class: "ic", "aria-hidden": "true", html: IC[nome] });
+const escHtml = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function realce(texto, q) {
+  const seguro = escHtml(texto), qq = String(q || "").trim();
+  if (!qq) return seguro;
+  try { return seguro.replace(new RegExp("(" + qq.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>"); } catch (e) { return seguro; }
+}
 window.registrarMateria = (id, build) => { BUILD[id] = build; };
 /* matéria dividida em arquivos: uma base comum + uma unidade por arquivo (ordem pelo número) */
 const BASES = {}, UNIDS = {};
@@ -596,6 +979,7 @@ function carregar() {
   for (const id in BASES) { try { M[id] = montarMateria(id); } catch (e) { console.error("matéria " + id, e); } }
   for (const id in M) { M[id].unidades.forEach(u => { if (u.pendentes) u.pendentes = u.pendentes.filter(Boolean); }); M[id].ck = chaves(M[id]); }
   migrarCartoes();
+  CACHE_BUSCA = null;
 }
 /* ano: o atlas abre no período atual (o último ano que já começou); os outros anos ficam a um toque */
 /* se a pessoa informou no perfil o ano em que começou, o ano atual sai daí (o ano letivo vira em março); senão, das datas do índice */
@@ -771,8 +1155,94 @@ function abas(nome, lista, ativa, aoTrocar) {
 /* guarda a aba no endereço sem criar histórico: o "voltar" do celular continua saindo da página, não da aba */
 function marcaAba(base, id) { try { history.replaceState(null, "", "#" + base + "-" + id); presenca(); } catch (e) {} }
 
+/* ===== recentes, favoritos e linhas reutilizáveis ===== */
+function resolverTema(chave) {
+  const p = String(chave || "").split(":"); if (p.length !== 2) return null;
+  const c = CATALOGO.find(x => x.id === p[0]), t = tema(p[0], p[1]);
+  return c && t ? { mid: p[0], tid: p[1], t, c } : null;
+}
+function listaRecentes() { return (Array.isArray(S.recentes) ? S.recentes : []).map(r => resolverTema(r && r.k)).filter(Boolean); }
+function listaFavoritos() { return Object.keys(S.topicFav || {}).filter(k => S.topicFav[k]).map(resolverTema).filter(Boolean); }
+function registrarRecente(mid, tid) {
+  const k = mid + ":" + tid, arr = Array.isArray(S.recentes) ? S.recentes : [];
+  if (arr[0] && arr[0].k === k) return;
+  S.recentes = [{ k, ts: Date.now() }, ...arr.filter(x => x && x.k !== k)].slice(0, 8);
+  save();
+}
+function botaoFavTema(mid, tid) {
+  const k = mid + ":" + tid;
+  const b = el("button", { class: "star-btn", type: "button", "aria-pressed": "false", onclick: () => {
+    S.topicFav = S.topicFav || {};
+    if (S.topicFav[k]) delete S.topicFav[k]; else S.topicFav[k] = true;
+    save(); pinta();
+  } });
+  const pinta = () => {
+    const on = !!(S.topicFav || {})[k], rot = on ? T("Remover dos favoritos", "Quitar de favoritos") : T("Guardar nos favoritos", "Guardar en favoritos");
+    b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", rot); b.title = rot; b.innerHTML = IC.estrela;
+  };
+  pinta(); return b;
+}
+function itemTema(x) {
+  const m = M[x.mid], un = m ? m.unidades.find(u => u.temas.includes(x.t)) : null;
+  return el("a", { class: "qitem", href: "#t-" + x.mid + "-" + x.tid },
+    el("span", { class: "qitem-main" }, el("span", { class: "qitem-t" }, x.t.curto || x.t.nome),
+      el("span", { class: "qitem-s" }, nomeM(x.c) + (un ? " · " + (un.curto || un.nome) : ""))),
+    el("span", { class: "qitem-go", "aria-hidden": "true", html: IC.seta }));
+}
+function rotuloTema(mid, t) {
+  const r = proxRev(mid, t), v = dataEstudo(mid, t);
+  if (t.parcial) return [T("Em parte", "En parte"), "part"];
+  if (!v) return [T("Novo", "Nuevo"), "todo"];
+  if (r) return r.data <= hoje() ? [T("Revisar hoje", "Repasar hoy"), "part"] : [T("Revisar ", "Repasar ") + fmt(r.data), ""];
+  return [T("Consolidado", "Consolidado"), "ok"];
+}
+function linhaMateria(c) {
+  const m = M[c.id], g = (S.grade || {})[c.id] || {}, ts = m ? temas(m) : [], feitos = m ? ts.filter(t => dataEstudo(c.id, t)).length : 0;
+  const p = provasDe(c).find(x => new Date(x[1]) > Date.now()), pct = ts.length ? Math.round(feitos / ts.length * 100) : 0;
+  const meta = m ? m.unidades.length + T(" unidades · ", " unidades · ") + ts.length + T(" temas", " temas") : T("Sem conteúdo ainda", "Sin contenido todavía");
+  const sit = g.status === "aprovada" ? el("span", { class: "badge ok" }, T("Aprovada", "Aprobada") + (g.final != null ? " · " + g.final : "")) : g.status === "nao_sei" ? el("span", { class: "badge part" }, T("A decidir", "A decidir")) : null;
+  return el("a", { class: "mrow" + (m ? "" : " sem"), href: "#m-" + c.id, "data-m": c.id },
+    el("span", { class: "mrow-mono", "aria-hidden": "true" }, (nomeM(c).trim()[0] || "?").toUpperCase()),
+    el("span", { class: "mrow-body" },
+      el("span", { class: "mrow-top" }, el("span", { class: "mrow-nome" }, g.fav ? el("span", { class: "fav-mini", "aria-label": T("Matéria favorita", "Materia favorita") }, "★") : null, nomeM(c)), el("span", { class: "mrow-go", "aria-hidden": "true", html: IC.seta })),
+      el("span", { class: "mrow-meta" }, meta + (m && feitos ? " · " + feitos + T(" estudados", " estudiados") : "")),
+      p ? el("span", { class: "mrow-prox" }, T(...TIPO[p[0]]).split(" ")[0] + " · " + fmt(p[1])) : null,
+      m ? el("span", { class: "track mrow-track", "aria-hidden": "true" }, el("i", { style: "width:" + pct + "%" })) : null,
+      sit));
+}
+
+let buscaQ = "";
+function vMaterias() {
+  const doAno = CATALOGO.filter(c => anoDe(c) === anoSel() && (editGrade || !oculta(c))), favs = doAno.filter(fav), comConteudo = doAno.filter(c => !fav(c) && M[c.id]), semConteudo = doAno.filter(c => !fav(c) && !M[c.id]);
+  const anoInfo = IDX.anos.find(a => a.ano === anoSel()) || {}, ocultas = CATALOGO.filter(c => anoDe(c) === anoSel() && oculta(c)).length;
+  const lista = [...favs.map(linhaMateria), ...comConteudo.map(linhaMateria), ...semConteudo.map(linhaMateria)];
+  return el("div", { class: "inner" },
+    el("header", { class: "mhead" },
+      el("span", { class: "kicker" }, T("Catálogo", "Catálogo")),
+      el("h1", null, T("Matérias", "Materias")),
+      el("p", { class: "muted" }, T("Escolha uma matéria para ver as unidades e os temas.", "Elegí una materia para ver las unidades y los temas.")),
+      el("a", { class: "mrow", href: "#buscar", style: "max-width:560px;margin-top:4px" },
+        el("span", { class: "mrow-mono", "aria-hidden": "true", html: IC.busca }),
+        el("span", { class: "mrow-body" }, el("span", { class: "mrow-nome" }, T("Buscar um tema", "Buscar un tema")), el("span", { class: "mrow-meta" }, T("Por nome do tema, unidade ou termo", "Por nombre del tema, unidad o término"))),
+        el("span", { class: "mrow-go", "aria-hidden": "true", html: IC.seta }))),
+    el("section", { class: "sec anoh" },
+      el("div", { class: "top" }, el("h2", null, T("Matérias do ", "Materias de ") + rotAno(anoSel())),
+        ocultas || editGrade ? el("button", { class: "pill", "aria-pressed": String(editGrade), onclick: () => { editGrade = !editGrade; render(); const h = document.querySelector(".anoh"); if (h) h.scrollIntoView({ block: "nearest" }); } }, editGrade ? T("Pronto", "Listo") : T("Ocultas (", "Ocultas (") + ocultas + ")") : null),
+      el("div", { class: "chips", role: "group", "aria-label": T("Ano do curso", "Año de la carrera") }, anosVis().map(a => el("button", { class: "chip", "aria-pressed": String(a === anoSel()),
+        onclick: () => { anoVer = a === anoAtual() ? null : a; render(); const h = document.querySelector(".anoh"); if (h) h.scrollIntoView({ block: "nearest" }); } }, (a === 7 ? "Extra" : a + "º") + (a === anoAtual() ? T(" · atual", " · actual") : "")))),
+      editGrade ? el("div", { class: "card" }, el("p", { class: "sm muted" }, T("Marque para voltar a mostrar. Para mudar situação, ano ou professor, use o ⋯ de cada matéria.", "Marcá para volver a mostrar. Para cambiar situación, año o profesor, usá el ⋯ de cada materia.")),
+        doAno.length ? doAno.map(c => { const g = (S.grade || {})[c.id] || {};
+          const cb = el("input", { type: "checkbox", id: "gr-" + c.id, checked: !g.oculta, onchange: () => { setGrade(c.id, { oculta: !cb.checked }); } });
+          const sel = el("select", { "aria-label": T("Ano de ", "Año de ") + nomeM(c), onchange: () => { setGrade(c.id, { ano: +sel.value }); render(); } }, [1, 2, 3, 4, 5, 6, 7].map(a => el("option", { value: String(a), selected: a === anoDe(c) }, a === 7 ? "Extra" : a + "º")));
+          return el("div", { class: "grow" }, el("label", { class: "chk", for: "gr-" + c.id }, cb, el("span", null, nomeM(c))), sel); }) : el("p", { class: "muted" }, T("Nenhuma matéria neste ano.", "Ninguna materia en este año.")))
+        : null),
+    el("section", { class: "sec", style: "padding-top:8px" },
+      editGrade ? null : (lista.length ? el("div", { class: "mlist" }, lista)
+        : el("p", { class: "muted" }, anoInfo.inicio > hoje() ? T("Este ano ainda não começou. As matérias entram aqui quando você estudar o primeiro tema.", "Este año todavía no empezó. Las materias entran aquí cuando estudies el primer tema.") : T("Nenhuma matéria aqui. Use o ⋯ de uma matéria para trazê-la para este ano.", "Ninguna materia acá. Usá el ⋯ de una materia para traerla a este año.")))));
+}
+
 function vInicio() {
-  const pv = provas(), prox = pv[0], pl = plano();
+  const pl = plano();
   const total = Object.values(M).reduce((a, m) => a + m.cartoes.length, 0);
   const feitos = () => pl.itens.filter(i => i.done).length;
   const cont = el("b"), barra = el("i");
@@ -784,45 +1254,42 @@ function vInicio() {
   itens.sort((a, b) => a.classList.contains("done") - b.classList.contains("done"));
   conta();
   const lista = pl.itens.length ? [el("div", { class: "plhead" }, el("div", { class: "track" }, barra), cont),
-      el("ul", { class: "plan" }, verMais(itens, 2, T("Ver plano completo", "Ver plan completo"), T("Recolher plano", "Recoger plan")))]
-    : el("p", { class: "muted", style: "margin-top:12px" }, T("Nada vence hoje. As revisões aparecem 1, 3 e 7 dias depois de cada tema estudado.", "Nada vence hoy. Los repasos aparecen 1, 3 y 7 días después de cada tema estudiado."));
-  const doAno = CATALOGO.filter(c => anoDe(c) === anoSel() && (editGrade || !oculta(c))), favs = doAno.filter(fav), comConteudo = doAno.filter(c => !fav(c) && M[c.id]), semConteudo = doAno.filter(c => !fav(c) && !M[c.id]);
-  const anoInfo = IDX.anos.find(a => a.ano === anoSel()) || {};
-  const tile = c => { const m = M[c.id], p = provasDe(c).find(x => new Date(x[1]) > Date.now()), ts = m ? temas(m) : [], g = (S.grade || {})[c.id] || {};
-    const sit = g.status === "aprovada" ? el("span", { class: "badge ok" }, T("Aprovada", "Aprobada") + (g.final != null ? " · " + g.final : "")) : g.status === "nao_sei" ? el("span", { class: "badge part" }, T("A decidir", "A decidir"))
-      : m ? el("span", { class: "badge" }, T("Abrir", "Abrir")) : el("span", { class: "badge todo" }, T("Sem conteúdo", "Sin contenido"));
-    return el("div", { class: "tw" }, el("button", { class: "tile" + (m ? " done" : " empty"), "data-m": c.id, onclick: () => { location.hash = "#m-" + c.id; } },
-      el("span", { class: "num" }, p ? T(...TIPO[p[0]]).split(" ")[0] + " " + fmt(p[1]) : T("Sem prova marcada", "Sin examen")), el("span", { class: "tt" }, g.fav ? el("span", { class: "estrela", "aria-label": T("Favorita", "Favorita") }, "★ ") : null, nomeM(c)),
-      g.prof ? el("span", { class: "ts" }, T("Prof. ", "Prof. ") + g.prof) : null,
-      el("span", { class: "ts" }, m ? ts.length + T(" temas estudados · ", " temas estudiados · ") + m.cartoes.length + T(" cartões", " tarjetas") : T("Sem conteúdo ainda. Entra quando você estudar o primeiro tema.", "Sin contenido todavía. Entra cuando estudies el primer tema.")), sit),
-      el("button", { class: "tmenu", "aria-label": T("Opções de ", "Opciones de ") + nomeM(c), onclick: () => menuMateria(c) }, dots())); };
-  const tl = comps().map(linhaComp);
+      el("ul", { class: "plan" }, verMais(itens, 3, T("Ver plano completo", "Ver plan completo"), T("Recolher plano", "Recoger plan")))]
+    : el("p", { class: "muted sm" }, T("Nada vence hoje. As revisões aparecem 1, 3 e 7 dias depois de cada tema estudado.", "Nada vence hoy. Los repasos aparecen 1, 3 y 7 días después de cada tema estudiado."));
+  const doAno = CATALOGO.filter(c => anoDe(c) === anoAtual() && (editGrade || !oculta(c)));
+  const ordem = [...doAno.filter(fav), ...doAno.filter(c => !fav(c) && M[c.id]), ...doAno.filter(c => !fav(c) && !M[c.id])];
+  const tl = comps().map(linhaComp), recentes = listaRecentes().slice(0, 4), favoritos = listaFavoritos().slice(0, 4);
+  const statHoje = S.today.date === hoje() ? S.today.n : 0;
   return el("div", { class: "inner" }, avisoTopo ? el("p", { class: "note", style: "margin-top:16px", role: "status" }, avisoTopo) : null, avisosMudanca(), caixaImport(),
-    el("section", { class: "hero" },
-      el("div", null, el("div", { class: "htop" }, el("div", null, el("div", { class: "kicker" }, "Medicina · " + rotAno(anoAtual()) + " · UCES"),
-        el("h1", { html: T("Seu <em>hoje</em>", "Tu <em>hoy</em>") })), emblema()),
-        el("div", { class: "hoje" }, cardProx(), retomar())),
-      el("div", { style: "display:flex;flex-direction:column;gap:14px;min-width:0" },
-        el("div", null, el("h2", { class: "ct" }, T("Plano de hoje", "Plan de hoy")), lista),
-        el("div", { class: "stats" },
+    el("section", { class: "home-head" },
+      el("span", { class: "kicker" }, "Medicina · " + rotAno(anoAtual()) + " · UCES"),
+      el("h1", null, T("Seu dia", "Tu día")),
+      el("p", null, T("Retome de onde parou, revise o que vence hoje e siga para a próxima prova.", "Retomá donde quedaste, repasá lo que vence hoy y seguí hacia el próximo examen."))),
+    el("div", { class: "home-grid" },
+      el("div", { class: "home-main" },
+        el("section", { class: "home-card home-go" },
+          el("div", { class: "sec-h" }, el("h2", null, T("Continuar estudando", "Seguir estudiando")), el("a", { class: "linkb", href: "#materias" }, T("Ver matérias", "Ver materias"))),
+          retomar()),
+        el("section", { class: "home-sec" },
+          el("div", { class: "sec-h" }, el("h2", null, T("Plano de hoje", "Plan de hoy"))), lista),
+        (recentes.length || favoritos.length) ? el("section", { class: "home-sec" },
+          el("div", { class: "sec-h" }, el("h2", null, T("Retomar rápido", "Retomar rápido")), el("a", { class: "linkb", href: "#buscar" }, T("Buscar temas", "Buscar temas"))),
+          el("div", { class: "quick-cols" },
+            recentes.length ? el("div", { class: "quick-col" }, el("span", { class: "lb" }, T("Recentes", "Recientes")), el("div", { class: "qlist" }, recentes.map(itemTema))) : null,
+            favoritos.length ? el("div", { class: "quick-col" }, el("span", { class: "lb" }, T("Favoritos", "Favoritos")), el("div", { class: "qlist" }, favoritos.map(itemTema))) : null)) : null,
+        tl.length ? el("section", { class: "home-sec" },
+          el("div", { class: "sec-h" }, el("h2", null, T("Próximos compromissos", "Próximos compromisos")), el("a", { class: "linkb", href: "#agenda" }, (T("Abrir agenda", "Abrir agenda") + (tl.length > 3 ? " (" + tl.length + ")" : "")) + " →")),
+          el("ul", { class: "tl" }, tl.slice(0, 3))) : null),
+      el("aside", { class: "home-side" },
+        cardProx(),
+        el("div", { class: "home-stats" },
           el("div", { class: "stat" }, el("b", null, String(total)), el("span", null, T("cartões", "tarjetas"))),
           el("div", { class: "stat" }, el("b", null, String(nFlags())), el("span", null, T("marcados (!)", "marcadas (!)"))),
-          el("div", { class: "stat" }, el("b", null, String(S.today.date === hoje() ? S.today.n : 0)), el("span", null, T("respondidos hoje", "respondidas hoy")))))),
+          el("div", { class: "stat" }, el("b", null, String(statHoje)), el("span", null, T("respondidos hoje", "respondidas hoy")))))),
     contaTopo(),
-    el("section", { class: "sec" }, el("div", { class: "anoh" }, el("div", { class: "top" }, el("h2", null, T("Matérias do ", "Materias de ") + rotAno(anoSel())),
-          CATALOGO.some(c => anoDe(c) === anoSel() && oculta(c)) || editGrade ? el("button", { class: "pill", "aria-pressed": String(editGrade), onclick: () => { editGrade = !editGrade; render(); document.querySelector(".anoh").scrollIntoView({ block: "nearest" }); } }, editGrade ? T("Pronto", "Listo") : T("Ocultas (", "Ocultas (") + CATALOGO.filter(c => anoDe(c) === anoSel() && oculta(c)).length + ")") : null),
-        el("div", { class: "chips", role: "group", "aria-label": T("Ano do curso", "Año de la carrera") }, anosVis().map(a => el("button", { class: "chip", "aria-pressed": String(a === anoSel()),
-          onclick: () => { anoVer = a === anoAtual() ? null : a; render(); const h = document.querySelector(".anoh"); if (h) h.scrollIntoView({ block: "nearest" }); } }, (a === 7 ? "Extra" : a + "º") + (a === anoAtual() ? T(" · atual", " · actual") : ""))))),
-      editGrade ? el("div", { class: "card" }, el("p", { class: "sm muted" }, T("Marque para voltar a mostrar. Para mudar situação, ano ou professor, use o ⋯ de cada matéria.", "Marcá para volver a mostrar. Para cambiar situación, año o profesor, usá el ⋯ de cada materia.")),
-          doAno.length ? doAno.map(c => { const g = (S.grade || {})[c.id] || {};
-            const cb = el("input", { type: "checkbox", id: "gr-" + c.id, checked: !g.oculta, onchange: () => { setGrade(c.id, { oculta: !cb.checked }); } });
-            const sel = el("select", { "aria-label": T("Ano de ", "Año de ") + nomeM(c), onchange: () => { setGrade(c.id, { ano: +sel.value }); render(); } }, [1, 2, 3, 4, 5, 6, 7].map(a => el("option", { value: String(a), selected: a === anoDe(c) }, a === 7 ? "Extra" : a + "º")));
-            return el("div", { class: "grow" }, el("label", { class: "chk", for: "gr-" + c.id }, cb, el("span", null, nomeM(c))), sel); }) : el("p", { class: "muted" }, T("Nenhuma matéria neste ano.", "Ninguna materia en este año.")))
-        : doAno.length ? el("div", { class: "tiles" }, verMais([...favs.map(tile), ...comConteudo.map(tile), ...semConteudo.map(tile)], Math.max(favs.length + comConteudo.length, innerWidth > 760 ? 4 : 2), T("Ver mais matérias", "Ver más materias")))
-        : el("p", { class: "muted" }, anoInfo.inicio > hoje() ? T("Este ano ainda não começou. As matérias entram aqui quando você estudar o primeiro tema.", "Este año todavía no empezó. Las materias entran aquí cuando estudies el primer tema.") : T("Nenhuma matéria aqui. Use o ⋯ de uma matéria para trazê-la para este ano.", "Ninguna materia acá. Usá el ⋯ de una materia para traerla a este año."))),
-    el("section", { class: "sec" }, el("h2", null, T("Próximos compromissos", "Próximos compromisos")),
-      el("ul", { class: "tl" }, tl.slice(0, 3)),
-      el("div", { class: "row" }, el("a", { class: "btn", href: "#agenda" }, T("Abrir agenda", "Abrir agenda") + (tl.length > 3 ? " (" + tl.length + ")" : "")))),
+    el("section", { class: "home-sec" },
+      el("div", { class: "sec-h" }, el("h2", null, T("Matérias do ", "Materias de ") + rotAno(anoAtual())), el("a", { class: "linkb", href: "#materias" }, T("Todas as matérias e anos", "Todas las materias y años") + " →")),
+      ordem.length ? el("div", { class: "mlist" }, ordem.map(linhaMateria)) : el("p", { class: "muted" }, T("Nenhuma matéria neste ano por enquanto.", "Ninguna materia en este año por ahora."))),
     PUBLICO ? null : el("section", { class: "sec" }, caixaExport(),
       el("details", { class: "mini-sec" }, el("summary", null, T("Estudar com uma amiga", "Estudiar con una amiga")),
         el("div", { class: "in" },
@@ -843,30 +1310,58 @@ function paginasMateria(c) { const ps = c.paginas || []; if (!ps.length) return 
       el("span", { class: "badge" }, T("Abrir ↗", "Abrir ↗"))))));
 }
 /* aba inicial da matéria: a que está no endereço; senão a unidade estudada por último */
-function unidadeAtual(m, mid) { let best = 0, d = ""; m.unidades.forEach((u, i) => u.temas.forEach(t => { const e = dataEstudo(mid, t) || ""; if (e >= d) { d = e; best = i; } })); return best; }
-function vMateria(mid, abaIni) {
+function vMateria(mid) {
   const m = M[mid], c = CATALOGO.find(x => x.id === mid); if (!c) return vInicio(); if (!m) return vMateriaVazia(c);
-  const ini = abaIni != null && m.unidades[+abaIni] ? String(+abaIni) : String(unidadeAtual(m, mid));
-  const lista = m.unidades.map((u, ui) => { const feitos = u.temas.length, pend = (u.pendentes || []).length, tot = feitos + pend;
-    return { id: String(ui), rot: u.curto || u.nome, montar: () => {
-      const rows = u.temas.map(t => { const r = proxRev(mid, t);
-        return el("button", { class: "trow", onclick: () => { location.hash = "#t-" + mid + "-" + t.id; } },
-          el("span", { class: "num" }, t.n), el("span", null, el("span", { class: "tt" }, t.curto || t.nome), t.sub ? el("span", { class: "ts" }, t.sub) : null,
-            el("span", { class: "badge" + (t.parcial || (r && r.data <= hoje()) ? " part" : !dataEstudo(mid, t) ? " todo" : r ? "" : " ok") }, t.parcial ? T("Em parte", "En parte") : !dataEstudo(mid, t) ? T("Novo", "Nuevo") : r ? (r.data <= hoje() ? T("Revisar hoje", "Repasar hoy") : T("Revisar ", "Repasar ") + fmt(r.data)) : T("Consolidado", "Consolidado")))); });
-      return [el("div", { class: "unit-h" }, el("h2", null, u.nome), el("p", { class: "muted sm" }, u.fonte + " · " + feitos + T(" de ", " de ") + tot + T(" temas estudados", " temas estudiados")),
-          el("div", { class: "track", style: "max-width:420px;margin-top:6px" }, el("i", { style: "width:" + Math.round(feitos / Math.max(1, tot) * 100) + "%" }))),
-        u.nota ? el("p", { class: "note" }, u.nota) : null,
-        el("div", { class: "tlist" }, verMais(rows, 4, T("Ver todos os temas", "Ver todos los temas"))),
-        pend ? el("details", { class: "mini-sec" }, el("summary", null, T("A estudar", "Por estudiar"), el("small", null, "(" + pend + ")")),
-          el("div", { class: "in tlist" }, u.pendentes.map(p => el("div", { class: "trow pend" }, el("span", { class: "tt" }, p), el("span", { class: "badge todo" }, T("A estudar", "Por estudiar")))))) : null,
-        u.mapa ? el("details", { class: "mini-sec" }, el("summary", null, T("Mapa mental da unidade", "Mapa mental de la unidad")), el("div", { class: "in" }, mapa(u.mapa))) : null]; } }; });
+  const ts = temas(m), feitos = ts.filter(t => dataEstudo(mid, t)).length, pct = ts.length ? Math.round(feitos / ts.length * 100) : 0;
+  const units = m.unidades.map((u, ui) => {
+    const ut = u.temas, uf = ut.filter(t => dataEstudo(mid, t)).length, up = (u.pendentes || []).length, upct = ut.length ? Math.round(uf / ut.length * 100) : 0;
+    return el("a", { class: "urow", href: "#m-" + mid + "-" + ui },
+      el("span", { class: "urow-n", "aria-hidden": "true" }, String(ui + 1).padStart(2, "0")),
+      el("span", { class: "urow-body" },
+        el("span", { class: "urow-top" }, el("span", { class: "urow-name" }, u.nome), el("span", { class: "urow-go", "aria-hidden": "true", html: IC.seta })),
+        el("span", { class: "urow-meta" }, ut.length + T(ut.length === 1 ? " tema" : " temas", ut.length === 1 ? " tema" : " temas") + (uf ? " · " + uf + T(" estudados", " estudiados") : "") + (up ? " · " + up + T(" a estudar", " por estudiar") : "")),
+        el("span", { class: "track utrack", "aria-hidden": "true" }, el("i", { style: "width:" + upct + "%" }))));
+  });
   return el("div", { class: "inner", "data-m": mid },
-    el("header", { class: "mhead" }, el("a", { class: "pill", href: "#inicio", style: "align-self:flex-start" }, "← " + T("Início", "Inicio")),
-      el("div", { class: "htop" }, el("h1", null, m.nome), el("button", { class: "pill dotsb", "aria-label": T("Sobre a matéria", "Sobre la materia"), onclick: () => fichaMateria(c) }, dots())),
-      aprov(mid) ? el("p", { class: "mstat" }, el("b", null, T("Aprovada", "Aprobada") + (((S.grade || {})[mid] || {}).final != null ? " · " + S.grade[mid].final : "")), " · " + T("revisões desativadas", "repasos desactivados")) : statusProva(c), aprov(mid) ? null : continuar(mid, m)),
+    el("header", { class: "mhead" },
+      el("div", { class: "mhead-top" }, el("span", { class: "kicker" }, (anoDe(c) === 7 ? "Extra" : rotAno(anoDe(c))) + " · " + T("matéria", "materia")),
+        el("div", { class: "mhead-acts" }, el("button", { class: "pill dotsb", "aria-label": T("Sobre a matéria", "Sobre la materia"), onclick: () => fichaMateria(c) }, dots()))),
+      el("h1", null, m.nome),
+      aprov(mid) ? el("p", { class: "mstat" }, el("b", null, T("Aprovada", "Aprobada") + (((S.grade || {})[mid] || {}).final != null ? " · " + S.grade[mid].final : "")), " · " + T("revisões desativadas", "repasos desactivados")) : statusProva(c),
+      el("div", { class: "mprogress" }, el("div", { class: "track" }, el("i", { style: "width:" + pct + "%" })), el("span", { class: "sm muted" }, feitos + " " + T("de", "de") + " " + ts.length + T(" temas estudados", " temas estudiados"))),
+      aprov(mid) ? null : continuar(mid, m)),
     avisoMudanca(c),
-    paginasMateria(c),
-    abas("materia", lista, ini, id => marcaAba("m-" + mid, id)));
+    el("section", { class: "unidades-sec" },
+      el("div", { class: "sec-h" }, el("h2", null, T("Unidades", "Unidades")), el("span", { class: "sm muted" }, m.unidades.length + T(" unidades · ", " unidades · ") + ts.length + T(" temas", " temas"))),
+      el("div", { class: "ulist" }, units)),
+    paginasMateria(c));
+}
+function vUnidade(mid, ui) {
+  const m = M[mid], c = CATALOGO.find(x => x.id === mid); if (!c) return vInicio(); if (!m) return vMateriaVazia(c);
+  const u = m.unidades[ui]; if (!u) return vMateria(mid);
+  const ts = u.temas, estudados = ts.filter(t => dataEstudo(mid, t)).length, pend = (u.pendentes || []).length, tot = ts.length + pend, pct = tot ? Math.round(estudados / tot * 100) : 0;
+  const rows = ts.map(t => { const [rot, cls] = rotuloTema(mid, t);
+    return el("a", { class: "trow", href: "#t-" + mid + "-" + t.id },
+      el("span", { class: "num" }, t.n),
+      el("span", { class: "tbody" }, el("span", { class: "tt" }, t.curto || t.nome), t.sub ? el("span", { class: "ts" }, t.sub) : null, el("span", { class: "badge" + (cls ? " " + cls : "") }, rot)),
+      el("span", { class: "trow-go", "aria-hidden": "true", html: IC.seta })); });
+  return el("div", { class: "inner", "data-m": mid },
+    el("header", { class: "mhead uhead" },
+      el("a", { class: "pill backpill", href: "#m-" + mid }, "← " + m.nome),
+      el("span", { class: "kicker" }, T("Unidade ", "Unidad ") + (ui + 1) + T(" de ", " de ") + m.unidades.length),
+      el("h1", null, u.nome),
+      el("p", { class: "mstat" }, (u.fonte ? u.fonte + " · " : "") + estudados + T(" de ", " de ") + tot + T(" temas estudados", " temas estudiados")),
+      el("div", { class: "mprogress" }, el("div", { class: "track" }, el("i", { style: "width:" + pct + "%" })))),
+    u.nota ? el("p", { class: "note", style: "margin-top:12px" }, u.nota) : null,
+    el("section", { class: "sec", style: "padding-top:20px" },
+      el("div", { class: "sec-h" }, el("h2", null, T("Temas", "Temas")), el("span", { class: "sm muted" }, ts.length + T(" temas", " temas"))),
+      el("div", { class: "tlist" }, rows)),
+    pend ? el("details", { class: "mini-sec" }, el("summary", null, T("A estudar", "Por estudiar"), el("small", null, "(" + pend + ")")),
+      el("div", { class: "in tlist" }, u.pendentes.map(p => el("div", { class: "trow pend" }, el("span", { class: "tt" }, p), el("span", { class: "badge todo" }, T("A estudar", "Por estudiar")))))) : null,
+    u.mapa ? el("details", { class: "mini-sec" }, el("summary", null, T("Mapa mental da unidade", "Mapa mental de la unidad")), el("div", { class: "in" }, mapa(u.mapa))) : null,
+    el("nav", { class: "unav", "aria-label": T("Outras unidades", "Otras unidades") },
+      ui > 0 ? el("a", { class: "btn", href: "#m-" + mid + "-" + (ui - 1) }, "← " + (m.unidades[ui - 1].curto || m.unidades[ui - 1].nome)) : el("span"),
+      ui < m.unidades.length - 1 ? el("a", { class: "btn", href: "#m-" + mid + "-" + (ui + 1) }, (m.unidades[ui + 1].curto || m.unidades[ui + 1].nome) + " →") : el("span")));
 }
 /* quiz: ordem das alternativas embaralhada de forma estável por pergunta (a resposta salva continua sendo o índice original) */
 function embaralhaFixo(n, chave) { let h = 2166136261; for (const ch of chave) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
@@ -877,6 +1372,8 @@ function vTema(mid, tid, abaIni) {
   const m = M[mid], t = tema(mid, tid); if (!t) return vMateria(mid);
   if (PUBLICO && !(S.vistos || {})[mid + ":" + tid]) { (S.vistos = S.vistos || {})[mid + ":" + tid] = hoje(); save(); }
   const all = temas(m), ix = all.indexOf(t), r = proxRev(mid, t), key = mid + ":" + tid, base = mid + "/" + tid;
+  let un = null, uidx = -1; m.unidades.forEach((u, i) => { if (u.temas.includes(t)) { un = u; uidx = i; } });
+  registrarRecente(mid, tid);
   const cards = m.cartoes.map((c, i) => [c, i]).filter(x => x[0][0] === tid);
   const memo = () => el("section", { class: "card memo" }, el("span", { class: "ct" }, T("Esquema para memorizar", "Esquema para memorizar")),
     t.memo.map(line => el("div", { class: "chain" }, line.map(x => x === ">" ? el("span", { class: "ar" }, "→") : x[0] === "+" ? el("span", { class: "p" }, x) : x[0] === "–" ? el("span", { class: "m" }, x) : x[0] === "#" ? el("span", { class: "lb" }, x.slice(1)) : el("span", null, x)))));
@@ -899,7 +1396,7 @@ function vTema(mid, tid, abaIni) {
       el("section", { class: "card rail" }, el("span", { class: "ct" }, T("Mini-quiz", "Mini-quiz")), quiz)); };
   const lista = [
     { id: "resumo", rot: T("Resumo", "Resumen"), montar: () => el("div", { class: "pgrid" },
-      el("section", { class: "card" }, el("span", { class: "ct" }, T("Resumo", "Resumen")), el("p", { class: "key" }, t.chave),
+      el("section", { class: "card resumo-card" }, el("span", { class: "ct" }, T("Resumo", "Resumen")), el("p", { class: "key" }, t.chave),
         t.resumo.map(b => [b[0] ? el("h3", null, b[0]) : null, el("ul", null, b[1].map(x => el("li", null, x)))])),
       el("div", { class: "col" }, t.figuras.map(f => { const n = m.figuras[f](); const v = fb(base + "/fig-" + f, T("Esta figura ajudou?", "¿Esta figura ayudó?")); if (v) n.append(v); return n; }), memo(),
         el("section", { class: "card" }, el("span", { class: "ct" }, T("Erro comum", "Error común")), el("p", { class: "mistake" }, t.erro)),
@@ -911,15 +1408,20 @@ function vTema(mid, tid, abaIni) {
       el("div", { class: "minis" }, cards.map(x => { const b = el("button", { class: "mini", onclick: () => b.classList.toggle("flip") },
         el("span", { class: "in" }, el("span", { class: "f" }, el("small", null, cs(mid, x[1]).flag ? el("span", { class: "flag" }, "(!)") : T("Pergunta", "Pregunta")), x[0][2]), el("span", { class: "bk" }, x[0][3]))); return b; })),
       el("div", { class: "row" }, el("button", { class: "btn solid", onclick: () => iniciar(mid + ":" + tid) }, T("Treinar estes cartões", "Practicar estas tarjetas")))] } : null ];
+  const irm = un ? un.temas : all, jx = irm.indexOf(t);
   return el("div", { class: "inner", "data-m": mid },
-    el("header", { class: "thead" }, el("a", { class: "pill", href: "#m-" + mid, style: "align-self:flex-start" }, "← " + m.nome),
-      el("span", { class: "num" }, t.n + " · " + T("estudado em ", "estudiado el ") + fmt(dataEstudo(mid, t)) + " · " + (r ? T("próxima revisão ", "próximo repaso ") + fmt(r.data) : T("consolidado", "consolidado"))),
+    el("header", { class: "thead" },
+      el("a", { class: "pill backpill", href: un ? "#m-" + mid + "-" + uidx : "#m-" + mid }, "← " + (un ? (un.curto || un.nome) : m.nome)),
+      el("div", { class: "thead-top" },
+        el("span", { class: "num" }, t.n + " · " + T("estudado em ", "estudiado el ") + fmt(dataEstudo(mid, t)) + " · " + (r ? T("próxima revisão ", "próximo repaso ") + fmt(r.data) : T("consolidado", "consolidado"))),
+        botaoFavTema(mid, tid)),
       el("h1", null, t.nome), t.aviso ? el("p", { class: "note" }, t.aviso) : null),
     abas("tema", lista, abaIni || "resumo", id => marcaAba("t-" + mid + "-" + tid, id)),
     el("section", { class: "tfb" }, fb(base, T("Este tema, no geral:", "Este tema, en general:"))),
     el("div", { class: "tfoot" },
-      ix > 0 ? el("a", { class: "btn", href: "#t-" + mid + "-" + all[ix - 1].id }, "← " + (all[ix - 1].curto || all[ix - 1].nome)) : el("span"),
-      ix < all.length - 1 ? el("a", { class: "btn", href: "#t-" + mid + "-" + all[ix + 1].id }, (all[ix + 1].curto || all[ix + 1].nome) + " →") : el("span")));
+      jx > 0 ? el("a", { class: "btn", href: "#t-" + mid + "-" + irm[jx - 1].id }, "← " + (irm[jx - 1].curto || irm[jx - 1].nome)) : el("span"),
+      un ? el("a", { class: "btn ghost", href: "#m-" + mid + "-" + uidx }, T("Voltar à unidade", "Volver a la unidad")) : null,
+      jx < irm.length - 1 ? el("a", { class: "btn", href: "#t-" + mid + "-" + irm[jx + 1].id }, (irm[jx + 1].curto || irm[jx + 1].nome) + " →") : el("span")));
 }
 /* cartões: os (!) vêm primeiro; quem erra volta no fim da rodada */
 let deck = null;
@@ -957,20 +1459,166 @@ function vCartoes() {
     el("div", { class: "chips", role: "group", "aria-label": T("Quais cartões", "Qué tarjetas") }, modos.map(x => el("button", { class: "chip", "aria-pressed": String(deck.modo === x[0]), onclick: () => iniciar(x[0]) }, x[1]))),
     body, el("p", { class: "sm muted" }, T("Quem você erra volta no fim da rodada e ganha (!). O (!) sai depois de dois acertos seguidos.", "Las que fallas vuelven al final de la ronda y ganan (!). El (!) sale después de dos aciertos seguidos.")));
 }
+/* ===== busca de temas ===== */
+const normBusca = s => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function indiceBusca() {
+  if (CACHE_BUSCA) return CACHE_BUSCA;
+  const out = [];
+  CATALOGO.forEach(c => {
+    const m = M[c.id], midNome = nomeM(c);
+    (c.paginas || []).forEach(p => {
+      const nome = T(...p.t), sub = p.s ? T(...p.s) : "";
+      out.push({ tipo: "pagina", mid: c.id, midNome, nome, sub, href: p.a, hay: normBusca([nome, sub, midNome].join(" ")), tituloHay: normBusca(nome) });
+    });
+    if (!m) return;
+    m.unidades.forEach(u => {
+      const unome = u.curto || u.nome;
+      u.temas.forEach(t => {
+        const item = { tipo: "tema", mid: c.id, tid: t.id, midNome, unome, t };
+        item.hay = normBusca([t.nome, t.curto, t.sub, u.nome, u.curto, c.nome[0], c.nome[1], (t.termos || []).flat().join(" ")].join(" "));
+        item.tituloHay = normBusca([t.nome, t.curto].join(" "));
+        out.push(item);
+      });
+    });
+  });
+  CACHE_BUSCA = out; return out;
+}
+function buscarTemas(q) {
+  const toks = normBusca(q).trim().split(/\s+/).filter(Boolean); if (!toks.length) return [];
+  const res = [];
+  indiceBusca().forEach(x => {
+    if (!toks.every(t => x.hay.includes(t))) return;
+    const score = toks.reduce((s, t) => s + (x.tituloHay.includes(t) ? 3 : 0) + (x.tipo === "tema" ? 1 : 0), 0);
+    res.push({ x, score });
+  });
+  res.sort((a, b) => b.score - a.score || a.x.midNome.localeCompare(b.x.midNome) || String(a.x.unome || "").localeCompare(String(b.x.unome || "")));
+  return res.slice(0, 50).map(r => r.x);
+}
+function resultadosBusca(q) {
+  const res = buscarTemas(q), wrap = el("div");
+  if (!res.length) {
+    wrap.append(el("div", { class: "vazio" }, el("b", null, T("Nenhum tema encontrado", "Ningún tema encontrado")),
+      el("p", { class: "muted sm" }, T("Tente outro nome, uma unidade (ex.: “Endócrino”) ou um termo em espanhol.", "Probá otro nombre, una unidad (ej.: “Endócrino”) o un término en español."))));
+    return wrap;
+  }
+  const nT = res.filter(x => x.tipo === "tema").length, nP = res.filter(x => x.tipo === "pagina").length;
+  wrap.append(el("p", { class: "res-conta muted sm", "aria-live": "polite" },
+    T("Resultados para ", "Resultados para ") + "“" + q.trim() + "” · " + nT + T(nT === 1 ? " tema" : " temas", nT === 1 ? " tema" : " temas") + (nP ? " · " + nP + T(nP === 1 ? " página" : " páginas", nP === 1 ? " página" : " páginas") : "")));
+  const grupos = new Map();
+  res.forEach(x => {
+    if (!grupos.has(x.mid)) grupos.set(x.mid, { nome: x.midNome, un: new Map() });
+    const g = grupos.get(x.mid), k = x.tipo === "tema" ? x.unome : T("Atlas completos", "Atlas completos");
+    if (!g.un.has(k)) g.un.set(k, []); g.un.get(k).push(x);
+  });
+  grupos.forEach((g, mid) => {
+    const sec = el("section", { class: "res-grupo", "data-m": mid });
+    sec.append(el("h2", { class: "res-mat" }, g.nome));
+    g.un.forEach((itens, unome) => {
+      const fila = el("div", { class: "res-itens" });
+      itens.forEach(x => {
+        if (x.tipo === "tema") {
+          const fav = !!(S.topicFav || {})[x.mid + ":" + x.tid];
+          fila.append(el("a", { class: "res-item", href: "#t-" + x.mid + "-" + x.tid },
+            el("span", { class: "res-item-t" }, el("span", { class: "res-n" }, x.t.n), el("span", { html: realce(x.t.nome, q) }), fav ? el("span", { class: "res-fav", "aria-label": T("Favorito", "Favorito") }, "★") : null),
+            x.t.sub ? el("span", { class: "res-item-s", html: realce(x.t.sub, q) }) : null));
+        } else {
+          fila.append(el("a", { class: "res-item", href: x.href, target: "_blank", rel: "noopener" },
+            el("span", { class: "res-item-t", html: realce(x.nome, q) + " ↗" }),
+            x.sub ? el("span", { class: "res-item-s", html: realce(x.sub, q) }) : null));
+        }
+      });
+      sec.append(el("div", { class: "res-un" }, el("p", { class: "res-un-nome" }, unome), fila));
+    });
+    wrap.append(sec);
+  });
+  return wrap;
+}
+function buscaInicio() {
+  const wrap = el("div", { class: "busca-start" }), rec = listaRecentes(), favs = listaFavoritos();
+  if (rec.length || favs.length) {
+    wrap.append(el("div", { class: "quick-cols" },
+      rec.length ? el("div", { class: "quick-col" }, el("span", { class: "lb" }, T("Recentes", "Recientes")), el("div", { class: "qlist" }, rec.slice(0, 8).map(itemTema))) : null,
+      favs.length ? el("div", { class: "quick-col" }, el("span", { class: "lb" }, T("Favoritos", "Favoritos")), el("div", { class: "qlist" }, favs.slice(0, 8).map(itemTema))) : null));
+  } else {
+    wrap.append(el("div", { class: "vazio" }, el("b", null, T("Comece pelo nome de um tema", "Empezá por el nombre de un tema")),
+      el("p", { class: "muted sm" }, T("A busca olha títulos, subtítulos, unidades e termos dos temas. Os temas abertos recentemente e os favoritos aparecem aqui.", "La búsqueda mira títulos, subtítulos, unidades y términos de los temas. Los temas abiertos recientemente y los favoritos aparecen acá."))));
+  }
+  const comConteudo = CATALOGO.filter(c => M[c.id]);
+  if (comConteudo.length) wrap.append(el("div", null,
+    el("p", { class: "res-mat", style: "margin-bottom:8px" }, T("Matérias com conteúdo", "Materias con contenido")),
+    el("div", { class: "busca-atalhos" }, comConteudo.map(c => el("a", { class: "pill", href: "#m-" + c.id }, nomeM(c))))));
+  return wrap;
+}
+function vBuscar() {
+  const res = el("div", { class: "busca-res", id: "buscaRes" });
+  const clear = el("button", { class: "busca-clear", type: "button", "aria-label": T("Limpar busca", "Limpiar búsqueda"), hidden: !buscaQ, onclick: () => { buscaQ = ""; inp.value = ""; clear.hidden = true; inp.focus(); pintar(); } }, "×");
+  const inp = el("input", { id: "buscaIn", type: "search", class: "busca-in", placeholder: T("Buscar tema, unidade ou termo", "Buscar tema, unidad o término"), value: buscaQ, autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": T("Buscar temas", "Buscar temas"), "aria-controls": "buscaRes",
+    oninput: e => { buscaQ = e.target.value; clear.hidden = !buscaQ; pintar(); } });
+  function pintar() { res.replaceChildren(buscaQ.trim() ? resultadosBusca(buscaQ) : buscaInicio()); }
+  pintar();
+  if (window.matchMedia && matchMedia("(min-width: 761px)").matches) queueMicrotask(() => { const i = document.getElementById("buscaIn"); if (i) { i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) {} } });
+  return el("div", { class: "inner busca" },
+    el("header", { class: "mhead" },
+      el("span", { class: "kicker" }, T("Explorar", "Explorar")),
+      el("h1", null, T("Buscar temas", "Buscar temas")),
+      el("p", { class: "muted" }, T("Encontre um tema pelo nome, pela unidade ou por um termo.", "Encontrá un tema por nombre, unidad o término."))),
+    el("div", { class: "busca-box" }, el("span", { class: "busca-ico", "aria-hidden": "true", html: IC.busca }), inp, clear),
+    res);
+}
+
+/* ===== trilha e navegação ===== */
+function setTrilha(itens) {
+  const wrap = document.getElementById("crumbwrap"), nav = document.getElementById("crumb"); if (!wrap || !nav) return;
+  nav.replaceChildren();
+  if (!itens || !itens.length) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  itens.forEach((it, i) => {
+    if (i) nav.append(el("span", { class: "crumb-sep", "aria-hidden": "true" }, "›"));
+    if (i === itens.length - 1) nav.append(el("span", { "aria-current": "page" }, it[1]));
+    else nav.append(el("a", { href: it[0] }, it[1]));
+  });
+}
+function setNav(ativo) {
+  const rot = { inicio: T("Início", "Inicio"), materias: T("Matérias", "Materias"), buscar: T("Buscar", "Buscar"), cartoes: T("Cartões", "Tarjetas"), perfil: T("Perfil", "Perfil") };
+  document.querySelectorAll(".topnav a, .bn a").forEach(a => {
+    const k = a.dataset.n, rotulo = rot[k] || "", sp = a.querySelector(".nav-txt, .bn-txt");
+    if (sp) sp.textContent = rotulo;
+    if (k === ativo) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const bus = document.getElementById("topBusca"); if (bus) bus.setAttribute("aria-label", T("Buscar temas", "Buscar temas"));
+  const cr = document.getElementById("crumb"); if (cr) cr.setAttribute("aria-label", T("Trilha de navegação", "Ruta de navegación"));
+  const bn = document.querySelector(".bn"); if (bn) bn.setAttribute("aria-label", T("Seções", "Secciones"));
+}
 function render() {
-  const h = location.hash.slice(1), p = h.split("-"); let v, nav = "inicio";
-  if (PUBLICO && (!S.aceite || verPriv)) v = vPriv();
-  else if (p[0] === "m" && (M[p[1]] || CATALOGO.some(x => x.id === p[1]))) { v = vMateria(p[1], p[2]); nav = "m"; } else if (p[0] === "t" && tema(p[1], p[2])) { v = vTema(p[1], p[2], p[3]); nav = "m"; }
-  else if (h === "cartoes") { v = vCartoes(); nav = "cartoes"; } else if (h === "agenda") v = vAgenda(); else if (h === "perfil") { v = vPerfil(); nav = "perfil"; } else v = vInicio();
-  view.replaceChildren(v); document.documentElement.style.setProperty("--barh", barh() + "px");
+  aplicarTema();
+  const h = location.hash.slice(1), p = h.split("-"); let v, nav = "inicio", trilha = [];
+  const casa = () => ["#inicio", T("Início", "Inicio")];
+  if (PUBLICO && (!S.aceite || verPriv)) { v = vPriv(); nav = ""; }
+  else if (h === "materias") { v = vMaterias(); nav = "materias"; trilha = [casa(), [null, T("Matérias", "Materias")]]; }
+  else if (p[0] === "m" && (M[p[1]] || CATALOGO.some(x => x.id === p[1]))) {
+    const c = CATALOGO.find(x => x.id === p[1]), m = M[p[1]];
+    const ui = m && p[2] != null && /^\d+$/.test(p[2]) && m.unidades[+p[2]] ? +p[2] : null;
+    nav = "materias";
+    if (ui != null) { const u = m.unidades[ui]; v = vUnidade(p[1], ui); trilha = [casa(), ["#m-" + p[1], nomeM(c)], [null, u.curto || u.nome]]; }
+    else { v = vMateria(p[1]); trilha = [casa(), [null, nomeM(c)]]; }
+  } else if (p[0] === "t" && tema(p[1], p[2])) {
+    const c = CATALOGO.find(x => x.id === p[1]), m = M[p[1]], t = tema(p[1], p[2]);
+    let un = null, uidx = -1; m.unidades.forEach((u, i) => { if (u.temas.includes(t)) { un = u; uidx = i; } });
+    v = vTema(p[1], p[2], p[3]); nav = "materias";
+    trilha = [casa(), ["#m-" + p[1], nomeM(c)]];
+    if (un) trilha.push(["#m-" + p[1] + "-" + uidx, un.curto || un.nome]);
+    trilha.push([null, t.curto || t.nome]);
+  } else if (h === "buscar") { v = vBuscar(); nav = "buscar"; trilha = [casa(), [null, T("Buscar", "Buscar")]]; }
+  else if (h === "cartoes") { v = vCartoes(); nav = "cartoes"; trilha = [casa(), [null, T("Cartões", "Tarjetas")]]; }
+  else if (h === "agenda") { v = vAgenda(); trilha = [casa(), [null, T("Agenda", "Agenda")]]; }
+  else if (h === "perfil") { v = vPerfil(); nav = "perfil"; trilha = [casa(), [null, T("Perfil", "Perfil")]]; }
+  else v = vInicio();
+  view.replaceChildren(v);
   document.documentElement.lang = S.lang === "es" ? "es" : "pt-BR";
-  document.getElementById("navI").textContent = document.getElementById("bnI").textContent = T("Início", "Inicio");
-  document.getElementById("navC").textContent = document.getElementById("bnC").textContent = T("Cartões", "Tarjetas");
-  document.getElementById("navP").textContent = document.getElementById("bnP").textContent = T("Perfil", "Perfil");
-  const bm = document.getElementById("bnM"); bm.textContent = T("Matéria", "Materia"); if (nav === "m") bm.setAttribute("href", "#m-" + p[1]);
+  setTrilha(trilha); setNav(nav);
+  document.documentElement.style.setProperty("--barh", barh() + "px");
   document.getElementById("foot").textContent = PUBLICO ? T("Resumos de estudo feitos por alunos, com base no Costanzo e em guias de estudo. Não substituem o livro nem as aulas: confira sempre com o material oficial. Sem entrar com Google, o progresso fica só neste aparelho.", "Resúmenes de estudio hechos por alumnos, basados en el Costanzo y en guías de estudio. No reemplazan el libro ni las clases: confirma siempre con el material oficial. Sin entrar con Google, el progreso queda solo en este dispositivo.") : T("Modelo simplificado para estudo, feito a partir das suas anotações. Confira sempre com o livro adotado ou com o professor.", "Modelo simplificado para estudiar, hecho a partir de tus apuntes. Confirma siempre con el libro adoptado o con el profesor.");
   if (PUBLICO) document.getElementById("foot").append(" ", el("button", { class: "linkb", onclick: () => { verPriv = true; render(); scrollTo(0, 0); } }, T("Privacidade e dados", "Privacidad y datos")));
-  document.querySelectorAll(".bn a").forEach(a => { if (a.dataset.n === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.querySelectorAll(".lang").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === S.lang)));
   presenca();
 }
@@ -1165,9 +1813,9 @@ function sumario(c, m, fecha) {
   return fecha ? corpo : el("section", { class: "card sum" }, el("span", { class: "ct" }, T("Sobre a matéria", "Sobre la materia")), corpo);
 }
 const fmtD = s => s ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : "";
-function vMateriaVazia(c) { return el("div", { class: "inner", "data-m": c.id }, el("header", { class: "mhead" }, el("a", { class: "pill", href: "#inicio", style: "align-self:flex-start" }, "← " + T("Início", "Inicio")),
+function vMateriaVazia(c) { return el("div", { class: "inner", "data-m": c.id }, el("header", { class: "mhead" }, el("a", { class: "pill backpill", href: "#materias" }, "← " + T("Matérias", "Materias")),
     el("span", { class: "kicker" }, provasDe(c).filter(p => new Date(p[1]) > Date.now()).map(p => T(...TIPO[p[0]]).split(" ")[0] + " " + fmt(p[1])).join(" · ")),
-    el("div", { class: "htop" }, el("h1", null, nomeM(c)), el("button", { class: "pill dotsb", "aria-label": T("Opções da matéria", "Opciones de la materia"), onclick: () => menuMateria(c) }, dots()))), sumario(c, null)); }
+    el("div", { class: "mhead-top" }, el("h1", null, nomeM(c)), el("button", { class: "pill dotsb", "aria-label": T("Opções da matéria", "Opciones de la materia"), onclick: () => menuMateria(c) }, dots()))), sumario(c, null)); }
 
 /* ===== menu ⋮ de cada matéria ===== */
 const SIT = { cursando: ["Estou cursando", "La estoy cursando"], outro_ano: ["Vou cursar em outro ano", "La voy a cursar otro año"], nao_sei: ["Ainda não sei", "Todavía no sé", "Fica em “Extra” até você decidir", "Queda en “Extra” hasta que decidas"], aprovada: ["Já fui aprovada(o)", "Ya la aprobé", "O conteúdo continua aqui; as revisões e os cartões dela saem do seu dia", "El contenido sigue acá; sus repasos y tarjetas salen de tu día"], oculta: ["Não mostrar", "No mostrar"] };
@@ -1335,7 +1983,14 @@ function vPerfil() {
     if (CAP.nuvem && logado) { try { if (fOk.checked) { await CAP.nuvem.perfil(resumoPerfil()); msg = T("Perfil salvo neste aparelho e na nuvem.", "Perfil guardado en este dispositivo y en la nube."); } else await CAP.nuvem.perfil(null); } catch (e) { msg = T("Salvo neste aparelho. Não consegui enviar para a nuvem agora.", "Guardado en este dispositivo. No pude enviarlo a la nube ahora."); } }
     else if (fOk.checked) msg += " " + T("Para guardar na nuvem, aceite a conexão online e entre com Google.", "Para guardarlo en la nube, aceptá la conexión en línea y entrá con Google.");
     st.textContent = msg; };
+  const opcoesTema = [["sistema", T("Sistema", "Sistema")], ["claro", T("Claro", "Claro")], ["escuro", T("Escuro", "Oscuro")]];
+  const botoesTema = opcoesTema.map(([k, rot]) => el("button", { class: "chip", type: "button", "aria-pressed": String(temaEscolhido() === k),
+    onclick: () => { mudarTema(k); botoesTema.forEach((b, i) => b.setAttribute("aria-pressed", String(opcoesTema[i][0] === temaEscolhido()))); } }, rot));
   return el("div", { class: "inner" }, el("header", { class: "mhead" }, el("h1", null, T("Perfil", "Perfil")), el("p", { class: "muted" }, T("Tudo aqui é opcional e fica neste aparelho. Só sai daqui se você aceitar compartilhar o perfil, lá embaixo.", "Todo acá es optativo y queda en este dispositivo. Solo sale de acá si aceptás compartir el perfil, más abajo."))),
+    el("section", { class: "sec" }, el("h2", null, T("Aparência", "Apariencia")),
+      el("div", { class: "card", style: "gap:10px" },
+        el("div", { class: "seg-tema", role: "group", "aria-label": T("Tema da interface", "Tema de la interfaz") }, botoesTema),
+        el("p", { class: "sm muted" }, T("“Sistema” segue o tema claro ou escuro configurado no aparelho.", "“Sistema” sigue el tema claro u oscuro configurado en el dispositivo.")))),
     el("section", { class: "sec" }, el("h2", null, T("Sua evolução", "Tu evolución")),
       el("div", { class: "stats", style: "grid-template-columns:repeat(auto-fit,minmax(110px,1fr))" }, tile(E.seq, T(E.seq === 1 ? "dia seguido" : "dias seguidos", E.seq === 1 ? "día seguido" : "días seguidos")),
         tile(E.s7[0], T("cartões em 7 dias", "tarjetas en 7 días")), tile(E.s7[0] ? Math.round(E.s7[1] / E.s7[0] * 100) + "%" : "—", T("de acertos", "de aciertos")),
@@ -1519,6 +2174,7 @@ async function ligar() {
   CAP.pronto = true; render(); renderOnline();
 }
 document.getElementById("homeBtn").addEventListener("click", () => { location.hash = "#inicio"; });
+document.getElementById("temaBtn").addEventListener("click", () => { mudarTema(document.documentElement.dataset.theme === "dark" ? "claro" : "escuro"); });
 document.querySelectorAll(".lang").forEach(b => b.addEventListener("click", () => { S.lang = b.dataset.l; save(); carregar(); render(); renderOnline(); }));
 addEventListener("hashchange", () => { avisoTopo = null; render(); scrollTo(0, 0); });
 view.replaceChildren(el("p", { class: "muted", style: "padding:40px 0" }, T("Carregando…", "Cargando…")));
