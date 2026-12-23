@@ -4,9 +4,9 @@
 <title>Atlas de Medicina</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=2027.4">
-<link rel="apple-touch-icon" href="icone-192.png?v=2027.4">
-<link rel="manifest" href="manifest.json?v=2027.4">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=2027.5">
+<link rel="apple-touch-icon" href="icone-192.png?v=2027.5">
+<link rel="manifest" href="manifest.json?v=2027.5">
 <meta name="theme-color" content="#f5f3ee">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
 </head>
@@ -512,12 +512,22 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 #abre { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; background: var(--mar-s); color: var(--mar-t); overflow: hidden; transition: opacity .35s ease }
 #abre.sai { opacity: 0; pointer-events: none }
 #abre .marca { display: flex; align-items: center; gap: 14px }
-#abre .globo { width: 60px; height: 60px; animation: abreGira 1.9s cubic-bezier(.3,.7,.2,1) both }
+#abre .logo { width: 84px; height: 84px; overflow: visible }
+#abre .logo .a1, #abre .logo .a2 { transform-box: view-box; transform-origin: 32px 32px; opacity: 0; animation: abreE 1.1s cubic-bezier(.3,.7,.2,1) both }
+#abre .logo .a2 { animation-name: abreD }
+#abre .logo .cz, #abre .logo .tb { stroke-dasharray: 1; stroke-dashoffset: 1; animation: abreTraco .6s .85s ease-out both }
+#abre .logo .tb { animation-duration: .35s; animation-delay: 1.4s }
+#abre .logo .pt { transform-box: fill-box; transform-origin: center; opacity: 0; animation: abrePop .3s 1.6s cubic-bezier(.2,1.4,.4,1) both }
+#abre .logo .lv { transform-box: view-box; transform-origin: 32px 61px; opacity: 0; animation: abreLivro .55s 1.2s cubic-bezier(.2,.8,.2,1) both }
+@keyframes abreE { 0% { opacity: 0; transform: translateX(-30px) scale(.5) } 35% { opacity: 1; transform: translateX(-20px) scale(.5) } 75% { opacity: 1; transform: translate(-6px, -8px) scale(.42) } 100% { opacity: 0; transform: translate(-7px, -10px) scale(.4) } }
+@keyframes abreD { 0% { opacity: 0; transform: translateX(30px) scale(.5) } 35% { opacity: 1; transform: translateX(20px) scale(.5) } 75% { opacity: 1; transform: translate(6px, -8px) scale(.42) } 100% { opacity: 0; transform: translate(7px, -10px) scale(.4) } }
+@keyframes abreTraco { to { stroke-dashoffset: 0 } }
+@keyframes abrePop { from { opacity: 0; transform: scale(.2) } to { opacity: 1; transform: none } }
+@keyframes abreLivro { from { opacity: 0; transform: scaleX(.15) } to { opacity: 1; transform: none } }
 #abre .w { display: flex; font: 400 52px var(--fs) }
 #abre .w span { opacity: 0; animation: abreLetra .45s cubic-bezier(.2,.8,.2,1) both }
-#abre .w span:nth-child(1) { animation-delay: .9s } #abre .w span:nth-child(2) { animation-delay: 1.02s } #abre .w span:nth-child(3) { animation-delay: 1.14s } #abre .w span:nth-child(4) { animation-delay: 1.26s } #abre .w span:nth-child(5) { animation-delay: 1.38s }
+#abre .w span:nth-child(1) { animation-delay: 1.55s } #abre .w span:nth-child(2) { animation-delay: 1.65s } #abre .w span:nth-child(3) { animation-delay: 1.75s } #abre .w span:nth-child(4) { animation-delay: 1.85s } #abre .w span:nth-child(5) { animation-delay: 1.95s }
 #abre .anel { position: absolute; width: 20px; height: 20px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--mar) 30%, transparent); animation: abreOnda 2.6s .2s ease-out both }
-@keyframes abreGira { from { transform: rotate(-200deg) scale(.2); opacity: 0 } 60% { opacity: 1 } to { transform: none } }
 @keyframes abreLetra { from { opacity: 0; transform: translateX(-12px) } to { opacity: 1; transform: none } }
 @keyframes abreOnda { from { transform: scale(1); opacity: 1 } to { transform: scale(40); opacity: 0 } }
 @media (prefers-reduced-motion: reduce) { #abre { display: none } }
@@ -562,10 +572,10 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
   <marker id="tb-rd" viewBox="0 0 10 14" refX="5" refY="7" markerWidth="7" markerHeight="10" orient="auto"><rect x="3" y="0" width="4" height="14" rx="1" class="s-rd"/></marker>
 </defs></svg>
 
-<div id="abre" aria-hidden="true"><span class="anel"></span><span class="marca"><svg class="globo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="27"/><ellipse cx="32" cy="32" rx="12" ry="27"/><path d="M5 32h54M9 18h46M9 46h46"/></svg><span class="w"><span>A</span><span>t</span><span>l</span><span>a</span><span>s</span></span></span></div>
+<div id="abre" aria-hidden="true"><span class="anel"></span><span class="marca"><svg class="logo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><g class="a1"><path d="M32 52 C14 40 8 30 8 22 C8 14.5 14 9 21 9 C26 9 29.6 12 32 15.5 C34.4 12 38 9 43 9 C50 9 56 14.5 56 22 C56 30 50 40 32 52 Z"/><path d="M12 30 H22 L25.5 22 L30 38 L34 26 L37 30 H52"/></g><g class="a2"><path d="M16 8 V22 C16 31 22 36 28 36 C34 36 40 31 40 22 V8"/><path d="M12 8 H20 M36 8 H44"/><path d="M28 36 V44 C28 51 33 55 39 55 C45 55 49 51 49 45 V41"/><circle cx="49" cy="35" r="6"/><circle fill="currentColor" stroke="none" cx="49" cy="35" r="2"/></g><g class="lv"><path d="M32 40 C26 36 17 35 8 37 V58 C17 56 26 57 32 61 C38 57 47 56 56 58 V37 C47 35 38 36 32 40 Z"/><path d="M32 40 V61"/></g><path class="cz" pathLength="1" d="M20.6 8.4 C18.5 5 14.5 4.5 11 7.5 C7 11 8 17 12.5 21 L25 29.5 L37.5 21 C42 17 43 11 39 7.5 C35.5 4.5 31.5 5 29.4 8.4"/><path class="tb" pathLength="1" d="M25 29.5 C27.5 33.5 36 35 42 32.5 C47 30.5 50 27 51 23.5"/><g class="pt"><circle cx="51.5" cy="18.8" r="4.4"/><circle fill="currentColor" stroke="none" cx="21.4" cy="10.4" r="2.2"/><circle fill="currentColor" stroke="none" cx="28.6" cy="10.4" r="2.2"/></g></svg><span class="w"><span>A</span><span>t</span><span>l</span><span>a</span><span>s</span></span></span></div>
 <div id="app">
   <div class="bar gut"><div class="inner">
-    <button class="voltar" id="voltarBtn" type="button" hidden></button><button class="brand" id="homeBtn" aria-label="Atlas · Medicina UCES"><svg class="glb" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="27"/><ellipse cx="32" cy="32" rx="12" ry="27"/><path d="M5 32h54M9 18h46M9 46h46"/></svg><span class="bt"><span class="bn1">Atlas</span><small>Medicina · UCES</small></span></button>
+    <button class="voltar" id="voltarBtn" type="button" hidden></button><button class="brand" id="homeBtn" aria-label="Atlas · Medicina UCES"><svg class="glb" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 40 C26 36 17 35 8 37 V58 C17 56 26 57 32 61 C38 57 47 56 56 58 V37 C47 35 38 36 32 40 Z"/><path d="M32 40 V61"/><path d="M20.6 8.4 C18.5 5 14.5 4.5 11 7.5 C7 11 8 17 12.5 21 L25 29.5 L37.5 21 C42 17 43 11 39 7.5 C35.5 4.5 31.5 5 29.4 8.4"/><path d="M25 29.5 C27.5 33.5 36 35 42 32.5 C47 30.5 50 27 51 23.5"/><circle cx="51.5" cy="18.8" r="4.4"/><circle fill="currentColor" stroke="none" cx="21.4" cy="10.4" r="2.85"/><circle fill="currentColor" stroke="none" cx="28.6" cy="10.4" r="2.85"/></g></svg><span class="bt"><span class="bn1">Atlas</span><small>Medicina · UCES</small></span></button>
     <div class="sp"></div>
     <a class="pill" href="#inicio" id="navI" data-n="inicio"></a><a class="pill" href="#explorar" id="navE" data-n="explorar"></a><a class="pill" href="#cartoes" id="navC" data-n="cartoes"></a><a class="pill" href="#perfil" id="navP" data-n="perfil"></a>
     <a class="av2" id="avBtn" href="#perfil" data-n="perfil"></a><button class="tbtn" id="temaBtn" type="button"></button>
@@ -1836,7 +1846,7 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
   pinta(); return box; }
 /* abertura: uma vez por sessão, some sozinha ou com um toque */
 (function () { const a = document.getElementById("abre"); if (!a) return; /* completa só na primeira abertura do dia (cerca de 3 s); um toque pula */
-  let ja = false; try { const d = new Date().toDateString(); ja = localStorage.getItem("atlas-abriu") === d; localStorage.setItem("atlas-abriu", d); } catch (e) {}
+  let ja = false; try { const d = new Date().toDateString(); ja = localStorage.getItem("atlas-abriu") === d; localStorage.setItem("atlas-abriu", d); } catch (e) {} if (/[?&]abertura\b/.test(location.search)) ja = false;
   const sai = () => { a.classList.add("sai"); setTimeout(() => a.remove(), 400); };
   if (ja || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { a.remove(); return; } a.addEventListener("click", sai); setTimeout(sai, 3000); })();
 /* computador: carrossel ganha setas (só com mouse; no toque o dedo rola) */
@@ -1872,7 +1882,7 @@ function render() {
   const novidades = () => abrirFolha(fecha => folha(T("Novidades da versão ", "Novedades de la versión ") + VERSAO, [], [el("ul", { style: "margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px" }, NOVIDADES.map(n => el("li", null, T(n[0], n[1]))))],
     [el("button", { class: "btn solid", onclick: fecha }, T("Fechar", "Cerrar"))]));
   document.getElementById("foot").replaceChildren(el("div", { class: "rod" },
-    el("span", { class: "marca", html: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="27"/><ellipse cx="32" cy="32" rx="12" ry="27"/><path d="M5 32h54M9 18h46M9 46h46"/></svg>Atlas · Medicina UCES' }),
+    el("span", { class: "marca", html: '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 40 C26 36 17 35 8 37 V58 C17 56 26 57 32 61 C38 57 47 56 56 58 V37 C47 35 38 36 32 40 Z"/><path d="M32 40 V61"/><path d="M20.6 8.4 C18.5 5 14.5 4.5 11 7.5 C7 11 8 17 12.5 21 L25 29.5 L37.5 21 C42 17 43 11 39 7.5 C35.5 4.5 31.5 5 29.4 8.4"/><path d="M25 29.5 C27.5 33.5 36 35 42 32.5 C47 30.5 50 27 51 23.5"/><circle cx="51.5" cy="18.8" r="4.4"/><circle fill="currentColor" stroke="none" cx="21.4" cy="10.4" r="2.85"/><circle fill="currentColor" stroke="none" cx="28.6" cy="10.4" r="2.85"/></g></svg>Atlas · Medicina UCES' }),
     el("p", null, T("Projeto independente de estudantes, sem vínculo oficial com a UCES. Material de estudo: confira sempre com o livro, as aulas e o material oficial.", "Proyecto independiente de estudiantes, sin vínculo oficial con la UCES. Material de estudio: confirmá siempre con el libro, las clases y el material oficial.")),
     el("div", { class: "lks" }, el("button", { class: "linkb", onclick: sobre }, T("Aviso e privacidade", "Aviso y privacidad")),
       el("a", { href: "https://github.com/pdroarraes-creator/uces-medicina#readme", target: "_blank", rel: "noopener" }, T("Como o Atlas é feito", "Cómo se hace el Atlas")),
