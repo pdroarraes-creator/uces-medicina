@@ -540,7 +540,7 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
     <a class="av2" id="avBtn" href="#perfil" data-n="perfil"></a><button class="tbtn" id="temaBtn" type="button"></button>
     <div class="langs" role="group" aria-label="Idioma / Idioma"><button class="lang" data-l="pt">PT</button><button class="lang" data-l="es">ES</button></div>
   </div></div>
-  <div class="gut"><div class="inner online" id="online" hidden></div></div>
+  <div class="gut" id="onlineWrap"><div class="inner online" id="online" hidden></div></div>
   <main id="view" class="gut"></main>
   <footer class="gut" id="foot"></footer>
   <nav class="bn" aria-label="Seções"><a href="#inicio" data-n="inicio"><span id="bnI"></span></a><a href="#explorar" data-n="explorar"><span id="bnE"></span></a><a href="#ia" data-n="ia"><span id="bnX"></span></a><a href="#cartoes" data-n="cartoes"><span id="bnC"></span></a><a href="#agenda" data-n="agenda"><span id="bnA"></span></a></nav>
@@ -1610,6 +1610,7 @@ function render() {
   { const av = document.getElementById("avBtn"), ini = ((S.perfil || {}).nome || (CAP.conta && !CAP.conta.anon && CAP.conta.nome) || "").trim().charAt(0).toUpperCase();
     if (av) { av.setAttribute("aria-label", T("Você: perfil, números e medalhas", "Vos: perfil, números y medallas")); if (ini) av.textContent = ini; else av.innerHTML = svgNav(NAVI.perfil); } }
   aplicaTema(); cabecalho(h);
+  { const ow = document.getElementById("onlineWrap"); if (ow) ow.hidden = h !== "perfil"; } /* quantas pessoas estão usando: só no Você */
   document.querySelectorAll(".bn a").forEach(a => { if (!a.querySelector("svg")) a.insertAdjacentHTML("afterbegin", svgNav(NAVI[a.dataset.n])); });
   const avisoTxt = PUBLICO ? T("Resumos de estudo feitos por alunos, com base no Costanzo e em guias de estudo. Não substituem o livro nem as aulas: confira sempre com o material oficial. Sem entrar com Google, o progresso fica só neste aparelho.", "Resúmenes de estudio hechos por alumnos, basados en el Costanzo y en guías de estudio. No reemplazan el libro ni las clases: confirma siempre con el material oficial. Sin entrar con Google, el progreso queda solo en este dispositivo.") : T("Modelo simplificado para estudo, feito a partir das suas anotações. Confira sempre com o livro adotado ou com o professor.", "Modelo simplificado para estudiar, hecho a partir de tus apuntes. Confirma siempre con el libro adoptado o con el profesor.");
   document.getElementById("foot").replaceChildren(el("button", { class: "linkb", style: "min-height:44px", onclick: () => abrirFolha(fecha => folha(T("Sobre o Atlas", "Sobre el Atlas"), [], [el("p", null, avisoTxt)],
