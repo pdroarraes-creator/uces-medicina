@@ -1595,19 +1595,42 @@ function temasParaIA(q) { const ws = [...new Set(tokIA(q))]; if (!ws.length) ret
   r.sort((a, b) => b.s - a.s); const top = r.slice(0, 4); top.slice(0, 2).forEach(x => ligados(x.mid, x.t.id).forEach(y => { if (top.length < 5 && !top.some(z => z.mid === y.mid && z.t.id === y.t.id)) top.push({ mid: y.mid, t: y.t, s: 0 }); }));
   return top; }
 const chipTema = (mid, t) => el("a", { href: "#t-" + mid + "-" + t.id }, M[mid].nome + " · " + (t.curto || t.nome));
-async function perguntarIA(q, pinta) { const cod = (() => { try { return localStorage.getItem("atlas-ia-codigo") || ""; } catch (e) { return ""; } })(), achados = temasParaIA(q);
-  if (!achados.length) { iaRes = { encontrou: false, resposta: T("Não achei esse assunto no conteúdo do Atlas. Tente outras palavras ou procure em Explorar.", "No encontré ese tema en el contenido del Atlas. Probá con otras palabras o buscá en Explorar."), temas: [] }; pinta(); return; }
+async function perguntarIA(q, pinta) { const achados = temasParaIA(q);
   iaCarregando = true; iaRes = null; pinta();
-  try { const r = await fetch(IA_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ codigo: cod, pergunta: q, temas: achados.map(x => ({ id: x.mid + ":" + x.t.id, titulo: x.t.nome, materia: M[x.mid].nome, texto: textoTema(x.mid, x.t) })) }) });
+  try { const r = await fetch(IA_URL + "/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pergunta: q, hoje: hoje(),
+      materias: CATALOGO.filter(c => !oculta(c)).map(c => ({ id: c.id, nome: nomeM(c) })),
+      temas: achados.map(x => ({ id: x.mid + ":" + x.t.id, titulo: x.t.nome, materia: M[x.mid].nome, texto: textoTema(x.mid, x.t) })) }) });
     const j = await r.json().catch(() => ({}));
-    if (r.status === 401) { try { localStorage.removeItem("atlas-ia-codigo"); } catch (e) {} iaRes = { erro: T("O código de acesso não confere. Digite de novo.", "El código de acceso no coincide. Escribilo de nuevo.") }; }
-    else if (r.status === 429) iaRes = { erro: T("Muitas perguntas seguidas. Espere uns minutos e tente de novo.", "Muchas preguntas seguidas. Esperá unos minutos y probá de nuevo.") };
+    if (r.status === 429) iaRes = { erro: j.erro === "limite_dia" ? T("O limite de perguntas de hoje acabou. Amanhã volta.", "Se terminó el límite de preguntas de hoy. Mañana vuelve.") : T("Muitas perguntas seguidas. Espere uns minutos e tente de novo.", "Muchas preguntas seguidas. Esperá unos minutos y probá de nuevo.") };
     else if (!r.ok) iaRes = { erro: T("Não deu para responder agora. Tente de novo mais tarde.", "No se pudo responder ahora. Probá de nuevo más tarde.") };
-    else iaRes = { encontrou: !!j.encontrou, resposta: j.resposta || "", temas: (j.temas || []).map(k => k.split(":")).filter(x => M[x[0]] && tema(x[0], x[1])), achados };
+    else iaRes = { encontrou: !!j.encontrou, resposta: j.resposta || "", temas: (j.temas || []).map(k => k.split(":")).filter(x => M[x[0]] && tema(x[0], x[1])), acao: acaoIA(j.acao), feita: false };
   } catch (e) { iaRes = { erro: T("Sem conexão. Tente de novo quando a internet voltar.", "Sin conexión. Probá de nuevo cuando vuelva internet.") }; }
   iaCarregando = false; pinta(); }
+/* a ação que a IA sugere é conferida aqui de novo e só é gravada depois do toque da Raquel; tudo fica nos dados dela */
+function acaoIA(a) { if (!a || !a.tipo || a.tipo === "nenhuma") return null; const c = a.materia ? CATALOGO.find(x => x.id === a.materia) : null;
+  if (a.tipo === "indicadores") return { tipo: "indicadores" };
+  if (a.tipo === "abrir_materia") return c ? { tipo: "abrir_materia", c } : null;
+  if (a.tipo === "compromisso" && /^\d{4}-\d{2}-\d{2}$/.test(a.data || "") && !isNaN(new Date(a.data + "T12:00:00"))) return { tipo: "compromisso", c, data: a.data, hora: /^\d{2}:\d{2}$/.test(a.hora || "") ? a.hora : "", titulo: String(a.titulo || "").slice(0, 60), tc: TIPOS[a.tipo_compromisso] ? a.tipo_compromisso : "outro" };
+  if (a.tipo === "nota_prova" && c && isFinite(+a.valor) && +a.valor >= 0 && +a.valor <= 10) return { tipo: "nota_prova", c, v: Math.round(+a.valor * 10) / 10, tn: TIPOS_NOTA[a.tipo_nota] ? a.tipo_nota : "outro", data: /^\d{4}-\d{2}-\d{2}$/.test(a.data || "") ? a.data : "" };
+  return null; }
+function cartaoAcao(a, pinta) {
+  if (a.tipo === "abrir_materia") return el("a", { class: "bw", href: "#m-" + a.c.id, style: "align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center" }, T("Abrir ", "Abrir ") + nomeM(a.c));
+  if (a.tipo === "indicadores") { const E0 = evolucao(), L = listaMedalhas(), tot = L.reduce((s, m) => s + nivelMed(m), 0), nv = NV();
+    return el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:10px;border:1px solid var(--ln)" }, el("p", { class: "k" }, T("Seus números, deste aparelho", "Tus números, de este dispositivo")),
+      el("div", { class: "trio2" }, [[E0.seq, T("dias seguidos", "días seguidos")], [E0.s7[0] ? Math.round(E0.s7[1] / E0.s7[0] * 100) + "%" : "—", T("de acerto em 7 dias", "de acierto en 7 días")], [E0.vistos, T("temas vistos", "temas vistos")]].map(x => el("div", null, el("b", { class: "sf", style: "font-size:28px;display:block" }, String(x[0])), el("span", { class: "mu" }, x[1])))),
+      el("p", { style: "margin:0" }, T("Medalhas: ", "Medallas: ") + tot + T(" de ", " de ") + L.length * 3 + T(" níveis", " niveles") + (tot ? " (" + L.filter(m => nivelMed(m)).map(m => m.n + " " + nv[nivelMed(m)]).join(", ") + ")" : "") + "."),
+      el("a", { href: "#perfil", style: "color:var(--tx);font-weight:600" }, T("Ver tudo em Você", "Ver todo en Vos"))); }
+  if (a.feita) return el("p", { class: "note", role: "status", style: "margin:0" }, a.feita);
+  let txt, salvar;
+  if (a.tipo === "compromisso") { txt = tipoTxt(a.tc) + (a.c ? " · " + nomeM(a.c) : "") + (a.titulo ? " · " + a.titulo : "") + " · " + fmt(a.data) + " " + a.data.slice(0, 4) + (a.hora ? ", " + a.hora : "");
+    salvar = () => { (S.agenda = S.agenda || []).push({ id: "a" + Date.now().toString(36), tipo: a.tc, mid: a.c ? a.c.id : null, titulo: a.titulo, dt: a.data + "T" + (a.hora || "00:00") }); save(); a.feita = T("Salvo na Agenda.", "Guardado en la Agenda."); }; }
+  else { txt = T(...TIPOS_NOTA[a.tn]) + " · " + nomeM(a.c) + " · " + T("nota ", "nota ") + a.v + (a.data ? " · " + fmt(a.data) : "");
+    salvar = () => { const l = ((S.notasM = S.notasM || {})[a.c.id] = (S.notasM || {})[a.c.id] || []); l.push({ id: "n" + Date.now().toString(36), tipo: a.tn, v: a.v, dt: a.data || "" }); save(); a.feita = T("Nota salva. Ela aparece em Você.", "Nota guardada. Aparece en Vos."); }; }
+  return el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:10px;border:1px solid var(--rev)" }, el("p", { class: "k", style: "color:var(--rev)" }, a.tipo === "compromisso" ? T("Salvar na Agenda?", "¿Guardar en la Agenda?") : T("Salvar a nota?", "¿Guardar la nota?")),
+    el("b", null, txt), el("div", { style: "display:flex;gap:10px;flex-wrap:wrap" }, el("button", { class: "bw", onclick: () => { salvar(); pinta(); } }, T("Salvar", "Guardar")), el("button", { class: "bo", onclick: () => { a.feita = T("Nada foi salvo.", "No se guardó nada."); pinta(); } }, T("Cancelar", "Cancelar")))); }
 function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), ta = el("textarea", { id: "ia-q", "aria-label": T("Sua pergunta", "Tu pregunta"), placeholder: T("Ex.: por que a curva da hemoglobina vai para a direita?", "Ej.: ¿por qué la curva de la hemoglobina se va a la derecha?"), oninput: e => { iaTxt = e.target.value; } }); ta.value = iaTxt;
-  const sug = [T("O que desloca a curva da hemoglobina?", "¿Qué desplaza la curva de la hemoglobina?"), T("Como a gasometria se liga ao ácido-base?", "¿Cómo se conecta la gasometría con el ácido-base?"), T("O que cai sobre S. aureus?", "¿Qué entra sobre S. aureus?")];
+  const sug = IA_URL ? [T("O que desloca a curva da hemoglobina?", "¿Qué desplaza la curva de la hemoglobina?"), T("Quantas medalhas eu tenho?", "¿Cuántas medallas tengo?"), T("Marca a final de Bioquímica para 10/02 às 14h", "Agendá el final de Bioquímica el 10/02 a las 14")]
+    : [T("O que desloca a curva da hemoglobina?", "¿Qué desplaza la curva de la hemoglobina?"), T("Como a gasometria se liga ao ácido-base?", "¿Cómo se conecta la gasometría con el ácido-base?"), T("O que cai sobre S. aureus?", "¿Qué entra sobre S. aureus?")];
   const copiar = () => { const q = ta.value.trim(); if (!q) { st.textContent = T("Escreva a pergunta primeiro.", "Escribí la pregunta primero."); ta.focus(); return; }
     const ach = temasParaIA(q), ped = T("Estou estudando medicina com o meu Atlas. Temas que tratam disso: ", "Estoy estudiando medicina con mi Atlas. Temas que tratan esto: ") + (ach.length ? ach.map(x => M[x.mid].nome + " · " + x.t.nome).join("; ") : T("nenhum encontrado", "ninguno encontrado")) + ".\n\n" + T("Minha pergunta: ", "Mi pregunta: ") + q;
     (navigator.clipboard ? navigator.clipboard.writeText(ped) : Promise.reject()).then(() => { st.textContent = T("Copiado. Cole na conversa com o Claude.", "Copiado. Pegalo en la conversación con Claude."); }).catch(() => { st.textContent = T("Não deu para copiar neste aparelho.", "No se pudo copiar en este dispositivo."); }); };
@@ -1615,24 +1638,22 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
   if (!IA_URL) return el("div", { class: "v2 px ia2", style: "gap:16px" }, el("div", { style: "display:flex;align-items:center;gap:10px;flex-wrap:wrap" }, el("h1", { class: "sf", style: "font-size:36px" }, "Atlas AI"), el("span", { class: "badge2" }, T("Em breve", "Próximamente"))),
     el("p", { style: "margin:0;color:var(--tx2)" }, T("O Atlas AI ainda não está ligado: ele não responde aqui. Por enquanto, escreva a pergunta. O Atlas junta os temas que tratam disso e você cola no seu Claude.", "El Atlas AI todavía no está conectado: no responde acá. Por ahora, escribí la pregunta. El Atlas junta los temas que tratan eso y lo pegás en tu Claude.")),
     ta, chips, el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, el("button", { class: "bw", onclick: copiar }, T("Copiar para o Claude", "Copiar para Claude")), st));
-  let temCod = false; try { temCod = !!localStorage.getItem("atlas-ia-codigo"); } catch (e) {}
   const box = el("div", { class: "v2 px ia2", style: "gap:16px" });
-  const pinta = () => { const cod = el("input", { id: "ia-cod", type: "password", autocomplete: "off", "aria-label": T("Código de acesso", "Código de acceso"), style: "min-height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:16px var(--fb);padding:0 14px" });
+  const pinta = () => {
     const resp = iaCarregando ? el("p", { class: "mu", role: "status", style: "margin:0" }, T("Procurando no Atlas…", "Buscando en el Atlas…"))
       : iaRes && iaRes.erro ? el("p", { class: "note", role: "alert", style: "margin:0" }, iaRes.erro)
-      : iaRes ? el("div", { class: "cd", role: "status", style: "display:flex;flex-direction:column;gap:10px;border:1px solid var(--ln)" }, el("p", { class: "k", style: "color:" + (iaRes.encontrou ? "var(--ok)" : "var(--rev)") }, iaRes.encontrou ? T("Do seu Atlas", "De tu Atlas") : T("Não está no Atlas", "No está en el Atlas")),
-          el("p", { style: "margin:0;white-space:pre-wrap;line-height:1.5" }, iaRes.resposta),
-          iaRes.temas.length ? el("div", { class: "lig2", style: "border-style:solid;border-color:var(--ln)" }, el("p", { class: "k" }, iaRes.encontrou ? T("De onde veio", "De dónde salió") : T("Temas mais próximos", "Temas más cercanos")), el("div", { class: "cad" }, iaRes.temas.map(x => chipTema(x[0], tema(x[0], x[1]))))) : null) : null;
+      : iaRes ? el("div", { style: "display:flex;flex-direction:column;gap:12px" }, el("div", { class: "cd", role: "status", style: "display:flex;flex-direction:column;gap:10px;border:1px solid var(--ln)" },
+            iaRes.acao ? null : el("p", { class: "k", style: "color:" + (iaRes.encontrou ? "var(--ok)" : "var(--rev)") }, iaRes.encontrou ? T("Do seu Atlas", "De tu Atlas") : T("Não está no Atlas", "No está en el Atlas")),
+            el("p", { style: "margin:0;white-space:pre-wrap;line-height:1.5" }, iaRes.resposta),
+            iaRes.temas.length && !iaRes.acao ? el("div", { class: "lig2", style: "border-style:solid;border-color:var(--ln)" }, el("p", { class: "k" }, iaRes.encontrou ? T("De onde veio", "De dónde salió") : T("Temas mais próximos", "Temas más cercanos")), el("div", { class: "cad" }, iaRes.temas.map(x => chipTema(x[0], tema(x[0], x[1]))))) : null),
+          iaRes.acao ? cartaoAcao(iaRes.acao, pinta) : null) : null;
     box.replaceChildren(el("h1", { class: "sf", style: "font-size:36px" }, "Atlas AI"),
-      el("p", { style: "margin:0;color:var(--tx2)" }, T("Pergunte sobre o conteúdo do Atlas. Ele responde só com o que está nos seus temas e mostra de onde tirou.", "Preguntá sobre el contenido del Atlas. Responde solo con lo que está en tus temas y muestra de dónde lo sacó.")),
-      temCod ? null : el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:8px;border:1px solid var(--ln)" }, el("label", { for: "ia-cod", style: "font-weight:600" }, T("Código de acesso", "Código de acceso")), cod,
-        el("span", { class: "mu" }, T("Pedido uma vez só, neste aparelho. O Pedro tem o código.", "Se pide una sola vez, en este dispositivo. Pedro tiene el código.")),
-        el("button", { class: "bo", style: "align-self:flex-start", onclick: () => { const v = cod.value.trim(); if (!v) { cod.focus(); return; } try { localStorage.setItem("atlas-ia-codigo", v); } catch (e) {} temCod = true; pinta(); } }, T("Salvar código", "Guardar código"))),
+      el("p", { style: "margin:0;color:var(--tx2)" }, T("Pergunte sobre o conteúdo do Atlas, peça para marcar uma prova ou guardar uma nota, ou veja seus números. Ele responde só com o que está nos seus temas.", "Preguntá sobre el contenido del Atlas, pedí que agende un examen o guarde una nota, o mirá tus números. Responde solo con lo que está en tus temas.")),
       ta, chips,
-      el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, el("button", { class: "bw", disabled: iaCarregando || !temCod, onclick: () => { const q = ta.value.trim(); if (q.length < 3) { st.textContent = T("Escreva a pergunta primeiro.", "Escribí la pregunta primero."); ta.focus(); return; } perguntarIA(q, pinta); } }, T("Perguntar", "Preguntar")),
+      el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, el("button", { class: "bw", disabled: iaCarregando, onclick: () => { const q = ta.value.trim(); if (q.length < 3) { st.textContent = T("Escreva a pergunta primeiro.", "Escribí la pregunta primero."); ta.focus(); return; } perguntarIA(q, pinta); } }, T("Perguntar", "Preguntar")),
         el("button", { class: "linkb", onclick: copiar }, T("Copiar para o Claude", "Copiar para Claude")), st),
       resp,
-      el("p", { class: "mu", style: "margin:0" }, T("A pergunta e o texto dos temas vão para o Google (Gemini). Não escreva dados pessoais.", "La pregunta y el texto de los temas van a Google (Gemini). No escribas datos personales."))); };
+      el("p", { class: "mu", style: "margin:0" }, T("A pergunta e o texto dos temas vão para o Google (Gemini). Não escreva dados pessoais. Seus números, notas e agenda não saem do Atlas.", "La pregunta y el texto de los temas van a Google (Gemini). No escribas datos personales. Tus números, notas y agenda no salen del Atlas."))); };
   pinta(); return box; }
 /* abertura: uma vez por sessão, some sozinha ou com um toque */
 (function () { const a = document.getElementById("abre"); if (!a) return; let ja = false; try { ja = sessionStorage.getItem("abriu") === "1"; sessionStorage.setItem("abriu", "1"); } catch (e) {}

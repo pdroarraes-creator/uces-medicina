@@ -1,0 +1,17 @@
+# Worker do Atlas AI (rascunho). Nome novo, separado dos Workers da viagem e do Caju.
+name = "atlas-ai"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://pdroarraes-creator.github.io"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+LIMITE_DIA = "100"
+
+# KV só para os contadores dos limites (nenhuma pergunta ou resposta fica guardada).
+# Criar um KV novo (por exemplo "atlas-ai") e colocar o id dele aqui:
+# [[kv_namespaces]]
+# binding = "ATLAS"
+# id = "COLOQUE_O_ID_DO_KV_AQUI"
+
+# Segredo (nunca neste arquivo): GEMINI_API_KEY, no painel do Worker.
