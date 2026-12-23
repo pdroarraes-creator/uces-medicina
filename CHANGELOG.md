@@ -2,6 +2,13 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.5 · logo novo · 23/12/2026
+
+### Mudou
+- **Logo:** livro aberto com um coração formado pelo tubo do estetoscópio (olivas no alto, campânula ao lado), no lugar do globo. Versão de traço mais grosso e coração maior para o ícone do app; o mesmo desenho no topo e no rodapé.
+- **Abertura:** o coração com pulso e o estetoscópio entram pelos lados, se juntam no livro e o coração-estetoscópio é traçado; depois aparece "Atlas". Cerca de 3,5 s de movimento, some aos 4 s, continua completa só na primeira abertura do dia, um toque pula, "reduzir movimento" não mostra. `?abertura` na URL força a abertura para conferir.
+- **Ícone:** `icone-192.png` e `icone-512.png` refeitos, com `?v=2027.5` no manifest e nos links para o navegador buscar de novo.
+
 ## 2027.4 · 23/12/2026
 
 ### Novo
