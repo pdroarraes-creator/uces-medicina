@@ -2,7 +2,7 @@
    Só a administradora lê os nomes de quem está online; os outros veem apenas o número. As regras do Firestore garantem isso no servidor. */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, deleteDoc, addDoc, collection, query, where, getDocs, serverTimestamp, Timestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, addDoc, collection, query, where, getDocs, serverTimestamp, Timestamp, increment, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyAVh4qo9fhmnKB0ezwzVuozlZ8nLDEAUfI",
@@ -85,6 +85,9 @@ window.NUVEM = {
   async sair() { sai(); await signOut(auth); },
   async ler() { if (!user || user.isAnonymous) return null; const s = await getDoc(doc(db, "usuarios", user.uid)); return s.exists() ? s.data() : null; },
   async gravar(json, ts) { if (!user || user.isAnonymous) return false; await setDoc(doc(db, "usuarios", user.uid), { json, ts }); return true; },
+  /* lê e grava na mesma transação: junta(o que está na nuvem) devolve { json, ts } já juntado; sem internet, falha e o app tenta de novo depois */
+  async gravarJunto(junta) { if (!user || user.isAnonymous) return null; const ref = doc(db, "usuarios", user.uid);
+    return runTransaction(db, async tx => { const s = await tx.get(ref); const r = junta(s.exists() ? s.data() : null); tx.set(ref, { json: r.json, ts: r.ts }); return r; }); },
   presenca(o) { onde = o || "inicio"; uso(onde); },
   /* comentário para melhorar o app: sem nome, e-mail nem uid; só o texto, a versão, a tela e o idioma (rascunho: precisa da regra de "comentarios" no Firestore) */
   async comentario(d) { if (!user) return false; await addDoc(collection(db, "comentarios"), { texto: String(d.texto || "").slice(0, 1000), versao: String(d.versao || "").slice(0, 20), tela: String(d.tela || "").slice(0, 40), idioma: d.idioma === "pt" ? "pt" : "es", ts: serverTimestamp() }); return true; },
