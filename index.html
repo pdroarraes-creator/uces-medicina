@@ -7,8 +7,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0B1B33">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#f5f3ee">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
 </head>
 <body>
 <style>
@@ -16,22 +16,23 @@
    Tema = figuras interativas (esq.) + resumo, esquema, mapa mental, pergunta guiada, quiz, termos e cartões (dir.).
    Cor: cada matéria tem a sua. Nas figuras: verde = estimula (+), vermelho = inibe (–), sempre com símbolo e rótulo. */
 :root {
-  --bg: #f5f6fb; --surface: #ffffff; --sunk: #eef0f8; --line: #e1e4f0; --ink: #14152e; --muted: #5a5f7b; --on: #ffffff;
+  --bg: #f5f3ee; --surface: #ffffff; --sunk: #ece9e2; --line: #e0dcd3; --ink: #15161a; --muted: #5e626b; --on: #ffffff;
   --vi: #6548d8; --vi-s: #ebe6fd; --gr: #108a70; --gr-s: #d7f2ea; --am: #b96d08; --am-s: #fbecd2;
   --bl: #2c62cf; --bl-s: #e0e9fc; --rs: #c0386a; --rs-s: #fbe1ec; --rd: #cc3a43; --rd-s: #fbe2e4;
   --sh: 0 1px 2px rgba(20,21,46,.05), 0 14px 34px -18px rgba(20,21,46,.25);
   --sh-s: 0 1px 2px rgba(20,21,46,.06), 0 6px 16px -10px rgba(20,21,46,.2);
   --r: 20px;
-  --fd: "Plus Jakarta Sans", "Figtree", "Segoe UI", system-ui, sans-serif;
-  --fb: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --fd: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --fb: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --fs: "Instrument Serif", Georgia, "Times New Roman", serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0f1020; --surface: #191a2d; --sunk: #14152b; --line: #2b2d48; --ink: #eeeef9; --muted: #a3a6c2; --on: #0f1020;
+  --bg: #0c0d10; --surface: #16181d; --sunk: #111317; --line: #262a31; --ink: #f3f1ec; --muted: #a7abb5; --on: #0c0d10;
   --vi: #a590ff; --vi-s: #272049; --gr: #45cdb0; --gr-s: #12322c; --am: #f5b04f; --am-s: #362713;
   --bl: #7a9eff; --bl-s: #1a2549; --rs: #f27ea6; --rs-s: #3a1a29; --rd: #ff7078; --rd-s: #3b1a1f;
   --sh: 0 1px 2px rgba(0,0,0,.4), 0 14px 34px -18px rgba(0,0,0,.7); --sh-s: 0 6px 16px -10px rgba(0,0,0,.7); color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #0f1020; --surface: #191a2d; --sunk: #14152b; --line: #2b2d48; --ink: #eeeef9; --muted: #a3a6c2; --on: #0f1020;
+  --bg: #0c0d10; --surface: #16181d; --sunk: #111317; --line: #262a31; --ink: #f3f1ec; --muted: #a7abb5; --on: #0c0d10;
   --vi: #a590ff; --vi-s: #272049; --gr: #45cdb0; --gr-s: #12322c; --am: #f5b04f; --am-s: #362713;
   --bl: #7a9eff; --bl-s: #1a2549; --rs: #f27ea6; --rs-s: #3a1a29; --rd: #ff7078; --rd-s: #3b1a1f;
   --sh: 0 1px 2px rgba(0,0,0,.4), 0 14px 34px -18px rgba(0,0,0,.7); --sh-s: 0 6px 16px -10px rgba(0,0,0,.7); color-scheme: dark }
@@ -360,6 +361,59 @@ a.exam { text-decoration: none } a.exam .ir { font-weight: 700; font-size: .85re
   .hero, .tgrid { grid-template-columns: 1fr } .hero { padding-top: 18px }
   .card { padding: 16px } .bar .pill { display: none }
 }
+/* ===== redesenho 2026-12: catálogo (Início, Explorar, Revisar, Você), tema claro/escuro manual, capas, agenda mensal ===== */
+#app h1, #app h2, .sheet h2 { font-family: var(--fs); font-weight: 400; letter-spacing: -.01em }
+.brand { font: 400 1.35rem var(--fs) } .brand i { display: none }
+.tbtn { width: 44px; height: 44px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; cursor: pointer; color: var(--ink); padding: 0 }
+.tbtn svg { width: 20px; height: 20px }
+.bar .pill[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+main > .inner { animation: entra .22s ease-out }
+@keyframes entra { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+.saud { padding-top: 24px; display: flex; flex-direction: column; gap: 2px }
+.saud h1 { font-size: clamp(2.2rem, 8vw, 3.2rem); line-height: 1.05 }
+.saud .kicker { text-transform: none; letter-spacing: 0; font: 500 .95rem var(--fb) }
+.wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 18px }
+.wk button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0 9px; border-radius: 14px; border: 1px solid transparent; background: none; cursor: pointer; min-height: 66px; font: 600 .74rem var(--fb); color: var(--muted); text-transform: lowercase }
+.wk button b { font: 600 1.08rem var(--fb); color: var(--ink) }
+.wk button.hj { background: var(--ink); color: var(--bg) } .wk button.hj b { color: var(--bg) }
+.wk button:hover:not(.hj) { border-color: var(--line) }
+.pts { display: flex; gap: 3px; height: 6px; justify-content: center } .pts i { width: 6px; height: 6px; border-radius: 50% }
+.pts .p, .leg .p { background: var(--rd) } .pts .r, .leg .r { background: var(--am) } .pts .a, .leg .a { background: var(--bl) } .pts .o, .leg .o { background: var(--muted) }
+.wkf { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px }
+.wkf p { font-size: .92rem; color: var(--muted); min-width: 0 } .wkf a { font-weight: 600; color: var(--ink); white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center }
+.shead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px }
+.shead a { font-weight: 600; color: var(--muted); text-decoration: none; font-size: .92rem; min-height: 44px; display: inline-flex; align-items: center }
+.shelf { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; scrollbar-width: none } .shelf::-webkit-scrollbar { display: none }
+.shelf > * { scroll-snap-align: start; flex: 0 0 auto }
+.capa { width: 150px; display: flex; flex-direction: column; gap: 4px; color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; position: relative }
+.capa .im { width: 150px; height: 150px; border-radius: 16px; display: block; box-shadow: var(--sh-s); transition: transform .2s ease; background: #24262c center / cover; overflow: hidden; position: relative }
+.capa .im img { width: 100%; height: 100%; display: block; object-fit: cover }
+.capa .im .ini { position: absolute; inset: 0; display: grid; place-items: center; font: 400 4.4rem var(--fs); color: #f3f1ec }
+.capa:hover .im { transform: translateY(-2px) }
+.capa b { font-weight: 600; line-height: 1.25; margin-top: 6px } .capa small { color: var(--muted); font-size: .82rem; line-height: 1.3 }
+.capa .tmenu { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: rgba(0,0,0,.35); color: #fff; cursor: pointer }
+.busca { width: 100%; font: inherit; font-size: 1.05rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; min-height: 52px; margin-top: 14px }
+.res { margin-top: 10px } .res .trow { text-decoration: none; color: var(--ink) }
+.mcover { display: flex; gap: 16px; align-items: center } .mcover .im { width: 84px; height: 84px; border-radius: 14px; flex: 0 0 auto; box-shadow: var(--sh-s); background: #24262c center / cover; position: relative; overflow: hidden }
+.mcover .im img { width: 100%; height: 100%; display: block } .mcover .im .ini { position: absolute; inset: 0; display: grid; place-items: center; font: 400 2.6rem var(--fs); color: #f3f1ec }
+.mcover h1 { min-width: 0 }
+.final { border: 1px solid var(--line); background: var(--surface); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; margin-top: 14px }
+.badge.rep { background: var(--rd-s); color: var(--rd) }
+.mes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px }
+.mes .dn { text-align: center; font: 600 .72rem var(--fb); color: var(--muted); padding: 4px 0; text-transform: lowercase }
+.mes button { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid transparent; border-radius: 12px; background: none; cursor: pointer; font: 600 .95rem var(--fb); color: var(--ink); padding: 4px 0 }
+.mes button.fora { color: var(--muted); opacity: .5 } .mes button.hj { border-color: var(--ink) }
+.mes button[aria-pressed="true"] { background: var(--ink); color: var(--bg) }
+.mnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px } .mnav b { font: 400 1.6rem var(--fs); text-transform: capitalize }
+.mnav button { min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 1.1rem }
+.leg { display: flex; gap: 14px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); margin-top: 10px } .leg span { display: inline-flex; align-items: center; gap: 6px } .leg i { width: 8px; height: 8px; border-radius: 50%; display: inline-block }
+.dia { display: flex; flex-direction: column; gap: 8px; margin-top: 14px } .dia h3 { font: 600 1rem var(--fb); text-transform: capitalize }
+.dia .it { display: flex; gap: 12px; align-items: center; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--muted)); border-radius: 8px 14px 14px 8px; text-decoration: none; color: var(--ink); min-height: 48px }
+.dia .it .h { font-weight: 700; min-width: 3.2em; font-variant-numeric: tabular-nums } .dia .it .k { display: block; font-size: .8rem; color: var(--muted) }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); gap: 2px }
+.seg button { border: 0; background: none; border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; font: 600 .9rem var(--fb); color: var(--muted) }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg) }
+.rev-p { white-space: pre-wrap; background: var(--sunk); border-radius: 12px; padding: 12px 14px; font-size: .95rem }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
 </style>
 
@@ -374,13 +428,14 @@ a.exam { text-decoration: none } a.exam .ir { font-weight: 700; font-size: .85re
   <div class="bar gut"><div class="inner">
     <button class="brand" id="homeBtn"><i></i><span>Atlas</span></button>
     <div class="sp"></div>
-    <a class="pill" href="#inicio" id="navI"></a><a class="pill" href="#cartoes" id="navC"></a><a class="pill" href="#perfil" id="navP"></a>
+    <a class="pill" href="#inicio" id="navI" data-n="inicio"></a><a class="pill" href="#explorar" id="navE" data-n="explorar"></a><a class="pill" href="#cartoes" id="navC" data-n="cartoes"></a><a class="pill" href="#perfil" id="navP" data-n="perfil"></a>
+    <button class="tbtn" id="temaBtn" type="button"></button>
     <div class="langs" role="group" aria-label="Idioma / Idioma"><button class="lang" data-l="pt">PT</button><button class="lang" data-l="es">ES</button></div>
   </div></div>
   <div class="gut"><div class="inner online" id="online" hidden></div></div>
   <main id="view" class="gut"></main>
   <footer class="gut" id="foot"></footer>
-  <nav class="bn" aria-label="Seções"><a href="#inicio" data-n="inicio" id="bnI"></a><a href="#m-fisiologia" data-n="m" id="bnM"></a><a href="#cartoes" data-n="cartoes" id="bnC"></a><a href="#perfil" data-n="perfil" id="bnP"></a></nav>
+  <nav class="bn" aria-label="Seções"><a href="#inicio" data-n="inicio" id="bnI"></a><a href="#explorar" data-n="explorar" id="bnE"></a><a href="#cartoes" data-n="cartoes" id="bnC"></a><a href="#perfil" data-n="perfil" id="bnP"></a></nav>
 </div>
 
 <script src="materias/indice.js"></script>
@@ -630,7 +685,7 @@ const tema = (mid, tid) => M[mid] && temas(M[mid]).find(t => t.id === tid);
 function cs(mid, i) { const k = mid + ":" + M[mid].ck[i]; return S.cards[k] || (S.cards[k] = { flag: !PUBLICO && !!M[mid].cartoes[i][1], streak: 0 }); }
 /* data de estudo: na versão privada é a do tema; na pública é o dia em que cada aluno abriu o tema pela primeira vez */
 function dataEstudo(mid, t) { return PUBLICO ? (S.vistos || {})[mid + ":" + t.id] : t.estudado; }
-const aprov = mid => ((S.grade || {})[mid] || {}).status === "aprovada";
+const aprov = mid => { const g = (S.grade || {})[mid] || {}; return g.status === "aprovada" && !g.manter; };
 function proxRev(mid, t) { if (aprov(mid)) return null; const d = dataEstudo(mid, t); if (!d) return null; const k = S.rev[mid + ":" + t.id] || 0; return k >= 3 ? null : { passo: k, data: addDays(d, [1, 3, 7][k]) }; }
 function provas() { return CATALOGO.filter(c => !fora(c)).flatMap(c => provasDe(c).map(p => ({ c, tipo: p[0], dt: p[1] }))).filter(p => new Date(p.dt) > Date.now()).sort((a, b) => new Date(a.dt) - new Date(b.dt)); }
 function nFlags() { return Object.keys(M).filter(mid => !aprov(mid)).reduce((a, mid) => a + M[mid].cartoes.filter((_, i) => cs(mid, i).flag).length, 0); }
@@ -786,21 +841,12 @@ function vInicio() {
   const lista = pl.itens.length ? [el("div", { class: "plhead" }, el("div", { class: "track" }, barra), cont),
       el("ul", { class: "plan" }, verMais(itens, 2, T("Ver plano completo", "Ver plan completo"), T("Recolher plano", "Recoger plan")))]
     : el("p", { class: "muted", style: "margin-top:12px" }, T("Nada vence hoje. As revisões aparecem 1, 3 e 7 dias depois de cada tema estudado.", "Nada vence hoy. Los repasos aparecen 1, 3 y 7 días después de cada tema estudiado."));
-  const doAno = CATALOGO.filter(c => anoDe(c) === anoSel() && (editGrade || !oculta(c))), favs = doAno.filter(fav), comConteudo = doAno.filter(c => !fav(c) && M[c.id]), semConteudo = doAno.filter(c => !fav(c) && !M[c.id]);
-  const anoInfo = IDX.anos.find(a => a.ano === anoSel()) || {};
-  const tile = c => { const m = M[c.id], p = provasDe(c).find(x => new Date(x[1]) > Date.now()), ts = m ? temas(m) : [], g = (S.grade || {})[c.id] || {};
-    const sit = g.status === "aprovada" ? el("span", { class: "badge ok" }, T("Aprovada", "Aprobada") + (g.final != null ? " · " + g.final : "")) : g.status === "nao_sei" ? el("span", { class: "badge part" }, T("A decidir", "A decidir"))
-      : m ? el("span", { class: "badge" }, T("Abrir", "Abrir")) : el("span", { class: "badge todo" }, T("Sem conteúdo", "Sin contenido"));
-    return el("div", { class: "tw" }, el("button", { class: "tile" + (m ? " done" : " empty"), "data-m": c.id, onclick: () => { location.hash = "#m-" + c.id; } },
-      el("span", { class: "num" }, p ? T(...TIPO[p[0]]).split(" ")[0] + " " + fmt(p[1]) : T("Sem prova marcada", "Sin examen")), el("span", { class: "tt" }, g.fav ? el("span", { class: "estrela", "aria-label": T("Favorita", "Favorita") }, "★ ") : null, nomeM(c)),
-      g.prof ? el("span", { class: "ts" }, T("Prof. ", "Prof. ") + g.prof) : null,
-      el("span", { class: "ts" }, m ? ts.length + T(" temas estudados · ", " temas estudiados · ") + m.cartoes.length + T(" cartões", " tarjetas") : T("Sem conteúdo ainda. Entra quando você estudar o primeiro tema.", "Sin contenido todavía. Entra cuando estudies el primer tema.")), sit),
-      el("button", { class: "tmenu", "aria-label": T("Opções de ", "Opciones de ") + nomeM(c), onclick: () => menuMateria(c) }, dots())); };
   const tl = comps().map(linhaComp);
   return el("div", { class: "inner" }, avisoTopo ? el("p", { class: "note", style: "margin-top:16px", role: "status" }, avisoTopo) : null, avisosMudanca(), caixaImport(),
+    el("header", { class: "saud" }, el("span", { class: "kicker" }, dataLonga(new Date())), el("h1", null, saudacao())),
+    faixaSemana(),
     el("section", { class: "hero" },
-      el("div", null, el("div", { class: "htop" }, el("div", null, el("div", { class: "kicker" }, "Medicina · " + rotAno(anoAtual()) + " · UCES"),
-        el("h1", { html: T("Seu <em>hoje</em>", "Tu <em>hoy</em>") })), emblema()),
+      el("div", null,
         el("div", { class: "hoje" }, cardProx(), retomar())),
       el("div", { style: "display:flex;flex-direction:column;gap:14px;min-width:0" },
         el("div", null, el("h2", { class: "ct" }, T("Plano de hoje", "Plan de hoy")), lista),
@@ -809,17 +855,7 @@ function vInicio() {
           el("div", { class: "stat" }, el("b", null, String(nFlags())), el("span", null, T("marcados (!)", "marcadas (!)"))),
           el("div", { class: "stat" }, el("b", null, String(S.today.date === hoje() ? S.today.n : 0)), el("span", null, T("respondidos hoje", "respondidas hoy")))))),
     contaTopo(),
-    el("section", { class: "sec" }, el("div", { class: "anoh" }, el("div", { class: "top" }, el("h2", null, T("Matérias do ", "Materias de ") + rotAno(anoSel())),
-          CATALOGO.some(c => anoDe(c) === anoSel() && oculta(c)) || editGrade ? el("button", { class: "pill", "aria-pressed": String(editGrade), onclick: () => { editGrade = !editGrade; render(); document.querySelector(".anoh").scrollIntoView({ block: "nearest" }); } }, editGrade ? T("Pronto", "Listo") : T("Ocultas (", "Ocultas (") + CATALOGO.filter(c => anoDe(c) === anoSel() && oculta(c)).length + ")") : null),
-        el("div", { class: "chips", role: "group", "aria-label": T("Ano do curso", "Año de la carrera") }, anosVis().map(a => el("button", { class: "chip", "aria-pressed": String(a === anoSel()),
-          onclick: () => { anoVer = a === anoAtual() ? null : a; render(); const h = document.querySelector(".anoh"); if (h) h.scrollIntoView({ block: "nearest" }); } }, (a === 7 ? "Extra" : a + "º") + (a === anoAtual() ? T(" · atual", " · actual") : ""))))),
-      editGrade ? el("div", { class: "card" }, el("p", { class: "sm muted" }, T("Marque para voltar a mostrar. Para mudar situação, ano ou professor, use o ⋯ de cada matéria.", "Marcá para volver a mostrar. Para cambiar situación, año o profesor, usá el ⋯ de cada materia.")),
-          doAno.length ? doAno.map(c => { const g = (S.grade || {})[c.id] || {};
-            const cb = el("input", { type: "checkbox", id: "gr-" + c.id, checked: !g.oculta, onchange: () => { setGrade(c.id, { oculta: !cb.checked }); } });
-            const sel = el("select", { "aria-label": T("Ano de ", "Año de ") + nomeM(c), onchange: () => { setGrade(c.id, { ano: +sel.value }); render(); } }, [1, 2, 3, 4, 5, 6, 7].map(a => el("option", { value: String(a), selected: a === anoDe(c) }, a === 7 ? "Extra" : a + "º")));
-            return el("div", { class: "grow" }, el("label", { class: "chk", for: "gr-" + c.id }, cb, el("span", null, nomeM(c))), sel); }) : el("p", { class: "muted" }, T("Nenhuma matéria neste ano.", "Ninguna materia en este año.")))
-        : doAno.length ? el("div", { class: "tiles" }, verMais([...favs.map(tile), ...comConteudo.map(tile), ...semConteudo.map(tile)], Math.max(favs.length + comConteudo.length, innerWidth > 760 ? 4 : 2), T("Ver mais matérias", "Ver más materias")))
-        : el("p", { class: "muted" }, anoInfo.inicio > hoje() ? T("Este ano ainda não começou. As matérias entram aqui quando você estudar o primeiro tema.", "Este año todavía no empezó. Las materias entran aquí cuando estudies el primer tema.") : T("Nenhuma matéria aqui. Use o ⋯ de uma matéria para trazê-la para este ano.", "Ninguna materia acá. Usá el ⋯ de una materia para traerla a este año."))),
+    estante(),
     el("section", { class: "sec" }, el("h2", null, T("Próximos compromissos", "Próximos compromisos")),
       el("ul", { class: "tl" }, tl.slice(0, 3)),
       el("div", { class: "row" }, el("a", { class: "btn", href: "#agenda" }, T("Abrir agenda", "Abrir agenda") + (tl.length > 3 ? " (" + tl.length + ")" : "")))),
@@ -835,9 +871,32 @@ function vInicio() {
         el("div", { class: "in" }, el("p", { class: "muted sm" }, T("Em cada figura e em cada tema tem um joinha e um campo de comentário. O Claude lê tudo antes de melhorar o material.", "En cada figura y en cada tema hay un pulgar y un campo de comentario. Claude lee todo antes de mejorar el material.")),
           fb("geral", T("O atlas, no geral:", "El atlas, en general:"))))));
 }
+function secaoMaterias() {
+  const doAno = CATALOGO.filter(c => anoDe(c) === anoSel() && (editGrade || !oculta(c))), favs = doAno.filter(fav), comConteudo = doAno.filter(c => !fav(c) && M[c.id]), semConteudo = doAno.filter(c => !fav(c) && !M[c.id]);
+  const anoInfo = IDX.anos.find(a => a.ano === anoSel()) || {};
+  const tile = c => { const m = M[c.id], p = provasDe(c).find(x => new Date(x[1]) > Date.now()), ts = m ? temas(m) : [], g = (S.grade || {})[c.id] || {};
+    const sit = g.status === "aprovada" ? el("span", { class: "badge ok" }, T("Aprovada", "Aprobada") + (g.final != null ? " · " + g.final : "")) : g.status === "repetir" ? el("span", { class: "badge rep" }, T("A repetir", "A rendir de nuevo")) : g.status === "nao_sei" ? el("span", { class: "badge part" }, T("A decidir", "A decidir"))
+      : m ? el("span", { class: "badge" }, T("Abrir", "Abrir")) : el("span", { class: "badge todo" }, T("Sem conteúdo", "Sin contenido"));
+    return el("div", { class: "tw" }, el("button", { class: "tile" + (m ? " done" : " empty"), "data-m": c.id, onclick: () => { location.hash = "#m-" + c.id; } },
+      el("span", { class: "num" }, p ? T(...TIPO[p[0]]).split(" ")[0] + " " + fmt(p[1]) : T("Sem prova marcada", "Sin examen")), el("span", { class: "tt" }, g.fav ? el("span", { class: "estrela", "aria-label": T("Favorita", "Favorita") }, "★ ") : null, nomeM(c)),
+      g.prof ? el("span", { class: "ts" }, T("Prof. ", "Prof. ") + g.prof) : null,
+      el("span", { class: "ts" }, m ? ts.length + T(" temas estudados · ", " temas estudiados · ") + m.cartoes.length + T(" cartões", " tarjetas") : T("Sem conteúdo ainda. Entra quando você estudar o primeiro tema.", "Sin contenido todavía. Entra cuando estudies el primer tema.")), sit),
+      el("button", { class: "tmenu", "aria-label": T("Opções de ", "Opciones de ") + nomeM(c), onclick: () => menuMateria(c) }, dots())); };
+  return el("section", { class: "sec" }, el("div", { class: "anoh" }, el("div", { class: "top" }, el("h2", null, T("Matérias do ", "Materias de ") + rotAno(anoSel())),
+          CATALOGO.some(c => anoDe(c) === anoSel() && oculta(c)) || editGrade ? el("button", { class: "pill", "aria-pressed": String(editGrade), onclick: () => { editGrade = !editGrade; render(); document.querySelector(".anoh").scrollIntoView({ block: "nearest" }); } }, editGrade ? T("Pronto", "Listo") : T("Ocultas (", "Ocultas (") + CATALOGO.filter(c => anoDe(c) === anoSel() && oculta(c)).length + ")") : null),
+        el("div", { class: "chips", role: "group", "aria-label": T("Ano do curso", "Año de la carrera") }, anosVis().map(a => el("button", { class: "chip", "aria-pressed": String(a === anoSel()),
+          onclick: () => { anoVer = a === anoAtual() ? null : a; render(); const h = document.querySelector(".anoh"); if (h) h.scrollIntoView({ block: "nearest" }); } }, (a === 7 ? "Extra" : a + "º") + (a === anoAtual() ? T(" · atual", " · actual") : ""))))),
+      editGrade ? el("div", { class: "card" }, el("p", { class: "sm muted" }, T("Marque para voltar a mostrar. Para mudar situação, ano ou professor, use o ⋯ de cada matéria.", "Marcá para volver a mostrar. Para cambiar situación, año o profesor, usá el ⋯ de cada materia.")),
+          doAno.length ? doAno.map(c => { const g = (S.grade || {})[c.id] || {};
+            const cb = el("input", { type: "checkbox", id: "gr-" + c.id, checked: !g.oculta, onchange: () => { setGrade(c.id, { oculta: !cb.checked }); } });
+            const sel = el("select", { "aria-label": T("Ano de ", "Año de ") + nomeM(c), onchange: () => { setGrade(c.id, { ano: +sel.value }); render(); } }, [1, 2, 3, 4, 5, 6, 7].map(a => el("option", { value: String(a), selected: a === anoDe(c) }, a === 7 ? "Extra" : a + "º")));
+            return el("div", { class: "grow" }, el("label", { class: "chk", for: "gr-" + c.id }, cb, el("span", null, nomeM(c))), sel); }) : el("p", { class: "muted" }, T("Nenhuma matéria neste ano.", "Ninguna materia en este año.")))
+        : doAno.length ? el("div", { class: "tiles" }, verMais([...favs.map(tile), ...comConteudo.map(tile), ...semConteudo.map(tile)], Math.max(favs.length + comConteudo.length, innerWidth > 760 ? 4 : 2), T("Ver mais matérias", "Ver más materias")))
+        : el("p", { class: "muted" }, anoInfo.inicio > hoje() ? T("Este ano ainda não começou. As matérias entram aqui quando você estudar o primeiro tema.", "Este año todavía no empezó. Las materias entran aquí cuando estudies el primer tema.") : T("Nenhuma matéria aqui. Use o ⋯ de uma matéria para trazê-la para este ano.", "Ninguna materia acá. Usá el ⋯ de una materia para traerla a este año.")));
+}
 /* páginas completas que a Raquel estudou com o Claude dela (HTML próprio, em espanhol), abertas numa aba nova */
 function paginasMateria(c) { const ps = c.paginas || []; if (!ps.length) return null;
-  return el("details", { class: "mini-sec" }, el("summary", null, T("Atlas completos (em espanhol)", "Atlas completos"), el("small", null, "(" + ps.length + ")")),
+  return el("details", { class: "mini-sec" }, el("summary", null, T("Arquivos da matéria (em espanhol)", "Archivos de la materia"), el("small", null, "(" + ps.length + ")")),
     el("div", { class: "in tlist" }, ps.map(p => el("a", { class: "trow pg", href: p.a, target: "_blank", rel: "noopener" },
       el("span", null, el("span", { class: "tt" }, T(...p.t)), p.s ? el("span", { class: "ts" }, T(...p.s)) : null),
       el("span", { class: "badge" }, T("Abrir ↗", "Abrir ↗"))))));
@@ -862,7 +921,8 @@ function vMateria(mid, abaIni) {
         u.mapa ? el("details", { class: "mini-sec" }, el("summary", null, T("Mapa mental da unidade", "Mapa mental de la unidad")), el("div", { class: "in" }, mapa(u.mapa))) : null]; } }; });
   return el("div", { class: "inner", "data-m": mid },
     el("header", { class: "mhead" }, el("a", { class: "pill", href: "#inicio", style: "align-self:flex-start" }, "← " + T("Início", "Inicio")),
-      el("div", { class: "htop" }, el("h1", null, m.nome), el("button", { class: "pill dotsb", "aria-label": T("Sobre a matéria", "Sobre la materia"), onclick: () => fichaMateria(c) }, dots())),
+      el("div", { class: "htop" }, el("div", { class: "mcover" }, capaIm(c), el("h1", null, m.nome)), el("button", { class: "pill dotsb", "aria-label": T("Sobre a matéria", "Sobre la materia"), onclick: () => fichaMateria(c) }, dots())),
+      repetirLinha(c), cardFinal(c),
       aprov(mid) ? el("p", { class: "mstat" }, el("b", null, T("Aprovada", "Aprobada") + (((S.grade || {})[mid] || {}).final != null ? " · " + S.grade[mid].final : "")), " · " + T("revisões desativadas", "repasos desactivados")) : statusProva(c), aprov(mid) ? null : continuar(mid, m)),
     avisoMudanca(c),
     paginasMateria(c),
@@ -903,10 +963,13 @@ function vTema(mid, tid, abaIni) {
         t.resumo.map(b => [b[0] ? el("h3", null, b[0]) : null, el("ul", null, b[1].map(x => el("li", null, x)))])),
       el("div", { class: "col" }, t.figuras.map(f => { const n = m.figuras[f](); const v = fb(base + "/fig-" + f, T("Esta figura ajudou?", "¿Esta figura ayudó?")); if (v) n.append(v); return n; }), memo(),
         el("section", { class: "card" }, el("span", { class: "ct" }, T("Erro comum", "Error común")), el("p", { class: "mistake" }, t.erro)),
+        t.confirmar && t.confirmar.length ? el("section", { class: "card" }, el("span", { class: "ct" }, T("Para confirmar com o professor", "Para confirmar con el profesor")), el("ul", null, t.confirmar.map(x => el("li", null, x)))) : null,
+        t.palacio ? el("details", { class: "box" }, el("summary", null, T("Palácio da memória", "Palacio de la memoria")), el("div", { class: "box-in" }, Array.isArray(t.palacio) ? el("ol", null, t.palacio.map(x => el("li", null, x))) : el("p", null, t.palacio))) : null,
         el("details", { class: "box" }, el("summary", null, T("Mapa mental", "Mapa mental")), el("div", { class: "box-in" }, mapa(t.mapa))),
         el("details", { class: "box" }, el("summary", null, T("Termos: português → español", "Términos: portugués → español")),
           el("div", { class: "box-in" }, el("dl", { class: "terms" }, t.termos.map(x => el("div", null, el("dt", null, x[0]), el("dd", { lang: "es" }, x[1])))))))) },
     { id: "praticar", rot: T("Praticar", "Practicar"), montar: praticar },
+    { id: "revalida", rot: "Revalida", montar: () => abaRevalida(m, t) },
     cards.length ? { id: "cartoes", rot: T("Cartões", "Tarjetas"), montar: () => [el("p", { class: "muted sm" }, T("Toque para virar. (!) = você errou ou teve dúvida.", "Toca para girar. (!) = te equivocaste o tuviste dudas.")),
       el("div", { class: "minis" }, cards.map(x => { const b = el("button", { class: "mini", onclick: () => b.classList.toggle("flip") },
         el("span", { class: "in" }, el("span", { class: "f" }, el("small", null, cs(mid, x[1]).flag ? el("span", { class: "flag" }, "(!)") : T("Pergunta", "Pregunta")), x[0][2]), el("span", { class: "bk" }, x[0][3]))); return b; })),
@@ -957,20 +1020,132 @@ function vCartoes() {
     el("div", { class: "chips", role: "group", "aria-label": T("Quais cartões", "Qué tarjetas") }, modos.map(x => el("button", { class: "chip", "aria-pressed": String(deck.modo === x[0]), onclick: () => iniciar(x[0]) }, x[1]))),
     body, el("p", { class: "sm muted" }, T("Quem você erra volta no fim da rodada e ganha (!). O (!) sai depois de dois acertos seguidos.", "Las que fallas vuelven al final de la ronda y ganan (!). El (!) sale después de dos aciertos seguidos.")));
 }
+/* ===== redesenho 2026-12 ===== */
+/* tema: automático (segue o aparelho), claro ou escuro; o sol/lua do topo troca na hora */
+const SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+const LUA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/></svg>';
+function escuro() { const a = S.aparencia || "auto"; return a === "escuro" || (a === "auto" && !!window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
+function aplicaTema() { const a = S.aparencia || "auto", r = document.documentElement, e = escuro();
+  if (a === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", a === "escuro" ? "dark" : "light");
+  const b = document.getElementById("temaBtn"); if (b) { b.innerHTML = e ? SOL : LUA; b.setAttribute("aria-label", e ? T("Usar tema claro", "Usar tema claro") : T("Usar tema escuro", "Usar tema oscuro")); }
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", e ? "#0c0d10" : "#f5f3ee"); }
+function aparencia() { const at = S.aparencia || "auto", op = [["claro", T("Claro", "Claro")], ["escuro", T("Escuro", "Oscuro")], ["auto", T("Automático", "Automático")]];
+  return el("section", { class: "card", style: "margin-top:16px" }, el("span", { class: "ct" }, T("Aparência", "Apariencia")),
+    el("div", { class: "seg", role: "group", "aria-label": T("Aparência", "Apariencia") }, op.map(o => el("button", { type: "button", "aria-pressed": String(at === o[0]), onclick: () => { S.aparencia = o[0]; save(); render(); } }, o[1]))),
+    el("p", { class: "sm muted", style: "margin-top:8px" }, T("Automático segue o modo do celular.", "Automático sigue el modo del celular."))); }
+function saudacao() { const h = new Date().getHours(), n = ((S.perfil || {}).nome || "").split(" ")[0];
+  return (h < 5 ? T("Boa noite", "Buenas noches") : h < 12 ? T("Bom dia", "Buen día") : h < 19 ? T("Boa tarde", "Buenas tardes") : T("Boa noite", "Buenas noches")) + (n ? ", " + n : ""); }
+const loc = () => S.lang === "es" ? "es-AR" : "pt-BR";
+function dataLonga(d) { const t = d.toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }); return t.charAt(0).toUpperCase() + t.slice(1); }
+/* capas: arte própria por matéria; as outras ganham a inicial sobre um fundo neutro */
+const CAPAS = ["fisiologia", "microbiologia", "bioquimica", "ipc"];
+function capaIm(c) { return CAPAS.includes(c.id) ? el("span", { class: "im" }, el("img", { src: "assets/capas/" + c.id + ".svg", alt: "", loading: "lazy", width: "150", height: "150" }))
+  : el("span", { class: "im", style: "background-image:url(assets/capas/neutra.svg)" }, el("span", { class: "ini", "aria-hidden": "true" }, nomeM(c).charAt(0))); }
+/* eventos de um intervalo de dias: provas e compromissos, revisões e aulas (horários cadastrados no ⋯ de cada matéria) */
+function eventosEntre(d0, d1) { const E = {}, add = (d, x) => { if (d >= d0 && d <= d1) (E[d] = E[d] || []).push(x); }, h = hoje();
+  comps(true).forEach(p => { const d = p.dt.slice(0, 10), prova = !p.ref || ["exame", "parcial", "final"].includes(p.ref.tipo);
+    add(d, { k: prova ? "p" : "o", h: horaTxt(p.dt).replace(/^, /, ""), t: p.tipo + (p.titulo ? " · " + p.titulo : ""), sub: p.mid && d >= h ? oQueFalta(p.mid) : "", mid: p.mid, href: p.mid && M[p.mid] ? "#m-" + p.mid : "#agenda" }); });
+  for (const mid in M) temas(M[mid]).forEach(t => { const r = proxRev(mid, t); if (!r) return; const d = r.data < h ? h : r.data;
+    add(d, { k: "r", h: "", t: T("Revisar: ", "Repasar: ") + (t.curto || t.nome), sub: M[mid].nome, mid, href: "#t-" + mid + "-" + t.id }); });
+  CATALOGO.filter(c => anoDe(c) === anoAtual() && !fora(c)).forEach(c => { const e = efet(c), per = e.periodo;
+    e.horarios.forEach(x => { if (x.dia == null || !x.ini) return; for (let d = d0; d <= d1; d = addDays(d, 1)) {
+      if (new Date(d + "T12:00:00").getDay() !== +x.dia || (per && per.ini && per.fim && (d < per.ini || d > per.fim))) continue;
+      add(d, { k: "a", h: x.ini, t: (x.tipo && x.tipo !== "aula" ? T(...(TAULA[x.tipo] || TAULA.aula)) : T("Aula", "Clase")) + " · " + nomeM(c), sub: x.sala || "", mid: c.id, href: M[c.id] ? "#m-" + c.id : "#agenda" }); } }); });
+  for (const d in E) E[d].sort((a, b) => (a.h || "99").localeCompare(b.h || "99")); return E; }
+const pontos = l => { const ks = ["p", "a", "r", "o"].filter(k => (l || []).some(x => x.k === k)); return el("span", { class: "pts", "aria-hidden": "true" }, ks.map(k => el("i", { class: k }))); };
+let agDia = null, agMes = null;
+/* Início: os próximos 7 dias; tocar num dia abre a agenda nele */
+function faixaSemana() { const h = hoje(), ds = Array.from({ length: 7 }, (_, i) => addDays(h, i)), E = eventosEntre(ds[0], ds[6]), l = E[h] || [];
+  const nome = d => new Date(d + "T12:00:00").toLocaleDateString(loc(), { weekday: "short" }).replace(".", "");
+  const resumo = l.length ? l.slice(0, 2).map(x => (x.h ? x.h + " " : "") + x.t).join(" · ") + (l.length > 2 ? " +" + (l.length - 2) : "") : T("Hoje está livre.", "Hoy está libre.");
+  return el("section", { "aria-label": T("Próximos dias", "Próximos días") },
+    el("div", { class: "wk" }, ds.map(d => el("button", { type: "button", class: d === h ? "hj" : "", "aria-label": dataLonga(new Date(d + "T12:00:00")) + ((E[d] || []).length ? ", " + E[d].length + T(" itens", " ítems") : ""),
+      onclick: () => { agDia = d; agMes = d.slice(0, 7); location.hash = "#agenda"; } }, nome(d), el("b", null, String(+d.slice(8))), pontos(E[d])))),
+    el("div", { class: "wkf" }, el("p", null, resumo), el("a", { href: "#agenda", onclick: () => { agDia = h; agMes = h.slice(0, 7); } }, T("Ver mês", "Ver mes")))); }
+/* agenda mensal: escolher um dia mostra o que tem nele */
+function calMes() { const box = el("section", { class: "card", style: "margin-top:16px" });
+  function pinta(foco) { const sel = agDia || hoje(), base = agMes || sel.slice(0, 7), [y, mo] = base.split("-").map(Number), h = hoje();
+    const pri = new Date(y, mo - 1, 1), ini = addDays(iso(pri), -((pri.getDay() + 6) % 7)), dias = Array.from({ length: 42 }, (_, i) => addDays(ini, i));
+    while (dias.length > 35 && dias[dias.length - 7].slice(0, 7) !== base) dias.splice(-7);
+    const E = eventosEntre(dias[0], dias[dias.length - 1]), ir = n => { agMes = iso(new Date(y, mo - 1 + n, 1)).slice(0, 7); pinta(); };
+    const nomes = [1, 2, 3, 4, 5, 6, 0].map(i => new Date(2026, 1, i + 1).toLocaleDateString(loc(), { weekday: "short" }).replace(".", ""));
+    const l = E[sel] || [];
+    box.replaceChildren(el("div", { class: "mnav" }, el("button", { type: "button", "aria-label": T("Mês anterior", "Mes anterior"), onclick: () => ir(-1) }, "‹"),
+        el("b", { "aria-live": "polite" }, pri.toLocaleDateString(loc(), { month: "long", year: "numeric" })), el("button", { type: "button", "aria-label": T("Próximo mês", "Mes siguiente"), onclick: () => ir(1) }, "›")),
+      el("div", { class: "mes" }, nomes.map(n => el("span", { class: "dn", "aria-hidden": "true" }, n)),
+        dias.map(d => el("button", { type: "button", "data-d": d, class: (d.slice(0, 7) !== base ? "fora " : "") + (d === h ? "hj" : ""), "aria-pressed": String(d === sel),
+          "aria-label": dataLonga(new Date(d + "T12:00:00")) + ((E[d] || []).length ? ", " + E[d].length + T(" itens", " ítems") : ""), onclick: () => { agDia = d; if (d.slice(0, 7) !== base) agMes = d.slice(0, 7); pinta(d); } }, String(+d.slice(8)), pontos(E[d])))),
+      el("div", { class: "leg", "aria-hidden": "true" }, el("span", null, el("i", { class: "p" }), T("Prova", "Examen")), el("span", null, el("i", { class: "a" }), T("Aula", "Clase")), el("span", null, el("i", { class: "r" }), T("Revisão", "Repaso")), el("span", null, el("i", { class: "o" }), T("Outro", "Otro"))),
+      el("div", { class: "dia" }, el("h3", null, dataLonga(new Date(sel + "T12:00:00"))),
+        l.length ? l.map(x => el("a", { class: "it", href: x.href, "data-m": x.mid || "" }, el("span", { class: "h" }, x.h || "—"), el("span", null, el("b", null, x.t), x.sub ? el("span", { class: "k" }, x.sub) : null)))
+          : el("p", { class: "muted sm" }, T("Nada neste dia.", "Nada en este día."))));
+    if (foco) { const b = box.querySelector('[data-d="' + foco + '"]'); if (b) b.focus(); } }
+  pinta(); return box; }
+/* Início: estante com as matérias do ano atual */
+function estante() { const cs_ = CATALOGO.filter(c => anoDe(c) === anoAtual() && !oculta(c)).sort((a, b) => fav(b) - fav(a) || !!M[b.id] - !!M[a.id]);
+  if (!cs_.length) return null;
+  const sub = c => { const g = (S.grade || {})[c.id] || {}, p = provasDe(c).find(x => new Date(x[1]) > Date.now());
+    if (g.status === "repetir") return T("A repetir", "A rendir de nuevo") + (p ? " · " + fmt(p[1]) : "");
+    if (g.status === "aprovada") return T("Aprovada", "Aprobada") + (g.final != null ? " · " + g.final : "");
+    if (p) return T(...TIPO[p[0]]).split(" ")[0] + " " + fmt(p[1]);
+    return M[c.id] ? temas(M[c.id]).length + T(" temas", " temas") : T("Sem conteúdo ainda", "Sin contenido todavía"); };
+  return el("section", { class: "sec" }, el("div", { class: "shead" }, el("h2", null, T("Suas matérias", "Tus materias")), el("a", { href: "#explorar" }, T("Ver tudo", "Ver todo"))),
+    el("div", { class: "shelf" }, cs_.map(c => el("div", { class: "capa" + (M[c.id] ? "" : " vazia"), "data-m": c.id },
+      el("button", { type: "button", class: "capa", style: "width:auto", onclick: () => { location.hash = "#m-" + c.id; } }, capaIm(c), el("b", null, nomeM(c)), el("small", null, sub(c))),
+      el("button", { type: "button", class: "tmenu", "aria-label": T("Opções de ", "Opciones de ") + nomeM(c), onclick: () => menuMateria(c) }, dots()))))); }
+/* Explorar: busca em todos os temas + matérias por ano */
+let buscaTxt = "";
+const norm = x => (x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function vExplorar() { const out = el("div", { class: "res", "aria-live": "polite" });
+  const idx = Object.keys(M).flatMap(mid => temas(M[mid]).map(t => ({ mid, t, s: norm([t.nome, t.curto, t.sub, M[mid].nome].filter(Boolean).join(" ")) })));
+  const pinta = () => { const q = norm(buscaTxt.trim()); if (q.length < 2) { out.replaceChildren(); return; } const ws = q.split(/\s+/), r = idx.filter(x => ws.every(w => x.s.includes(w)));
+    out.replaceChildren(r.length ? el("div", { class: "tlist" }, r.slice(0, 40).map(x => el("a", { class: "trow", href: "#t-" + x.mid + "-" + x.t.id, "data-m": x.mid }, el("span", { class: "num" }, x.t.n),
+        el("span", null, el("span", { class: "tt" }, x.t.curto || x.t.nome), el("span", { class: "ts" }, M[x.mid].nome))))) : el("p", { class: "muted", style: "padding:8px 4px" }, T("Nada encontrado. Tente outra palavra.", "No se encontró nada. Probá otra palabra."))); };
+  const inp = el("input", { class: "busca", type: "search", enterkeyhint: "search", placeholder: T("Buscar tema ou matéria", "Buscar tema o materia"), "aria-label": T("Buscar tema ou matéria", "Buscar tema o materia"), value: buscaTxt, oninput: e => { buscaTxt = e.target.value; pinta(); } });
+  pinta();
+  return el("div", { class: "inner" }, el("header", { class: "saud" }, el("h1", null, T("Explorar", "Explorar")), el("span", { class: "kicker" }, idx.length + T(" temas em ", " temas en ") + Object.keys(M).length + T(" matérias", " materias"))),
+    inp, out, secaoMaterias()); }
+/* matéria: a final passou e não há resposta ainda → pergunta se passou; reprovou → fica ativa como "a repetir" */
+function finalPendente(c) { const g = (S.grade || {})[c.id] || {}; if (g.status === "aprovada" || g.status === "repetir" || g.oculta || (g.adiar && g.adiar > hoje())) return null;
+  const f = provasDe(c).filter(p => p[0] !== "p" && new Date(p[1]) <= Date.now()).sort((a, b) => new Date(a[1]) - new Date(b[1])).pop();
+  return f && Date.now() - new Date(f[1]) < 150 * 864e5 ? f : null; }
+function cardFinal(c) { const f = finalPendente(c); if (!f) return null; const box = el("section", { class: "final", "aria-live": "polite" });
+  const passo2 = () => box.replaceChildren(el("b", null, T("Parabéns! Quer manter os cartões desta matéria no treino?", "¡Felicitaciones! ¿Querés mantener las tarjetas de esta materia en la práctica?")),
+    el("p", { class: "sm muted" }, T("Manter ajuda a não esquecer para o ENAMED e o Revalida. Dá para mudar depois no ⋯ da matéria.", "Mantener ayuda a no olvidar para el ENAMED y el Revalida. Se puede cambiar después en el ⋯ de la materia.")),
+    el("div", { class: "row" }, el("button", { class: "btn solid", onclick: () => { setGrade(c.id, { status: "aprovada", manter: true }); render(); } }, T("Manter", "Mantener")),
+      el("button", { class: "btn", onclick: () => { setGrade(c.id, { status: "aprovada", manter: false }); render(); } }, T("Pausar", "Pausar"))));
+  box.append(el("b", null, T("A final foi em ", "El final fue el ") + fmt(f[1]) + T(". Você passou?", ". ¿Aprobaste?")),
+    el("div", { class: "row" }, el("button", { class: "btn solid", onclick: passo2 }, T("Passei", "Aprobé")),
+      el("button", { class: "btn", onclick: () => { setGrade(c.id, { status: "repetir" }); render(); } }, T("Não passei", "No aprobé")),
+      el("button", { class: "linkb", onclick: () => { setGrade(c.id, { adiar: addDays(hoje(), 3) }); render(); } }, T("Ainda não sei", "Todavía no sé"))));
+  return box; }
+function repetirLinha(c) { const g = (S.grade || {})[c.id] || {}; if (g.status !== "repetir") return null; const p = provasDe(c).find(x => new Date(x[1]) > Date.now());
+  return el("div", { class: "row", style: "align-items:center;margin-top:6px" }, el("span", { class: "badge rep" }, T("A repetir a final", "A rendir de nuevo el final")),
+    p ? el("span", { class: "sm muted" }, T("Nova data: ", "Nueva fecha: ") + fmt(p[1])) : el("button", { class: "pill", onclick: () => menuMateria(c) }, T("Marcar a nova data", "Marcar la nueva fecha"))); }
+/* tema: aba ENAMED e Revalida. Sem banco de questões aqui: um pedido pronto para o Claude da pessoa montar questões no estilo da prova */
+function abaRevalida(m, t) { const ped = T("Me faça 3 questões no estilo do ENAMED e do Revalida sobre \"", "Haceme 3 preguntas al estilo del ENAMED y del Revalida (Brasil) sobre \"") + t.nome + "\" (" + m.nome + T("). Use caso clínico curto, 4 alternativas e explicação de cada uma. Diga também em que grande área esse tema costuma cair e como ele aparece na prova.", "). Usá un caso clínico corto, 4 opciones y la explicación de cada una. Decime también en qué gran área suele caer este tema y cómo aparece en el examen.");
+  const st = el("span", { class: "sm muted", "aria-live": "polite" });
+  return el("section", { class: "card rail" }, el("span", { class: "ct" }, T("ENAMED e Revalida", "ENAMED y Revalida")),
+    el("p", null, T("As provas cobram casos clínicos curtos, com foco no SUS, nas áreas de clínica médica, cirurgia, ginecologia e obstetrícia, pediatria, medicina de família e saúde coletiva. Para treinar este tema nesse formato, mande este pedido para o seu Claude:", "Los exámenes evalúan casos clínicos cortos, con foco en el SUS, en clínica médica, cirugía, ginecología y obstetricia, pediatría, medicina familiar y salud colectiva. Para practicar este tema en ese formato, enviá este pedido a tu Claude:")),
+    el("p", { class: "rev-p" }, ped),
+    el("div", { class: "row" }, el("button", { class: "btn solid", onclick: () => { (navigator.clipboard ? navigator.clipboard.writeText(ped) : Promise.reject()).then(() => { st.textContent = T("Copiado. Cole na conversa com o Claude.", "Copiado. Pegalo en la conversación con Claude."); }).catch(() => { st.textContent = T("Não deu para copiar. Selecione o texto acima.", "No se pudo copiar. Seleccioná el texto de arriba."); }); } }, T("Copiar pedido", "Copiar pedido")), st),
+    el("p", { class: "sm muted" }, T("Pela lei de 06/11/2026, o ENAMED passa a substituir a etapa teórica do Revalida; a etapa prática continua. Confira as regras do seu caso perto da formatura.", "Según la ley del 06/11/2026, el ENAMED reemplaza la etapa teórica del Revalida; la etapa práctica sigue. Confirmá las reglas de tu caso cerca de la graduación."))); }
 function render() {
   const h = location.hash.slice(1), p = h.split("-"); let v, nav = "inicio";
   if (PUBLICO && (!S.aceite || verPriv)) v = vPriv();
   else if (p[0] === "m" && (M[p[1]] || CATALOGO.some(x => x.id === p[1]))) { v = vMateria(p[1], p[2]); nav = "m"; } else if (p[0] === "t" && tema(p[1], p[2])) { v = vTema(p[1], p[2], p[3]); nav = "m"; }
-  else if (h === "cartoes") { v = vCartoes(); nav = "cartoes"; } else if (h === "agenda") v = vAgenda(); else if (h === "perfil") { v = vPerfil(); nav = "perfil"; } else v = vInicio();
+  else if (h === "cartoes") { v = vCartoes(); nav = "cartoes"; } else if (h === "explorar") { v = vExplorar(); nav = "explorar"; } else if (h === "agenda") v = vAgenda(); else if (h === "perfil") { v = vPerfil(); nav = "perfil"; } else v = vInicio();
   view.replaceChildren(v); document.documentElement.style.setProperty("--barh", barh() + "px");
   document.documentElement.lang = S.lang === "es" ? "es" : "pt-BR";
   document.getElementById("navI").textContent = document.getElementById("bnI").textContent = T("Início", "Inicio");
-  document.getElementById("navC").textContent = document.getElementById("bnC").textContent = T("Cartões", "Tarjetas");
-  document.getElementById("navP").textContent = document.getElementById("bnP").textContent = T("Perfil", "Perfil");
-  const bm = document.getElementById("bnM"); bm.textContent = T("Matéria", "Materia"); if (nav === "m") bm.setAttribute("href", "#m-" + p[1]);
+  document.getElementById("navE").textContent = document.getElementById("bnE").textContent = T("Explorar", "Explorar");
+  document.getElementById("navC").textContent = document.getElementById("bnC").textContent = T("Revisar", "Repasar");
+  document.getElementById("navP").textContent = document.getElementById("bnP").textContent = T("Você", "Vos");
+  aplicaTema();
   document.getElementById("foot").textContent = PUBLICO ? T("Resumos de estudo feitos por alunos, com base no Costanzo e em guias de estudo. Não substituem o livro nem as aulas: confira sempre com o material oficial. Sem entrar com Google, o progresso fica só neste aparelho.", "Resúmenes de estudio hechos por alumnos, basados en el Costanzo y en guías de estudio. No reemplazan el libro ni las clases: confirma siempre con el material oficial. Sin entrar con Google, el progreso queda solo en este dispositivo.") : T("Modelo simplificado para estudo, feito a partir das suas anotações. Confira sempre com o livro adotado ou com o professor.", "Modelo simplificado para estudiar, hecho a partir de tus apuntes. Confirma siempre con el libro adoptado o con el profesor.");
   if (PUBLICO) document.getElementById("foot").append(" ", el("button", { class: "linkb", onclick: () => { verPriv = true; render(); scrollTo(0, 0); } }, T("Privacidade e dados", "Privacidad y datos")));
-  document.querySelectorAll(".bn a").forEach(a => { if (a.dataset.n === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const navAt = nav === "m" ? "explorar" : nav;
+  document.querySelectorAll(".bn a, .bar .pill[data-n]").forEach(a => { if (a.dataset.n === navAt) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.querySelectorAll(".lang").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === S.lang)));
   presenca();
 }
@@ -1170,7 +1345,7 @@ function vMateriaVazia(c) { return el("div", { class: "inner", "data-m": c.id },
     el("div", { class: "htop" }, el("h1", null, nomeM(c)), el("button", { class: "pill dotsb", "aria-label": T("Opções da matéria", "Opciones de la materia"), onclick: () => menuMateria(c) }, dots()))), sumario(c, null)); }
 
 /* ===== menu ⋮ de cada matéria ===== */
-const SIT = { cursando: ["Estou cursando", "La estoy cursando"], outro_ano: ["Vou cursar em outro ano", "La voy a cursar otro año"], nao_sei: ["Ainda não sei", "Todavía no sé", "Fica em “Extra” até você decidir", "Queda en “Extra” hasta que decidas"], aprovada: ["Já fui aprovada(o)", "Ya la aprobé", "O conteúdo continua aqui; as revisões e os cartões dela saem do seu dia", "El contenido sigue acá; sus repasos y tarjetas salen de tu día"], oculta: ["Não mostrar", "No mostrar"] };
+const SIT = { cursando: ["Estou cursando", "La estoy cursando"], repetir: ["Vou repetir a final", "Voy a rendir de nuevo el final", "Continua ativa para estudar. Marque a nova data em Datas das provas.", "Sigue activa para estudiar. Marcá la nueva fecha en Fechas de los exámenes."], outro_ano: ["Vou cursar em outro ano", "La voy a cursar otro año"], nao_sei: ["Ainda não sei", "Todavía no sé", "Fica em “Extra” até você decidir", "Queda en “Extra” hasta que decidas"], aprovada: ["Já fui aprovada(o)", "Ya la aprobé", "O conteúdo continua aqui; as revisões e os cartões dela saem do seu dia", "El contenido sigue acá; sus repasos y tarjetas salen de tu día"], oculta: ["Não mostrar", "No mostrar"] };
 function menuMateria(c) {
   const g = (S.grade || {})[c.id] || {}, sn = snap(c).v, e = efet(c), sitAt = g.oculta ? "oculta" : g.status || (anoDe(c) !== c.ano ? "outro_ano" : "cursando");
   let hor = e.horarios.map(x => Object.assign({}, x)), prov = e.provas.map(x => x.slice());
@@ -1185,7 +1360,10 @@ function menuMateria(c) {
   const anoSelN = el("select", { "aria-label": T("Em que ano", "En qué año") }, [1, 2, 3, 4, 5, 6].map(a => el("option", { value: String(a), selected: a === (anoDe(c) === 7 ? c.ano : anoDe(c)) }, a + "º " + T("ano", "año"))));
   const anoBox = fld(T("Em que ano", "En qué año"), anoSelN); anoBox.hidden = sitAt !== "outro_ano";
   const fNota = el("input", { type: "number", min: "0", max: "10", step: "0.1", inputmode: "decimal", value: g.final != null ? String(g.final) : "" });
-  const notaBox = fld(T("Nota final (opcional)", "Nota final (opcional)"), fNota); notaBox.hidden = sitAt !== "aprovada";
+  const fManter = el("input", { type: "checkbox", class: "sw", role: "switch", checked: !!g.manter });
+  const notaBox = el("div", { class: "grp" }, fld(T("Nota final (opcional)", "Nota final (opcional)"), fNota),
+    el("label", { class: "opt" }, el("span", { class: "t" }, T("Manter os cartões no treino", "Mantener las tarjetas en la práctica"), el("small", null, T("Ajuda a não esquecer para o ENAMED e o Revalida", "Ayuda a no olvidar para el ENAMED y el Revalida"))), fManter));
+  notaBox.hidden = sitAt !== "aprovada";
   const fProf = el("input", { maxlength: "60", placeholder: T("Ex.: Dra. Gómez", "Ej.: Dra. Gómez"), value: e.prof || "" });
   const fCom = el("input", { maxlength: "20", placeholder: T("Ex.: B", "Ej.: B"), value: g.comissao || "" });
   const fObs = el("textarea", { rows: "2", maxlength: "300", placeholder: T("Particularidades: sala, grupos, prática em semanas pares…", "Particularidades: aula, grupos, práctica en semanas pares…") }); fObs.value = e.obs || "";
@@ -1219,6 +1397,7 @@ function menuMateria(c) {
     n.oculta = k === "oculta"; n.status = k === "oculta" ? g.status || null : k;
     const aqui = anoDe(c) === 7 ? (anoAtual() === 7 ? c.ano : anoAtual()) : anoDe(c);
     n.ano = k === "nao_sei" ? 7 : k === "outro_ano" ? +anoSelN.value : aqui;
+    n.manter = k === "aprovada" ? fManter.checked : !!g.manter;
     n.final = k === "aprovada" && fNota.value !== "" ? Math.max(0, Math.min(10, +fNota.value)) : (k === "aprovada" ? null : g.final ?? null);
     setGrade(c.id, n); fechaF(); render(); };
   abrirFolha(fecha => { fechaF = fecha; return folha(nomeM(c), [rotAno(anoDe(c)), sn.turma ? T("dados da turma ", "datos del turno ") + sn.turma : null].filter(Boolean), [
@@ -1290,7 +1469,8 @@ function vAgenda() {
         p.ref ? el("button", { class: "pill", onclick: e => { const b = e.currentTarget; if (!b.dataset.ok) { b.dataset.ok = "1"; b.textContent = T("Toque de novo para excluir", "Tocá de nuevo para eliminar"); return; } S.agenda = S.agenda.filter(a => a !== p.ref); save(); render(); } }, T("Excluir", "Eliminar")) : null)); };
   return el("div", { class: "inner" }, el("header", { class: "mhead" }, el("a", { class: "pill", href: "#inicio", style: "align-self:flex-start" }, "← " + T("Início", "Inicio")),
       el("h1", null, T("Agenda", "Agenda")), el("p", { class: "muted" }, T("Provas do curso e os seus compromissos, com o que ainda falta estudar para cada um.", "Exámenes de la carrera y tus compromisos, con lo que todavía falta estudiar para cada uno."))),
-    el("div", { class: "row", style: "margin-top:14px" }, el("button", { class: "btn solid", onclick: () => { formAberto = !formAberto; render(); if (formAberto) document.getElementById("ag-tipo").focus(); } }, "+ " + T("Incluir novo compromisso", "Agregar nuevo compromiso"))),
+    calMes(),
+    el("div", { class: "row", style: "margin-top:14px" }, el("button", { class: "btn solid", onclick: () => { formAberto = !formAberto; render(); if (formAberto) { const fd = document.getElementById("ag-data"); if (fd && agDia) fd.value = agDia; document.getElementById("ag-tipo").focus(); } } }, "+ " + T("Incluir novo compromisso", "Agregar nuevo compromiso"))),
     el("div", { style: "display:flex;flex-direction:column;gap:12px;margin-top:14px" }, form, semana(),
       fut.length ? fut.map(p => cartao(p, false)) : el("p", { class: "muted" }, T("Nenhum compromisso futuro.", "Ningún compromiso futuro."))),
     pas.length ? el("section", { class: "sec" }, el("details", { class: "mini-sec" }, el("summary", null, T("Já passaram", "Ya pasaron"), el("small", null, "(" + pas.length + ")")),
@@ -1335,7 +1515,8 @@ function vPerfil() {
     if (CAP.nuvem && logado) { try { if (fOk.checked) { await CAP.nuvem.perfil(resumoPerfil()); msg = T("Perfil salvo neste aparelho e na nuvem.", "Perfil guardado en este dispositivo y en la nube."); } else await CAP.nuvem.perfil(null); } catch (e) { msg = T("Salvo neste aparelho. Não consegui enviar para a nuvem agora.", "Guardado en este dispositivo. No pude enviarlo a la nube ahora."); } }
     else if (fOk.checked) msg += " " + T("Para guardar na nuvem, aceite a conexão online e entre com Google.", "Para guardarlo en la nube, aceptá la conexión en línea y entrá con Google.");
     st.textContent = msg; };
-  return el("div", { class: "inner" }, el("header", { class: "mhead" }, el("h1", null, T("Perfil", "Perfil")), el("p", { class: "muted" }, T("Tudo aqui é opcional e fica neste aparelho. Só sai daqui se você aceitar compartilhar o perfil, lá embaixo.", "Todo acá es optativo y queda en este dispositivo. Solo sale de acá si aceptás compartir el perfil, más abajo."))),
+  return el("div", { class: "inner" }, el("header", { class: "mhead" }, el("h1", null, T("Você", "Vos")), el("p", { class: "muted" }, T("Tudo aqui é opcional e fica neste aparelho. Só sai daqui se você aceitar compartilhar o perfil, lá embaixo.", "Todo acá es optativo y queda en este dispositivo. Solo sale de acá si aceptás compartir el perfil, más abajo."))),
+    aparencia(),
     el("section", { class: "sec" }, el("h2", null, T("Sua evolução", "Tu evolución")),
       el("div", { class: "stats", style: "grid-template-columns:repeat(auto-fit,minmax(110px,1fr))" }, tile(E.seq, T(E.seq === 1 ? "dia seguido" : "dias seguidos", E.seq === 1 ? "día seguido" : "días seguidos")),
         tile(E.s7[0], T("cartões em 7 dias", "tarjetas en 7 días")), tile(E.s7[0] ? Math.round(E.s7[1] / E.s7[0] * 100) + "%" : "—", T("de acertos", "de aciertos")),
@@ -1519,6 +1700,9 @@ async function ligar() {
   CAP.pronto = true; render(); renderOnline();
 }
 document.getElementById("homeBtn").addEventListener("click", () => { location.hash = "#inicio"; });
+document.getElementById("temaBtn").addEventListener("click", () => { S.aparencia = escuro() ? "claro" : "escuro"; save(); aplicaTema(); });
+if (window.matchMedia) { const mqT = matchMedia("(prefers-color-scheme: dark)"); if (mqT.addEventListener) mqT.addEventListener("change", () => { if ((S.aparencia || "auto") === "auto") aplicaTema(); }); }
+aplicaTema();
 document.querySelectorAll(".lang").forEach(b => b.addEventListener("click", () => { S.lang = b.dataset.l; save(); carregar(); render(); renderOnline(); }));
 addEventListener("hashchange", () => { avisoTopo = null; render(); scrollTo(0, 0); });
 view.replaceChildren(el("p", { class: "muted", style: "padding:40px 0" }, T("Carregando…", "Cargando…")));
