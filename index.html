@@ -522,7 +522,6 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 .op2 { display: flex; flex-direction: column; gap: 2px; text-align: left; width: 100%; padding: 14px; border: 1px solid var(--ln); border-radius: 14px; background: var(--s1); color: var(--tx); font: inherit; cursor: pointer }
 .op2 b { font-size: 15px }
 .ia2 textarea { width: 100%; min-height: 110px; border-radius: 14px; border: 1px solid var(--ln); background: var(--s1); color: var(--tx); font: 16px/1.45 var(--fb); padding: 12px 14px; resize: vertical }
-.conta-fim.conta-topo { margin-top: 10px; padding: 14px; border: 1px solid var(--ln); border-radius: 16px; background: var(--s1) }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -541,7 +540,7 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
     <a class="av2" id="avBtn" href="#perfil" data-n="perfil"></a><button class="tbtn" id="temaBtn" type="button"></button>
     <div class="langs" role="group" aria-label="Idioma / Idioma"><button class="lang" data-l="pt">PT</button><button class="lang" data-l="es">ES</button></div>
   </div></div>
-  <div class="gut"><div class="inner online" id="online" hidden></div></div>
+  <div class="gut" id="onlineWrap"><div class="inner online" id="online" hidden></div></div>
   <main id="view" class="gut"></main>
   <footer class="gut" id="foot"></footer>
   <nav class="bn" aria-label="Seções"><a href="#inicio" data-n="inicio"><span id="bnI"></span></a><a href="#explorar" data-n="explorar"><span id="bnE"></span></a><a href="#ia" data-n="ia"><span id="bnX"></span></a><a href="#cartoes" data-n="cartoes"><span id="bnC"></span></a><a href="#agenda" data-n="agenda"><span id="bnA"></span></a></nav>
@@ -1247,7 +1246,7 @@ function vHome() {
       el("button", { type: "button", onclick: () => iniciar(nf ? "flag" : "todos") }, ico("alvo"), el("b", { style: "font-size:15px" }, T("Só os que errei", "Solo las que fallé")), el("span", { class: "mu", style: "font-size:12px" }, nf ? nf + T(" cartões com (!)", " tarjetas con (!)") : T("Nenhum erro marcado", "Ningún error marcado")))),
     mats.length > 1 ? el("div", { class: "shelf2", role: "group", "aria-label": T("Filtrar por matéria", "Filtrar por materia"), style: "gap:8px" },
       [["tudo", T("Tudo", "Todo")]].concat(mats.map(c => [c.id, nomeM(c)])).map(x => el("button", { type: "button", class: "ch2", "aria-pressed": String(filtroIni === x[0]), onclick: () => { filtroIni = x[0]; render(); } }, x[1]))) : null,
-    hero, pertoProva(), continuarSec(alvo.length ? alvo[0] + ":" + proxTema(alvo[0]).id : ""), revSec, matSec, uniSec);
+    hero, pertoProva(), continuarSec(alvo.length ? alvo[0] + ":" + proxTema(alvo[0]).id : ""), revSec, matSec, uniSec, contaTopo());
 }
 /* matéria a repetir: lembrete no Início */
 function cardsRepetir() { const l = CATALOGO.filter(c => ((S.grade || {})[c.id] || {}).status === "repetir"); if (!l.length) return null;
@@ -1611,6 +1610,7 @@ function render() {
   { const av = document.getElementById("avBtn"), ini = ((S.perfil || {}).nome || (CAP.conta && !CAP.conta.anon && CAP.conta.nome) || "").trim().charAt(0).toUpperCase();
     if (av) { av.setAttribute("aria-label", T("Você: perfil, números e medalhas", "Vos: perfil, números y medallas")); if (ini) av.textContent = ini; else av.innerHTML = svgNav(NAVI.perfil); } }
   aplicaTema(); cabecalho(h);
+  { const ow = document.getElementById("onlineWrap"); if (ow) ow.hidden = h !== "perfil"; } /* quantas pessoas estão usando: só no Você */
   document.querySelectorAll(".bn a").forEach(a => { if (!a.querySelector("svg")) a.insertAdjacentHTML("afterbegin", svgNav(NAVI[a.dataset.n])); });
   const avisoTxt = PUBLICO ? T("Resumos de estudo feitos por alunos, com base no Costanzo e em guias de estudo. Não substituem o livro nem as aulas: confira sempre com o material oficial. Sem entrar com Google, o progresso fica só neste aparelho.", "Resúmenes de estudio hechos por alumnos, basados en el Costanzo y en guías de estudio. No reemplazan el libro ni las clases: confirma siempre con el material oficial. Sin entrar con Google, el progreso queda solo en este dispositivo.") : T("Modelo simplificado para estudo, feito a partir das suas anotações. Confira sempre com o livro adotado ou com o professor.", "Modelo simplificado para estudiar, hecho a partir de tus apuntes. Confirma siempre con el libro adoptado o con el profesor.");
   document.getElementById("foot").replaceChildren(el("button", { class: "linkb", style: "min-height:44px", onclick: () => abrirFolha(fecha => folha(T("Sobre o Atlas", "Sobre el Atlas"), [], [el("p", null, avisoTxt)],
@@ -1985,9 +1985,8 @@ function vPerfil() {
     if (CAP.nuvem && logado) { try { if (fOk.checked) { await CAP.nuvem.perfil(resumoPerfil()); msg = T("Perfil salvo neste aparelho e na nuvem.", "Perfil guardado en este dispositivo y en la nube."); } else await CAP.nuvem.perfil(null); } catch (e) { msg = T("Salvo neste aparelho. Não consegui enviar para a nuvem agora.", "Guardado en este dispositivo. No pude enviarlo a la nube ahora."); } }
     else if (fOk.checked) msg += " " + T("Para guardar na nuvem, aceite a conexão online e entre com Google.", "Para guardarlo en la nube, aceptá la conexión en línea y entrá con Google.");
     st.textContent = msg; };
-  const conta = contaPerfil(); if (conta) conta.classList.add("conta-topo");
   return el("div", { class: "inner" }, el("h1", { class: "sf", style: "font-size:36px;padding-top:6px" }, T("Você", "Vos")),
-    conta, aparencia(), el("p", { class: "mu", style: "margin:22px 0 0;font-size:14px" }, T("Perfil: tudo aqui é opcional e fica neste aparelho. Só sai daqui se você aceitar compartilhar o perfil, lá embaixo.", "Perfil: todo acá es optativo y queda en este dispositivo. Solo sale de acá si aceptás compartir el perfil, más abajo.")),
+    aparencia(), el("p", { class: "mu", style: "margin:22px 0 0;font-size:14px" }, T("Perfil: tudo aqui é opcional e fica neste aparelho. Só sai daqui se você aceitar compartilhar o perfil, lá embaixo.", "Perfil: todo acá es optativo y queda en este dispositivo. Solo sale de acá si aceptás compartir el perfil, más abajo.")),
     el("details", { class: "sec2" }, el("summary", { class: "rb ln" }, el("b", null, T("Sua evolução", "Tu evolución"))),
       el("div", { class: "stats", style: "grid-template-columns:repeat(auto-fit,minmax(110px,1fr))" }, tile(E.seq, T(E.seq === 1 ? "dia seguido" : "dias seguidos", E.seq === 1 ? "día seguido" : "días seguidos")),
         tile(E.s7[0], T("cartões em 7 dias", "tarjetas en 7 días")), tile(E.s7[0] ? Math.round(E.s7[1] / E.s7[0] * 100) + "%" : "—", T("de acertos", "de aciertos")),
@@ -2005,7 +2004,7 @@ function vPerfil() {
         el("div", { class: "row" }, el("button", { class: "btn solid", onclick: salvar }, T("Salvar perfil", "Guardar perfil")), st),
         el("p", { class: "sm muted" }, T("Sem marcar o aceite, o perfil, a agenda e as notas ficam só neste aparelho. ", "Sin marcar la aceptación, el perfil, la agenda y las notas quedan solo en este dispositivo. "), PUBLICO ? el("button", { class: "linkb", onclick: () => { verPriv = true; render(); scrollTo(0, 0); } }, T("Privacidade e dados", "Privacidad y datos")) : null))),
     CAP.conta && CAP.conta.admin ? el("details", { class: "sec2" }, el("summary", { class: "rb ln" }, el("b", null, T("Alunos (só administradores)", "Alumnos (solo administradores)"))), painelAlunos()) : null,
-    null);
+    contaPerfil());
 }
 let formNota = false;
 function secNotas() {
