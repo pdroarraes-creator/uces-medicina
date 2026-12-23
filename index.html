@@ -485,6 +485,10 @@ body { padding-bottom: 0 !important }
 .final2 { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--ln) }
 .final2 .row2 { display: flex; gap: 8px; flex-wrap: wrap } .final2 .row2 > * { flex: 1; min-height: 42px }
 main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
+.sec2 > summary { list-style: none; cursor: pointer; justify-content: space-between; font-size: 16px } .sec2 > summary::-webkit-details-marker { display: none }
+.sec2 > summary::after { content: "›"; color: var(--mu); font-size: 20px; transition: transform .2s } .sec2[open] > summary::after { transform: rotate(90deg) }
+.sec2[open] > summary { border-bottom-color: transparent } .sec2 > :not(summary) { margin-top: 12px }
+.sec2 + .sec2, .sec2 { margin-top: 0 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
 </style>
 
@@ -1118,7 +1122,7 @@ function dataLonga(d) { const t = d.toLocaleDateString(loc(), { weekday: "long",
 const CAPAS = ["fisiologia", "microbiologia", "bioquimica", "ipc"];
 function capa(mid, w, h, r, num, numPx) { const c = CATALOGO.find(x => x.id === mid), st = "width:" + w + ";height:" + h + ";border-radius:" + r + "px";
   return CAPAS.includes(mid) ? el("span", { class: "cvb", style: st }, el("img", { src: "assets/capas/" + mid + ".svg", alt: "", loading: "lazy" }), num ? el("span", { class: "num", style: "font-size:" + (numPx || 22) + "px" }, num) : null)
-    : el("span", { class: "cvb", style: st + ";background-image:url(assets/capas/neutra.svg)" }, el("span", { class: "ini", style: "font-size:" + (/%$/.test(h) ? "3rem" : "calc(" + h + " * .45)"), "aria-hidden": "true" }, c ? nomeM(c).charAt(0) : "·"), num ? el("span", { class: "num", style: "font-size:" + (numPx || 22) + "px" }, num) : null); }
+    : el("span", { class: "cvb", style: st + ";background-image:url(assets/capas/neutra.svg)" }, /%$/.test(h) ? null : el("span", { class: "ini", style: "font-size:calc(" + h + " * .45)", "aria-hidden": "true" }, c ? nomeM(c).charAt(0) : "·"), num ? el("span", { class: "num", style: "font-size:" + (numPx || 22) + "px" }, num) : null); }
 /* situação de um tema: novo, revisar hoje, revisar depois ou em dia */
 function stTema(mid, t) { const r = proxRev(mid, t), h = hoje();
   if (!dataEstudo(mid, t)) return { cor: "var(--novo)", txt: T("Novo", "Nuevo") };
@@ -1237,11 +1241,11 @@ function vExplorar() { const out = el("div", { style: "display:flex;flex-directi
   const inp = el("input", { type: "search", enterkeyhint: "search", placeholder: T("Tema, matéria ou palavra", "Tema, materia o palabra"), "aria-label": T("Buscar tema ou matéria", "Buscar tema o materia"), value: buscaTxt, oninput: e => { buscaTxt = e.target.value; pinta(); } });
   const ano = anoExp || anoAtual(), lista = CATALOGO.filter(c => anoDe(c) === ano && (editGrade || !oculta(c))), ocultas = CATALOGO.filter(c => anoDe(c) === ano && oculta(c)).length;
   const metaM = c => { const g = (S.grade || {})[c.id] || {}; if (g.status === "repetir") return T("A repetir", "A rendir de nuevo"); if (g.status === "aprovada") return T("Aprovada", "Aprobada"); return M[c.id] ? M[c.id].unidades.length + T(" unidades · ", " unidades · ") + temas(M[c.id]).length + T(" temas", " temas") : T("Sem conteúdo ainda", "Sin contenido todavía"); };
-  naoBusca.append(el("div", { class: "shelf2", role: "group", "aria-label": T("Ano do curso", "Año de la carrera"), style: "padding:0;gap:8px" }, anosVis().map(a => el("button", { type: "button", class: "ch2", "aria-pressed": String(a === ano), onclick: () => { anoExp = a; editGrade = false; render(); } }, a === 7 ? "Extra" : a + "º " + T("ano", "año")))),
+  naoBusca.append(...[el("div", { class: "shelf2", role: "group", "aria-label": T("Ano do curso", "Año de la carrera"), style: "padding:0;gap:8px" }, anosVis().map(a => el("button", { type: "button", class: "ch2", "aria-pressed": String(a === ano), onclick: () => { anoExp = a; editGrade = false; render(); } }, a === 7 ? "Extra" : a + "º " + T("ano", "año")))),
     el("h2", { class: "h2" }, T("Matérias do ", "Materias de ") + rotAno(ano)),
     editGrade ? secaoMaterias() : lista.length ? el("div", { class: "grid2" }, lista.map(c => el("a", { class: "tl2", href: "#m-" + c.id }, capa(c.id, "100%", "100%", 0),
       el("span", { class: "ov" }, el("span", { class: "sf", style: "font-size:20px;line-height:1.05" }, nomeM(c)), el("span", { style: "font-size:12px;font-weight:600;color:#d6d8de" }, metaM(c)))))) : el("p", { class: "mu", style: "font-size:14px" }, T("Nenhuma matéria neste ano.", "Ninguna materia en este año.")),
-    ocultas || editGrade ? el("button", { type: "button", class: "bo", style: "align-self:flex-start;min-height:42px", onclick: () => { editGrade = !editGrade; render(); } }, editGrade ? T("Pronto", "Listo") : T("Matérias ocultas (", "Materias ocultas (") + ocultas + ")") : null);
+    ocultas || editGrade ? el("button", { type: "button", class: "bo", style: "align-self:flex-start;min-height:42px", onclick: () => { editGrade = !editGrade; render(); } }, editGrade ? T("Pronto", "Listo") : T("Matérias ocultas (", "Materias ocultas (") + ocultas + ")") : null].filter(Boolean));
   pinta();
   return el("div", { class: "v2 px", style: "gap:18px" }, el("h1", { class: "sf", style: "font-size:36px" }, T("Explorar", "Explorar")), el("label", { class: "busca2" }, ico("busca"), inp), out, naoBusca); }
 
@@ -1832,7 +1836,7 @@ function vPerfil() {
     st.textContent = msg; };
   return el("div", { class: "inner" }, el("h1", { class: "sf", style: "font-size:36px;padding-top:6px" }, T("Você", "Vos")),
     aparencia(), el("p", { class: "mu", style: "margin:22px 0 0;font-size:14px" }, T("Perfil: tudo aqui é opcional e fica neste aparelho. Só sai daqui se você aceitar compartilhar o perfil, lá embaixo.", "Perfil: todo acá es optativo y queda en este dispositivo. Solo sale de acá si aceptás compartir el perfil, más abajo.")),
-    el("section", { class: "sec" }, el("h2", null, T("Sua evolução", "Tu evolución")),
+    el("details", { class: "sec2" }, el("summary", { class: "rb ln" }, el("b", null, T("Sua evolução", "Tu evolución"))),
       el("div", { class: "stats", style: "grid-template-columns:repeat(auto-fit,minmax(110px,1fr))" }, tile(E.seq, T(E.seq === 1 ? "dia seguido" : "dias seguidos", E.seq === 1 ? "día seguido" : "días seguidos")),
         tile(E.s7[0], T("cartões em 7 dias", "tarjetas en 7 días")), tile(E.s7[0] ? Math.round(E.s7[1] / E.s7[0] * 100) + "%" : "—", T("de acertos", "de aciertos")),
         tile(E.vistos + "/" + E.total, T("temas vistos", "temas vistos")), tile(E.revs, T("revisões feitas", "repasos hechos")), tile(E.flags, T("cartões com (!)", "tarjetas con (!)")), tile(E.media != null ? E.media.toFixed(1) : "—", T("média das notas", "promedio de notas"))),
@@ -1840,15 +1844,15 @@ function vPerfil() {
         el("div", { class: "barras", role: "img", "aria-label": T("Cartões por dia nos últimos 14 dias: ", "Tarjetas por día en los últimos 14 días: ") + E.ds.map(d => d.slice(8) + "/" + d.slice(5, 7) + " " + E.n(d)).join(", ") },
           E.ds.map(d => el("div", null, el("b", null, E.n(d) ? String(E.n(d)) : ""), el("i", { style: "height:" + Math.round(E.n(d) / E.max * 100) + "%" + (P.meta && E.n(d) >= P.meta ? ";background:var(--gr)" : "") }), el("small", null, d.slice(8)))))),
       ),
-    el("section", { class: "sec" }, el("h2", null, T("Notas", "Notas")), secNotas()),
-    el("section", { class: "sec" }, el("h2", null, T("Seus dados", "Tus datos")),
+    el("details", { class: "sec2" }, el("summary", { class: "rb ln" }, el("b", null, T("Notas", "Notas"))), secNotas()),
+    el("details", { class: "sec2" }, el("summary", { class: "rb ln" }, el("b", null, T("Seus dados", "Tus datos"))),
       el("div", { class: "card" }, el("div", { class: "form" }, el("label", null, T("Nome", "Nombre"), fNome), el("label", null, T("Telefone (opcional)", "Teléfono (opcional)"), fTel),
           el("label", null, T("Ano em que começou o curso", "Año en que empezaste la carrera"), fIni), el("label", null, T("Meta de cartões por dia", "Meta de tarjetas por día"), fMeta),
           el("label", null, T("Área de interesse", "Área de interés"), fInt), el("label", null, T("Depois de formar", "Después de recibirte"), fPais),
           PUBLICO ? el("label", { class: "tudo chk", for: "pf-ok" }, fOk, el("span", null, T("Aceito guardar este perfil na nuvem (Firebase, servidores em São Paulo), junto com um resumo da minha evolução (sequência de dias, cartões na semana e média das notas). Além de mim, só os administradores do atlas podem ver, para acompanhar o grupo. Posso desmarcar ou apagar quando quiser.", "Acepto guardar este perfil en la nube (Firebase, servidores en San Pablo), junto con un resumen de mi evolución (racha de días, tarjetas en la semana y promedio de notas). Además de mí, solo los administradores del atlas pueden verlo, para acompañar al grupo. Puedo desmarcarlo o borrarlo cuando quiera."))) : null),
         el("div", { class: "row" }, el("button", { class: "btn solid", onclick: salvar }, T("Salvar perfil", "Guardar perfil")), st),
         el("p", { class: "sm muted" }, T("Sem marcar o aceite, o perfil, a agenda e as notas ficam só neste aparelho. ", "Sin marcar la aceptación, el perfil, la agenda y las notas quedan solo en este dispositivo. "), PUBLICO ? el("button", { class: "linkb", onclick: () => { verPriv = true; render(); scrollTo(0, 0); } }, T("Privacidade e dados", "Privacidad y datos")) : null))),
-    CAP.conta && CAP.conta.admin ? el("section", { class: "sec" }, el("h2", null, T("Alunos (só administradores)", "Alumnos (solo administradores)")), painelAlunos()) : null,
+    CAP.conta && CAP.conta.admin ? el("details", { class: "sec2" }, el("summary", { class: "rb ln" }, el("b", null, T("Alunos (só administradores)", "Alumnos (solo administradores)"))), painelAlunos()) : null,
     contaPerfil());
 }
 let formNota = false;
