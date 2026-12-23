@@ -4,9 +4,9 @@
 <title>Atlas de Medicina</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
-<link rel="apple-touch-icon" href="icone-192.png">
-<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=2027.3">
+<link rel="apple-touch-icon" href="icone-192.png?v=2027.3">
+<link rel="manifest" href="manifest.json?v=2027.3">
 <meta name="theme-color" content="#f5f3ee">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
 </head>
@@ -45,7 +45,7 @@ button:focus-visible, [tabindex]:focus-visible, summary:focus-visible, textarea:
 [data-m="fisiologia"] { --c: var(--vi); --cs: var(--vi-s) } [data-m="microbiologia"] { --c: var(--gr); --cs: var(--gr-s) }
 [data-m="bioquimica"] { --c: var(--am); --cs: var(--am-s) } [data-m="ipc"] { --c: var(--bl); --cs: var(--bl-s) }
 [data-m="profissionalismo"] { --c: var(--rs); --cs: var(--rs-s) }
-#app { --c: var(--vi); --cs: var(--vi-s) }
+#app { --c: var(--mar); --cs: var(--mar-s) }
 .gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
 .inner { max-width: 1120px; margin: 0 auto }
 .muted { color: var(--muted) } .sm { font-size: .9rem }
@@ -243,7 +243,7 @@ textarea.ta { width: 100%; font: inherit; font-size: .98rem; color: var(--ink); 
 .deck { max-width: 760px; margin: 0 auto; padding-block: 24px 30px; display: flex; flex-direction: column; gap: 14px }
 .chips { display: flex; flex-wrap: wrap; gap: 8px }
 .chip { font: 600 .86rem var(--fb); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; min-height: 38px }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.chip[aria-pressed="true"] { background: var(--mar); color: var(--on-mar); border-color: var(--mar) }
 .fc { min-height: 300px; justify-content: space-between; border-radius: 24px; padding: 24px; box-shadow: var(--sh) }
 .fc .q { font: 700 clamp(1.15rem, 3.6vw, 1.5rem)/1.3 var(--fd) } .fc .a { border-top: 1px dashed var(--line); padding-top: 12px; font-size: 1.05rem }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .two .full { grid-column: 1/-1 } .two .btn { justify-content: center }
@@ -357,14 +357,14 @@ a.exam { text-decoration: none } a.exam .ir { font-weight: 700; font-size: .85re
   body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)) }
   .bn { display: flex; position: fixed; z-index: 30; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 6px; gap: 4px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--sh) }
   .bn a { flex: 1; text-align: center; text-decoration: none; color: var(--muted); font: 700 .82rem var(--fb); padding: 12px 4px; border-radius: 16px }
-  .bn a[aria-current="page"] { background: var(--ink); color: var(--bg) }
+  .bn a[aria-current="page"] { background: var(--mar); color: var(--on-mar) }
   .hero, .tgrid { grid-template-columns: 1fr } .hero { padding-top: 18px }
   .card { padding: 16px } .bar .pill { display: none }
 }
 /* ===== redesenho 2026-12: telas no desenho do protótipo (catálogo) ===== */
-:root { --s1: #ffffff; --s2: #e9e6df; --ln: #e0dcd3; --tx: #15161a; --tx2: #3a3d45; --mu: #62666f; --rev: #9a5a06; --novo: #3b5bc0; --ok: #187a4f; --eb: #fbe7e9; --et: #5e1a20; --ek: #a52a33; --okb: #e2f4ea; --fig: #ffffff; --fgt: #15161a; --prova: #d13a40 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --s1: #16181d; --s2: #1f2228; --ln: #262a31; --tx: #f3f1ec; --tx2: #c9ccd3; --mu: #a7abb5; --rev: #f2b45c; --novo: #9fb6ff; --ok: #74d3a8; --eb: #2a1518; --et: #f6dde0; --ek: #f0a3a9; --okb: #13261f; --fig: #f3f1ec; --fgt: #14152e; --prova: #e5484d } }
-:root[data-theme="dark"] { --s1: #16181d; --s2: #1f2228; --ln: #262a31; --tx: #f3f1ec; --tx2: #c9ccd3; --mu: #a7abb5; --rev: #f2b45c; --novo: #9fb6ff; --ok: #74d3a8; --eb: #2a1518; --et: #f6dde0; --ek: #f0a3a9; --okb: #13261f; --fig: #f3f1ec; --fgt: #14152e; --prova: #e5484d }
+:root { --mar: #3a6ea8; --mar-s: #dbe8f7; --mar-t: #1d3d63; --on-mar: #ffffff; --s1: #ffffff; --s2: #e9e6df; --ln: #e0dcd3; --tx: #15161a; --tx2: #3a3d45; --mu: #62666f; --rev: #9a5a06; --novo: #3b5bc0; --ok: #187a4f; --eb: #fbe7e9; --et: #5e1a20; --ek: #a52a33; --okb: #e2f4ea; --fig: #ffffff; --fgt: #15161a; --prova: #d13a40 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mar: #9cc2ec; --mar-s: #1a2a40; --mar-t: #cfe1f6; --on-mar: #0c1a2b; --s1: #16181d; --s2: #1f2228; --ln: #262a31; --tx: #f3f1ec; --tx2: #c9ccd3; --mu: #a7abb5; --rev: #f2b45c; --novo: #9fb6ff; --ok: #74d3a8; --eb: #2a1518; --et: #f6dde0; --ek: #f0a3a9; --okb: #13261f; --fig: #f3f1ec; --fgt: #14152e; --prova: #e5484d } }
+:root[data-theme="dark"] { --mar: #9cc2ec; --mar-s: #1a2a40; --mar-t: #cfe1f6; --on-mar: #0c1a2b; --s1: #16181d; --s2: #1f2228; --ln: #262a31; --tx: #f3f1ec; --tx2: #c9ccd3; --mu: #a7abb5; --rev: #f2b45c; --novo: #9fb6ff; --ok: #74d3a8; --eb: #2a1518; --et: #f6dde0; --ek: #f0a3a9; --okb: #13261f; --fig: #f3f1ec; --fgt: #14152e; --prova: #e5484d }
 body { font-size: 16px; line-height: 1.45; transition: background .3s, color .3s }
 #app h1, #app h2, .sheet h2 { font-family: var(--fs); font-weight: 400; letter-spacing: -.01em }
 .sf { font-family: var(--fs) !important; font-weight: 400; letter-spacing: -.01em; margin: 0; line-height: 1.05 }
@@ -381,15 +381,15 @@ main#view { padding-left: 0; padding-right: 0 }
 .bar .inner { max-width: 760px; min-height: 52px; padding: 4px 12px 4px 10px; gap: 8px }
 .bar .pill[data-n] { display: none !important }
 .brand { font: 400 24px var(--fs); padding: 0 0 0 6px; color: var(--tx); gap: 10px } .brand i { display: none }
-.brand .glb { width: 30px; height: 30px; flex: none; color: var(--logo, #5a1823) }
-:root[data-theme="dark"] .brand .glb { color: var(--tx) } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .glb { color: var(--tx) } }
+.brand .glb { width: 30px; height: 30px; flex: none; color: var(--mar) }
+:root[data-theme="dark"] .brand .glb { color: var(--mar) } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .glb { color: var(--tx) } }
 .brand .bt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1 }
 .brand .bn1 { font: 400 24px var(--fs); line-height: 1 }
 .brand small { font: 600 10.5px var(--fb); letter-spacing: .12em; text-transform: uppercase; color: var(--mu); margin-top: 3px }
 .rod { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 28px 16px 0; border-top: 1px solid var(--ln); margin-top: 24px; color: var(--mu); font-size: 13px; line-height: 1.5 }
 .rod .marca { display: flex; align-items: center; gap: 8px; color: var(--tx); font: 400 20px var(--fs) }
-.rod .marca svg { width: 22px; height: 22px; color: var(--logo, #5a1823) }
-:root[data-theme="dark"] .rod .marca svg { color: var(--tx) } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rod .marca svg { color: var(--tx) } }
+.rod .marca svg { width: 22px; height: 22px; color: var(--mar) }
+:root[data-theme="dark"] .rod .marca svg { color: var(--mar) } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rod .marca svg { color: var(--mar) } }
 .rod .lks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px }
 .rod .lks a, .rod .lks button { color: var(--tx); font: 600 13px var(--fb); min-height: 44px; display: inline-flex; align-items: center }
 .rod p { margin: 0; max-width: 52ch }
@@ -399,7 +399,7 @@ main#view { padding-left: 0; padding-right: 0 }
 .tbtn svg { width: 20px; height: 20px }
 .langs { border: 0; background: var(--s2); padding: 3px }
 .langs .lang { min-width: 44px; min-height: 34px; border: 0; border-radius: 999px; font: 700 13px var(--fb); background: transparent; color: var(--mu); cursor: pointer }
-.langs .lang[aria-pressed="true"] { background: var(--tx); color: var(--bg) }
+.langs .lang[aria-pressed="true"] { background: var(--mar); color: var(--on-mar) }
 /* navegação de baixo: sempre visível */
 .bn { display: flex !important; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 4px 6px calc(10px + env(safe-area-inset-bottom, 0px)); gap: 0; background: var(--bg); border: 0; border-top: 1px solid var(--ln); border-radius: 0; box-shadow: none; backdrop-filter: none; justify-content: center }
 .bn a { flex: 1; max-width: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 54px; padding: 0; border-radius: 0; text-decoration: none; color: var(--mu); font: 600 11px var(--fb); background: none !important }
@@ -412,16 +412,16 @@ body { padding-bottom: 0 !important }
 .cvb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
 .cvb .ini { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--fs); color: #f3f1ec }
 .cvb .num { position: absolute; right: 9px; bottom: 4px; font-family: var(--fs); color: #fff; line-height: 1 }
-.shelf2 { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 0 16px; scroll-snap-type: x proximity } .shelf2::-webkit-scrollbar { display: none }
+.shelf2 { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 0 16px; scroll-padding-inline: 16px; scroll-snap-type: x proximity } .shelf2::-webkit-scrollbar { display: none }
 .shelf2 > * { flex: 0 0 auto; scroll-snap-align: start; animation: up .42s cubic-bezier(.2,.8,.2,1) both } .shelf2 > *:nth-child(2) { animation-delay: .05s } .shelf2 > *:nth-child(3) { animation-delay: .1s } .shelf2 > *:nth-child(n+4) { animation-delay: .15s }
 .ch2 { font: 600 14px var(--fb); min-height: 38px; padding: 0 15px; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap; flex: 0 0 auto; background: var(--s2); color: var(--tx); transition: background .2s, color .2s }
-.ch2[aria-pressed="true"] { background: var(--tx); color: var(--bg) }
-.bw { min-height: 48px; border: 0; border-radius: 999px; background: var(--tx); color: var(--bg); font: 700 15px var(--fb); cursor: pointer; padding: 0 22px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center }
+.ch2[aria-pressed="true"] { background: var(--mar); color: var(--on-mar) }
+.bw { min-height: 48px; border: 0; border-radius: 999px; background: var(--mar); color: var(--on-mar); font: 700 15px var(--fb); cursor: pointer; padding: 0 22px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center }
 .bo { min-height: 48px; border: 1px solid var(--ln); border-radius: 999px; background: none; color: var(--tx); font: 600 15px var(--fb); cursor: pointer; padding: 0 18px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center }
 .rb { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 0; border: 0; background: none; text-align: left; font: inherit; color: var(--tx); cursor: pointer; text-decoration: none }
 .rb.ln { border-bottom: 1px solid var(--ln) }
 .rb .tx { flex: 1; min-width: 0; display: flex; flex-direction: column } .rb .tx b { font-size: 15px; font-weight: 600; line-height: 1.3 }
-.barra { height: 3px; border-radius: 9px; background: var(--ln); overflow: hidden; display: block } .barra > span { display: block; height: 100%; background: var(--tx); transition: width .6s cubic-bezier(.2,.8,.2,1) }
+.barra { height: 3px; border-radius: 9px; background: var(--ln); overflow: hidden; display: block } .barra > span { display: block; height: 100%; background: var(--mar); transition: width .6s cubic-bezier(.2,.8,.2,1) }
 .cd { background: var(--s1); border-radius: 18px; padding: 18px }
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: 0 0 auto }
 .st { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600 }
@@ -431,7 +431,7 @@ body { padding-bottom: 0 !important }
 .ring { position: relative; width: 52px; height: 52px; flex: 0 0 auto } .ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 13px var(--fb) }
 .semana2 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px }
 .semana2 button { min-height: 64px; border: 0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; background: transparent; color: var(--tx) }
-.semana2 button.hj { background: var(--s1) } .semana2 button[aria-pressed="true"] { background: var(--tx); color: var(--bg) }
+.semana2 button.hj { background: var(--s1) } .semana2 button[aria-pressed="true"] { background: var(--mar); color: var(--on-mar) }
 .semana2 .d { font-size: 11px; font-weight: 600; opacity: .75; text-transform: lowercase } .semana2 .n { font-size: 17px; font-weight: 700 }
 .semana2 .p6 { width: 6px; height: 6px; border-radius: 50% }
 .cont3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px } .cont3 > div { background: var(--s2); border-radius: 12px; padding: 10px 0; text-align: center }
@@ -448,7 +448,7 @@ body { padding-bottom: 0 !important }
 .sh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 16px }
 .sh a, .sh button { border: 0; background: none; color: var(--mu); font: 600 13px var(--fb); cursor: pointer; min-height: 32px; text-decoration: none; display: inline-flex; align-items: center }
 /* explorar */
-.busca2 { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 14px; border-radius: 12px; background: var(--tx); color: var(--bg) }
+.busca2 { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 14px; border-radius: 12px; background: var(--mar); color: var(--on-mar) }
 .busca2 input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: 600 16px var(--fb); color: var(--bg) } .busca2 input::placeholder { color: var(--bg); opacity: .6 }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
 .tl2 { position: relative; height: 112px; border: 0; padding: 0; border-radius: 14px; overflow: hidden; cursor: pointer; text-align: left; color: #fff; background: var(--s1); text-decoration: none; display: block }
@@ -470,7 +470,7 @@ body { padding-bottom: 0 !important }
 .flip .in { position: absolute; inset: 0; display: block; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.8,.2,1) }
 .flip.on .in { transform: rotateY(180deg) }
 .flip .fa, .flip .fb { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 22px; padding: 24px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; overflow: auto }
-.flip .fa { background: var(--tx); color: var(--bg) } .flip .fb { transform: rotateY(180deg); background: var(--s1); color: var(--tx); border: 1px solid var(--ln) }
+.flip .fa { background: var(--mar); color: var(--on-mar) } .flip .fb { transform: rotateY(180deg); background: var(--s1); color: var(--tx); border: 1px solid var(--ln) }
 .pn { position: sticky; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); z-index: 4; display: flex; gap: 8px; padding: 8px 12px; background: var(--bg); border-top: 1px solid var(--ln); margin-top: -10px }
 .pn a, .pn span { flex: 1; min-width: 0; min-height: 44px; border-radius: 12px; background: var(--s1); color: var(--tx); font: 600 13px var(--fb); padding: 0 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: flex; align-items: center; text-decoration: none }
 .pn span { visibility: hidden } .pn a.nx { justify-content: flex-end }
@@ -478,7 +478,7 @@ body { padding-bottom: 0 !important }
 .mes2 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center }
 .mes2 .dn { font-size: 11px; font-weight: 700; padding-bottom: 4px; color: var(--mu); text-transform: lowercase }
 .mes2 button { height: 50px; border: 0; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: none; color: var(--tx); font: 600 15px var(--fb) }
-.mes2 button.fora { opacity: .35 } .mes2 button.hj { background: var(--s1) } .mes2 button[aria-pressed="true"] { background: var(--tx); color: var(--bg) }
+.mes2 button.fora { opacity: .35 } .mes2 button.hj { background: var(--s1) } .mes2 button[aria-pressed="true"] { background: var(--mar); color: var(--on-mar) }
 .mes2 .pts5 { display: flex; gap: 3px; height: 5px } .mes2 .pts5 i { width: 5px; height: 5px; border-radius: 50% }
 .circ { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--s2); color: var(--tx); cursor: pointer; display: grid; place-items: center }
 .itd { display: flex; gap: 14px; padding: 10px 0; text-decoration: none; color: var(--tx) } .itd .h { width: 46px; flex: 0 0 auto; font: 700 14px var(--fb); color: var(--mu); padding-top: 2px }
@@ -490,9 +490,9 @@ body { padding-bottom: 0 !important }
 /* peças antigas no novo visual */
 #app .card { background: var(--s1); border: 0; box-shadow: none; border-radius: 18px }
 #app .btn { border-radius: 999px; min-height: 46px; box-shadow: none; background: none; border: 1px solid var(--ln); color: var(--tx) }
-#app .btn.solid { background: var(--tx); color: var(--bg); border-color: transparent }
+#app .btn.solid { background: var(--mar); color: var(--on-mar); border-color: transparent }
 #app .pill { background: var(--s2); border: 0; color: var(--tx) }
-#app .chip { background: var(--s2); border: 0; color: var(--tx) } #app .chip[aria-pressed="true"] { background: var(--tx); color: var(--bg) }
+#app .chip { background: var(--s2); border: 0; color: var(--tx) } #app .chip[aria-pressed="true"] { background: var(--mar); color: var(--on-mar) }
 #app .mhead { padding-top: 6px }
 .final2 { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--ln) }
 .final2 .row2 { display: flex; gap: 8px; flex-wrap: wrap } .final2 .row2 > * { flex: 1; min-height: 42px }
@@ -503,24 +503,29 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 .sec2 + .sec2, .sec2 { margin-top: 0 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
 
+/* computador: setas nos carrosséis (no celular, o dedo rola) */
+.carro { position: relative }
+.carro .seta { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ln); background: var(--s1); color: var(--tx); font: 400 28px/1 var(--fb); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); z-index: 3; padding: 0 0 3px }
+.carro .seta.ant { left: 4px } .carro .seta.prx { right: 4px } .carro .seta[hidden] { display: none }
+@media (hover: hover) and (pointer: fine) { .shelf2 { scrollbar-width: thin; padding-bottom: 6px } .shelf2::-webkit-scrollbar { display: initial; height: 8px } .shelf2::-webkit-scrollbar-thumb { background: var(--ln); border-radius: 8px } }
 /* ===== versão 2 (2026-12): abertura, barra com Atlas AI e Agenda, temas novos, medalhas ===== */
-#abre { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; background: #5a1823; color: #f4dccd; overflow: hidden; transition: opacity .35s ease }
+#abre { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; background: var(--mar-s); color: var(--mar-t); overflow: hidden; transition: opacity .35s ease }
 #abre.sai { opacity: 0; pointer-events: none }
 #abre .marca { display: flex; align-items: center; gap: 14px }
-#abre .globo { width: 60px; height: 60px; animation: abreGira 1.3s cubic-bezier(.3,.7,.2,1) both }
+#abre .globo { width: 60px; height: 60px; animation: abreGira 1.9s cubic-bezier(.3,.7,.2,1) both }
 #abre .w { display: flex; font: 400 52px var(--fs) }
 #abre .w span { opacity: 0; animation: abreLetra .45s cubic-bezier(.2,.8,.2,1) both }
-#abre .w span:nth-child(1) { animation-delay: .55s } #abre .w span:nth-child(2) { animation-delay: .62s } #abre .w span:nth-child(3) { animation-delay: .69s } #abre .w span:nth-child(4) { animation-delay: .76s } #abre .w span:nth-child(5) { animation-delay: .83s }
-#abre .anel { position: absolute; width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(244,220,205,.25); animation: abreOnda 1.8s .15s ease-out both }
+#abre .w span:nth-child(1) { animation-delay: .9s } #abre .w span:nth-child(2) { animation-delay: 1.02s } #abre .w span:nth-child(3) { animation-delay: 1.14s } #abre .w span:nth-child(4) { animation-delay: 1.26s } #abre .w span:nth-child(5) { animation-delay: 1.38s }
+#abre .anel { position: absolute; width: 20px; height: 20px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--mar) 30%, transparent); animation: abreOnda 2.6s .2s ease-out both }
 @keyframes abreGira { from { transform: rotate(-200deg) scale(.2); opacity: 0 } 60% { opacity: 1 } to { transform: none } }
 @keyframes abreLetra { from { opacity: 0; transform: translateX(-12px) } to { opacity: 1; transform: none } }
 @keyframes abreOnda { from { transform: scale(1); opacity: 1 } to { transform: scale(40); opacity: 0 } }
 @media (prefers-reduced-motion: reduce) { #abre { display: none } }
 .bn a[data-n="ia"] { color: var(--tx) }
-.bn a[data-n="ia"] svg { width: 46px; height: 46px; padding: 11px; margin-top: -20px; border-radius: 50%; background: var(--tx); color: var(--bg); box-shadow: 0 6px 16px -6px rgba(0,0,0,.5) }
-.av2 { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #5a1823; color: #f4dccd; font: 400 20px var(--fs); text-decoration: none; margin-right: 4px }
+.bn a[data-n="ia"] svg { width: 46px; height: 46px; padding: 11px; margin-top: -20px; border-radius: 50%; background: var(--mar); color: var(--on-mar); box-shadow: 0 6px 16px -6px rgba(0,0,0,.5) }
+.av2 { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--mar-s); color: var(--mar-t); font: 400 20px var(--fs); text-decoration: none; margin-right: 4px }
 .av2 svg { width: 20px; height: 20px }
-.av2[aria-current="page"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--tx) }
+.av2[aria-current="page"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--mar) }
 .novo2 { display: inline-block; flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: #e5484d }
 .cvb .novo2, .mt .novo2, .tl2 .novo2 { position: absolute; top: 8px; right: 8px; width: 12px; height: 12px; box-shadow: 0 0 0 2px rgba(0,0,0,.35); z-index: 2 }
 .trio2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
@@ -536,7 +541,7 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
 .ia2 .conv { display: flex; flex-direction: column; gap: 10px }
 .ia2 .msg { max-width: 86%; padding: 10px 14px; border-radius: 18px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; margin: 0 }
-.ia2 .msg.eu { align-self: flex-end; background: var(--tx); color: var(--bg); border-bottom-right-radius: 6px }
+.ia2 .msg.eu { align-self: flex-end; background: var(--mar); color: var(--on-mar); border-bottom-right-radius: 6px }
 .ia2 .msg.ele { align-self: flex-start; background: var(--s1); border: 1px solid var(--ln); border-bottom-left-radius: 6px }
 .ia2 .msg .k { display: block; margin: 0 0 4px }
 .ia2 .seg { display: flex; gap: 6px; flex-wrap: wrap; align-self: flex-start; max-width: 92% }
@@ -545,7 +550,7 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 .chip3 { display: inline-flex; align-items: center; min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--ln); background: var(--s1); color: var(--tx); font: 600 13px var(--fb); text-decoration: none; cursor: pointer }
 .ia2 .escreve { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 5; display: flex; gap: 8px; align-items: flex-end; padding: 8px 0; background: var(--bg) }
 .ia2 .escreve textarea { flex: 1; width: auto; min-height: 48px; max-height: 140px; border-radius: 24px; padding: 12px 16px; resize: none }
-.ia2 .env { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 0; background: var(--tx); color: var(--bg); display: grid; place-items: center; cursor: pointer }
+.ia2 .env { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 0; background: var(--mar); color: var(--on-mar); display: grid; place-items: center; cursor: pointer }
 .ia2 .env:disabled { opacity: .5; cursor: default }
 .ia2 textarea { width: 100%; min-height: 110px; border-radius: 14px; border: 1px solid var(--ln); background: var(--s1); color: var(--tx); font: 16px/1.45 var(--fb); padding: 12px 14px; resize: vertical }
 </style>
@@ -579,17 +584,16 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 /* PUBLICO: o build da versão para colegas troca para true. Some: joinha, comentários, quem está online, ditado e tudo o que é pessoal. */
 const PUBLICO = true;
 /* versão do Atlas: muda a cada publicação que a Raquel vai notar (ver CHANGELOG.md) */
-const VERSAO = "2027.2", VERSAO_DATA = "2026-12-23";
+const VERSAO = "2027.3", VERSAO_DATA = "2026-12-23";
 /* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
 const ACEITE_V = 2;
 const NOVIDADES = [
-  ["Termos novos: explicam o Atlas AI e o uso das contagens e dos comentários para melhorar o app. Quem já tinha aceitado vê o que mudou e aceita de novo.", "Términos nuevos: explican el Atlas AI y el uso de los conteos y comentarios para mejorar la app. Quien ya había aceptado ve qué cambió y acepta de nuevo."],
-  ["Botão Comentário no rodapé: conte o que falta ou confunde, sem nome nem e-mail.", "Botón Comentario en el pie: contá qué falta o qué confunde, sin nombre ni correo."],
-  ["Atlas AI: pergunte sobre os temas, marque provas na Agenda, guarde notas e veja seus números, sempre com a fonte e com confirmação antes de salvar.", "Atlas AI: preguntá sobre los temas, agendá exámenes, guardá notas y mirá tus números, siempre con la fuente y con confirmación antes de guardar."],
-  ["Progresso por conta: cada conta Google tem o seu histórico, que vai junto em qualquer aparelho e não se mistura com o de outra pessoa.", "Progreso por cuenta: cada cuenta de Google tiene su historial, que va con vos en cualquier dispositivo y no se mezcla con el de otra persona."],
-  ["Agenda com aulas, provas e visitas técnicas; depois da final, o Atlas pergunta como seguir.", "Agenda con clases, exámenes y visitas técnicas; después del final, el Atlas pregunta cómo seguir."],
-  ["Medalhas com regras fixas, dias seguidos, % de acerto e temas novos marcados com bolinha vermelha.", "Medallas con reglas fijas, días seguidos, % de acierto y temas nuevos marcados con un punto rojo."],
-  ["Botão Revalida em cada tema, com questões marcadas pela origem: prova real, simulado ou criada por IA.", "Botón Revalida en cada tema, con preguntas marcadas por su origen: examen real, simulacro o creada por IA."]];
+  ["Cores novas: azul claro no lugar do bordô, e ícone novo do app.", "Colores nuevos: azul claro en lugar del bordó, e ícono nuevo de la app."],
+  ["Matéria aprovada fica arquivada: abre, lê e busca, sem cartões nem lembretes. Dá para seguir para o ENAMED e o Revalida se quiser.", "Materia aprobada queda archivada: se abre, se lee y se busca, sin tarjetas ni recordatorios. Podés seguir para el ENAMED y el Revalida si querés."],
+  ["Boletim com todas as notas, inclusive as tentativas de final.", "Boletín con todas las notas, incluidos los intentos de final."],
+  ["Final a refazer: escolha só o mês e o ano. A contagem e os avisos começam quando a data entra na Agenda.", "Final a rendir de nuevo: elegí solo el mes y el año. La cuenta regresiva y los avisos empiezan cuando la fecha entra en la Agenda."],
+  ["Atlas AI busca em todo o Atlas e sugere perguntas a partir das suas pendências.", "Atlas AI busca en todo el Atlas y sugiere preguntas a partir de tus pendientes."],
+  ["No computador, setas para passar os carrosséis.", "En la computadora, flechas para pasar los carruseles."]]
 const PUB_URL = "https://pdroarraes-creator.github.io/uces-medicina/";
 const LINK = location.href.split("#")[0];
 /* catálogo do curso: vem de materias/indice.js (anos, matérias, provas e arquivos de cada matéria) */
@@ -814,6 +818,11 @@ let editGrade = false;
 const fav = c => !!((S.grade || {})[c.id] || {}).fav;
 const fora = c => oculta(c) || ((S.grade || {})[c.id] || {}).status === "aprovada";
 const anoDe = c => ((S.grade || {})[c.id] || {}).ano || c.ano, oculta = c => !!((S.grade || {})[c.id] || {}).oculta;
+/* matéria aprovada sem ENAMED nem revisão mensal fica arquivada: abre, lê e busca, sem cartões, revisões nem lembretes */
+const modoDe = g => g.modo && g.modo !== "pausa" ? g.modo : (g.manter ? "enamed" : "arquivo");
+const arquivada = c => { const g = (S.grade || {})[c.id || c] || {}; return g.status === "aprovada" && modoDe(g) === "arquivo"; };
+const mesAno = ym => { const [y, m] = ym.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleDateString(S.lang === "es" ? "es-AR" : "pt-BR", { month: "long", year: "numeric" }); };
+const tentativa = (c, v, ok) => { const g = (S.grade || {})[c.id] || {}, f = provasDe(c).filter(p => p[0] !== "p" && new Date(p[1]) <= Date.now()).pop(); return (g.tentativas || []).concat([{ v, ok, dt: f ? f[1].slice(0, 10) : hoje() }]); };
 function setGrade(id, m) { S.grade = S.grade || {}; S.grade[id] = Object.assign({}, S.grade[id], m); S.plano = null; save(); }
 function anosVis() { const a = IDX.anos.map(x => x.ano); if (anoAtual() === 7 || CATALOGO.some(c => anoDe(c) === 7) || editGrade) a.push(7); return a; }
 let anoVer = null;
@@ -1028,7 +1037,7 @@ function secaoMaterias() {
   const doAno = CATALOGO.filter(c => anoDe(c) === anoSel() && (editGrade || !oculta(c))), favs = doAno.filter(fav), comConteudo = doAno.filter(c => !fav(c) && M[c.id]), semConteudo = doAno.filter(c => !fav(c) && !M[c.id]);
   const anoInfo = IDX.anos.find(a => a.ano === anoSel()) || {};
   const tile = c => { const m = M[c.id], p = provasDe(c).find(x => new Date(x[1]) > Date.now()), ts = m ? temas(m) : [], g = (S.grade || {})[c.id] || {};
-    const sit = g.status === "aprovada" ? el("span", { class: "badge ok" }, T("Aprovada", "Aprobada") + (g.final != null ? " · " + g.final : "")) : g.status === "repetir" ? el("span", { class: "badge rep" }, T("A repetir", "A rendir de nuevo")) : g.status === "nao_sei" ? el("span", { class: "badge part" }, T("A decidir", "A decidir"))
+    const sit = g.status === "aprovada" ? el("span", { class: "badge ok" }, (arquivada(c) ? T("Arquivada", "Archivada") : T("Aprovada", "Aprobada")) + (g.final != null ? " · " + g.final : "")) : g.status === "repetir" ? el("span", { class: "badge rep" }, T("A repetir", "A rendir de nuevo")) : g.status === "nao_sei" ? el("span", { class: "badge part" }, T("A decidir", "A decidir"))
       : m ? el("span", { class: "badge" }, T("Abrir", "Abrir")) : el("span", { class: "badge todo" }, T("Sem conteúdo", "Sin contenido"));
     return el("div", { class: "tw" }, el("button", { class: "tile" + (m ? " done" : " empty"), "data-m": c.id, onclick: () => { location.hash = "#m-" + c.id; } },
       el("span", { class: "num" }, p ? T(...TIPO[p[0]]).split(" ")[0] + " " + fmt(p[1]) : T("Sem prova marcada", "Sin examen")), el("span", { class: "tt" }, g.fav ? el("span", { class: "estrela", "aria-label": T("Favorita", "Favorita") }, "★ ") : null, nomeM(c)),
@@ -1199,7 +1208,7 @@ function dataLonga(d) { const t = d.toLocaleDateString(loc(), { weekday: "long",
 /* capas: arte própria por matéria; as outras ganham a inicial sobre um fundo neutro */
 const CAPAS = ["fisiologia", "microbiologia", "bioquimica", "ipc"];
 function capa(mid, w, h, r, num, numPx) { const c = CATALOGO.find(x => x.id === mid), st = "width:" + w + ";height:" + h + ";border-radius:" + r + "px";
-  return CAPAS.includes(mid) ? el("span", { class: "cvb", style: st }, el("img", { src: "assets/capas/" + mid + ".svg", alt: "", loading: "lazy" }), num ? el("span", { class: "num", style: "font-size:" + (numPx || 22) + "px" }, num) : null)
+  return CAPAS.includes(mid) ? el("span", { class: "cvb", style: st }, el("img", { src: "assets/capas/" + mid + ".svg?v=" + VERSAO, alt: "", loading: "lazy" }), num ? el("span", { class: "num", style: "font-size:" + (numPx || 22) + "px" }, num) : null)
     : el("span", { class: "cvb", style: st + ";background-image:url(assets/capas/neutra.svg)" }, /%$/.test(h) ? null : el("span", { class: "ini", style: "font-size:calc(" + h + " * .45)", "aria-hidden": "true" }, c ? nomeM(c).charAt(0) : "·"), num ? el("span", { class: "num", style: "font-size:" + (numPx || 22) + "px" }, num) : null); }
 /* situação de um tema: novo, revisar hoje, revisar depois ou em dia */
 function stTema(mid, t) { const r = proxRev(mid, t), h = hoje();
@@ -1266,7 +1275,7 @@ function vHome() {
   const doAno = CATALOGO.filter(c => anoDe(c) === anoAtual() && !oculta(c)).sort((a, b) => fav(b) - fav(a) || !!M[b.id] - !!M[a.id]);
   const subMat = c => { const g = (S.grade || {})[c.id] || {}, p = provasDe(c).find(x => new Date(x[1]) > Date.now());
     if (g.status === "repetir") return T("A repetir", "A rendir de nuevo") + (p ? " · " + fmt(p[1]) : "");
-    if (g.status === "aprovada") return T("Aprovada", "Aprobada") + (g.final != null ? " · " + g.final : "");
+    if (g.status === "aprovada") return (arquivada(c) ? T("Arquivada", "Archivada") : T("Aprovada", "Aprobada")) + (g.final != null ? " · " + g.final : "");
     if (p) return T(...TIPO[p[0]]).split(" ")[0] + " " + fmt(p[1]);
     return M[c.id] ? temas(M[c.id]).length + T(" temas", " temas") : T("Sem conteúdo ainda", "Sin contenido todavía"); };
   const matSec = filtroIni === "tudo" && doAno.length ? el("section", { style: "display:flex;flex-direction:column;gap:12px" }, sh(T("Suas matérias", "Tus materias"), el("a", { href: "#explorar" }, T("Ver todas", "Ver todas"))),
@@ -1294,7 +1303,7 @@ function vHome() {
     hero, pertoProva(), continuarSec(alvo.length ? alvo[0] + ":" + proxTema(alvo[0]).id : ""), revSec, matSec, uniSec, contaTopo());
 }
 /* matéria a repetir: lembrete no Início */
-function cardsRepetir() { const l = CATALOGO.filter(c => ((S.grade || {})[c.id] || {}).status === "repetir"); if (!l.length) return null;
+function cardsRepetir() { const l = CATALOGO.filter(c => ((S.grade || {})[c.id] || {}).status === "repetir" && provasDe(c).some(x => new Date(x[1]) > Date.now())); if (!l.length) return null;
   return el("div", { class: "px", style: "display:flex;flex-direction:column;gap:10px" }, l.map(c => { const p = provasDe(c).find(x => new Date(x[1]) > Date.now());
     return el("a", { class: "cd", href: "#m-" + c.id, style: "display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--tx);border:1px solid var(--ln)" }, capa(c.id, "52px", "52px", 12),
       el("span", { style: "flex:1;display:flex;flex-direction:column;gap:2px" }, el("span", { class: "k", style: "color:var(--ek)" }, ((S.grade || {})[c.id] || {}).naoFez ? T("Final a fazer", "Final a rendir") : T("Final a repetir", "Final a rendir de nuevo")), el("b", { style: "font-size:16px" }, nomeM(c)),
@@ -1317,7 +1326,7 @@ function vExplorar() { const out = el("div", { style: "display:flex;flex-directi
       el("a", { class: "ch2", href: "#ia", style: "align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center", onclick: () => { iaTxt = buscaTxt.trim(); } }, T("Perguntar ao Atlas AI sobre \u201c", "Preguntar al Atlas AI sobre \u201c") + buscaTxt.trim() + "\u201d")); };
   const inp = el("input", { type: "search", enterkeyhint: "search", placeholder: T("Tema, matéria ou palavra", "Tema, materia o palabra"), "aria-label": T("Buscar tema ou matéria", "Buscar tema o materia"), value: buscaTxt, oninput: e => { buscaTxt = e.target.value; pinta(); } });
   const ano = anoExp || anoAtual(), lista = CATALOGO.filter(c => anoDe(c) === ano && (editGrade || !oculta(c))), ocultas = CATALOGO.filter(c => anoDe(c) === ano && oculta(c)).length;
-  const metaM = c => { const g = (S.grade || {})[c.id] || {}; if (g.status === "repetir") return T("A repetir", "A rendir de nuevo"); if (g.status === "aprovada") return T("Aprovada", "Aprobada"); return M[c.id] ? M[c.id].unidades.length + T(" unidades · ", " unidades · ") + temas(M[c.id]).length + T(" temas", " temas") : T("Sem conteúdo ainda", "Sin contenido todavía"); };
+  const metaM = c => { const g = (S.grade || {})[c.id] || {}; if (g.status === "repetir") return T("A repetir", "A rendir de nuevo"); if (g.status === "aprovada") return arquivada(c) ? T("Arquivada", "Archivada") : T("Aprovada", "Aprobada"); return M[c.id] ? M[c.id].unidades.length + T(" unidades · ", " unidades · ") + temas(M[c.id]).length + T(" temas", " temas") : T("Sem conteúdo ainda", "Sin contenido todavía"); };
   naoBusca.append(...[el("div", { class: "shelf2", role: "group", "aria-label": T("Ano do curso", "Año de la carrera"), style: "padding:0;gap:8px" }, anosVis().map(a => el("button", { type: "button", class: "ch2", "aria-pressed": String(a === ano), onclick: () => { anoExp = a; editGrade = false; render(); } }, a === 7 ? "Extra" : a + "º " + T("ano", "año")))),
     el("h2", { class: "h2" }, T("Matérias do ", "Materias de ") + rotAno(ano)),
     editGrade ? secaoMaterias() : lista.length ? el("div", { class: "grid2" }, lista.map(c => el("a", { class: "tl2", href: "#m-" + c.id }, capa(c.id, "100%", "100%", 0), ponto(M[c.id] && nNovos(c.id), T("Temas novos", "Temas nuevos")),
@@ -1330,21 +1339,37 @@ function vExplorar() { const out = el("div", { style: "display:flex;flex-directi
 function finalPendente(c) { const g = (S.grade || {})[c.id] || {}; if (g.status === "aprovada" || g.status === "repetir" || g.oculta || (g.adiar && g.adiar > hoje())) return null;
   const f = provasDe(c).filter(p => p[0] !== "p" && new Date(p[1]) <= Date.now()).sort((a, b) => new Date(a[1]) - new Date(b[1])).pop();
   return f && Date.now() - new Date(f[1]) < 150 * 864e5 ? f : null; }
+/* final a refazer sem data: ela escolhe só a janela (mês e ano); contagem e avisos só depois que a data entra na Agenda */
+/* respondida uma final, segue para a próxima que ainda espera resposta (ou volta ao início) */
+function proximaFinal(c) { const n = CATALOGO.find(x => x.id !== c.id && !oculta(x) && finalPendente(x)); if (n) location.hash = "#m-" + n.id; else if (location.hash !== "#inicio") location.hash = "#inicio"; else render(); scrollTo(0, 0); }
+function janelaFinal(c, g) { /* lista de meses (os próximos 18), porque o campo de mês não existe no Firefox nem no Safari do computador */
+  const meses = []; { const d0 = new Date(); for (let i = 0; i < 18; i++) { const d = new Date(d0.getFullYear(), d0.getMonth() + i, 1); meses.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0")); } }
+  if (g.janela && !meses.includes(g.janela)) meses.unshift(g.janela);
+  const inp = el("select", { id: "jan-" + c.id, style: "min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:inherit;padding:0 10px" },
+    [el("option", { value: "" }, T("Escolha o mês", "Elegí el mes"))].concat(meses.map(m => { const o = el("option", { value: m }, mesAno(m)); if (m === g.janela) o.selected = true; return o; })));
+  return el("div", { style: "display:flex;flex-direction:column;gap:8px" },
+    g.janela ? el("p", { style: "margin:0;font-weight:600" }, T("Janela: ", "Turno: ") + mesAno(g.janela)) : null,
+    el("label", { for: "jan-" + c.id, class: "mu", style: "font-size:14px" }, g.janela ? T("Mudar a janela (mês e ano)", "Cambiar el turno (mes y año)") : T("Ainda sem data? Escolha a janela (mês e ano).", "¿Todavía sin fecha? Elegí el turno (mes y año).")),
+    el("div", { class: "row2" }, inp, el("button", { class: "bo", style: "min-height:44px", onclick: () => { if (!/^\d{4}-\d{2}$/.test(inp.value)) { inp.focus(); return; } setGrade(c.id, { janela: inp.value }); proximaFinal(c); } }, T("Guardar", "Guardar"))),
+    el("p", { class: "mu", style: "margin:0;font-size:13px" }, T("Sem contagem nem avisos até você pôr a data na Agenda.", "Sin cuenta regresiva ni avisos hasta que pongas la fecha en la Agenda.")),
+    el("div", { class: "row2" }, el("button", { class: "linkb", style: "min-height:44px", onclick: () => menuMateria(c) }, T("Já tenho a data", "Ya tengo la fecha")),
+      CATALOGO.some(x => x.id !== c.id && !oculta(x) && finalPendente(x)) ? el("button", { class: "linkb", style: "min-height:44px", onclick: () => proximaFinal(c) }, T("Próxima final", "Siguiente final") + " \u203a") : null)); }
 function cardFinal(c) { const f = finalPendente(c), g = (S.grade || {})[c.id] || {}, box = el("div", { class: "cd final2" });
   if (g.status === "repetir") { const p = provasDe(c).find(x => new Date(x[1]) > Date.now());
     box.append(el("p", { class: "k" }, g.naoFez ? T("Final a fazer", "Final a rendir") : T("Final a repetir", "Final a rendir de nuevo")), el("p", { style: "margin:0;font-size:14px;color:var(--tx2)" }, T("A matéria continua ativa, com revisões e cartões, até a nova prova.", "La materia sigue activa, con repasos y tarjetas, hasta el nuevo examen.")),
-      p ? el("p", { style: "margin:0;font-weight:600" }, T("Nova data: ", "Nueva fecha: ") + fmt(p[1]) + horaTxt(p[1])) : el("button", { class: "bw", style: "min-height:42px;align-self:flex-start", onclick: () => menuMateria(c) }, T("Marcar a nova data", "Marcar la nueva fecha")));
+      p ? el("p", { style: "margin:0;font-weight:600" }, T("Nova data: ", "Nueva fecha: ") + fmt(p[1]) + horaTxt(p[1])) : janelaFinal(c, g));
     return box; }
   if (!f) return null;
-  const passo2 = () => { const inp = el("input", { type: "number", min: "0", max: "10", step: "0.5", inputmode: "decimal", id: "fin-nota", "aria-label": T("Nota da final", "Nota del final"), style: "width:96px;min-height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:400 26px var(--fs);text-align:center" });
-    box.replaceChildren(el("p", { class: "k" }, T("Parabéns", "Felicitaciones")), el("label", { for: "fin-nota", style: "font-weight:600" }, T("Qual foi a nota?", "¿Qué nota sacaste?")),
-      el("div", { style: "display:flex;align-items:center;gap:12px" }, inp, el("span", { class: "mu" }, T("Fica nas suas notas, em Você.", "Queda en tus notas, en Vos."))),
-      el("div", { class: "row2" }, el("button", { class: "bw", onclick: () => { const v = inp.value === "" ? null : Math.max(0, Math.min(10, +inp.value)); passo3(v); } }, T("Continuar", "Continuar")), el("button", { class: "linkb", onclick: () => passo3(null) }, T("Pular", "Saltar"))));
+  const passo2 = ok => { const inp = el("input", { type: "number", min: "0", max: "10", step: "0.5", inputmode: "decimal", id: "fin-nota", "aria-label": T("Nota da final", "Nota del final"), style: "width:96px;min-height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:400 26px var(--fs);text-align:center" });
+    const segue = v => { if (ok) passo3(v); else { setGrade(c.id, { status: "repetir", naoFez: false, tentativas: v != null ? tentativa(c, v, false) : (g.tentativas || []) }); render(); } };
+    box.replaceChildren(el("p", { class: "k" }, ok ? T("Parabéns", "Felicitaciones") : T("Fica para a próxima", "Será la próxima")), el("label", { for: "fin-nota", style: "font-weight:600" }, T("Qual foi a nota?", "¿Qué nota sacaste?")),
+      el("div", { style: "display:flex;align-items:center;gap:12px" }, inp, el("span", { class: "mu" }, T("Vai para o seu boletim, em Você.", "Va a tu boletín, en Vos."))),
+      el("div", { class: "row2" }, el("button", { class: "bw", onclick: () => { const v = inp.value === "" ? null : Math.max(0, Math.min(10, +inp.value)); segue(v); } }, T("Continuar", "Continuar")), el("button", { class: "linkb", onclick: () => segue(null) }, T("Pular", "Saltar"))));
     inp.focus(); };
   const passo3 = nota => { box.replaceChildren(el("p", { class: "k" }, nota != null ? T("Nota ", "Nota ") + nota : T("Final feita", "Final rendido")), el("b", null, T("Como você quer seguir com ", "¿Cómo querés seguir con ") + nomeM(c) + "?"),
-      opcoesSeguir(c, modo => { const m = { status: "aprovada", modo, manter: modo === "enamed" }; if (nota != null) m.final = nota; setGrade(c.id, m); render(); })); };
+      opcoesSeguir(c, modo => { const m = { status: "aprovada", modo, manter: modo === "enamed", janela: null }; if (nota != null) { m.final = nota; m.tentativas = tentativa(c, nota, true); } setGrade(c.id, m); proximaFinal(c); })); };
   box.append(el("p", { class: "k" }, T("Final feita", "Final rendido")), el("p", { style: "margin:0;font-weight:600" }, T("A final foi em ", "El final fue el ") + fmt(f[1]) + T(". Você passou?", ". ¿Aprobaste?")),
-    el("div", { class: "row2" }, el("button", { class: "bw", onclick: passo2 }, T("Passei", "Aprobé")), el("button", { class: "bo", onclick: () => { setGrade(c.id, { status: "repetir", naoFez: false }); render(); } }, T("Não passei", "No aprobé")), el("button", { class: "bo", onclick: () => { setGrade(c.id, { status: "repetir", naoFez: true }); render(); } }, T("Não fiz", "No lo rendí"))),
+    el("div", { class: "row2" }, el("button", { class: "bw", onclick: () => passo2(true) }, T("Passei", "Aprobé")), el("button", { class: "bo", onclick: () => passo2(false) }, T("Não passei", "No aprobé")), el("button", { class: "bo", onclick: () => { setGrade(c.id, { status: "repetir", naoFez: true }); render(); } }, T("Não fiz", "No lo rendí"))),
     el("button", { class: "linkb", style: "align-self:flex-start;min-height:40px", onclick: () => { setGrade(c.id, { adiar: addDays(hoje(), 3) }); render(); } }, T("Ainda não sei", "Todavía no sé")));
   return box; }
 function vMat(mid) { const c = CATALOGO.find(x => x.id === mid); if (!c) return vHome();
@@ -1360,10 +1385,10 @@ function vMat(mid) { const c = CATALOGO.find(x => x.id === mid); if (!c) return 
     el("div", { class: "capa2" }, capa(mid, "100%", "100%", 0)),
     el("div", { class: "px", style: "padding-top:18px;display:flex;flex-direction:column;gap:16px" },
       el("div", { style: "display:flex;flex-direction:column;gap:6px" }, el("p", { class: "k" }, rotAno(anoDe(c)) + " · " + T("Matéria", "Materia")),
-        el("h1", { class: "sf", style: "font-size:46px" }, m.nome), rep ? el("span", { class: "badge2" }, T("A repetir", "A rendir de nuevo")) : aprov(mid) ? el("span", { class: "badge2", style: "background:var(--okb);color:var(--ok)" }, T("Aprovada", "Aprobada") + (g.final != null ? " · " + g.final : "")) : null,
+        el("h1", { class: "sf", style: "font-size:46px" }, m.nome), rep ? el("span", { class: "badge2" }, T("A repetir", "A rendir de nuevo")) : aprov(mid) ? el("span", { class: "badge2", style: "background:var(--okb);color:var(--ok)" }, (arquivada(c) ? T("Arquivada", "Archivada") : T("Aprovada", "Aprobada")) + (g.final != null ? " · " + g.final : "")) : null,
         el("p", { class: "mu", style: "margin:0;font-size:14px" }, m.unidades.length + T(" unidades · ", " unidades · ") + ts.length + T(" temas · ", " temas · ") + m.cartoes.length + T(" cartões", " tarjetas") + (p ? " · " + T(...TIPO[p[0]]).split(" ")[0] + " " + fmt(p[1]) : ""))),
       el("div", { style: "display:flex;gap:10px" }, el("a", { class: "bw", href: "#t-" + mid + "-" + t.id, style: "flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:48px;text-align:center" }, (dataEstudo(mid, t) ? T("Continuar", "Continuar") : T("Começar", "Empezar")) + " · " + (t.curto || t.nome)),
-        el("button", { class: "bo", onclick: () => iniciar(mid) }, T("Cartões", "Tarjetas")), el("button", { class: "bo", style: "padding:0;width:48px", "aria-label": T("Sobre a matéria", "Sobre la materia"), onclick: () => fichaMateria(c) }, dots())),
+        arquivada(c) ? null : el("button", { class: "bo", onclick: () => iniciar(mid) }, T("Cartões", "Tarjetas")), el("button", { class: "bo", style: "padding:0;width:48px", "aria-label": T("Sobre a matéria", "Sobre la materia"), onclick: () => fichaMateria(c) }, dots())),
       cardFinal(c), seguirLinha(c), avisoMudanca(c),
       grupos.map(gr => el("section", { style: "display:flex;flex-direction:column;margin-top:6px" }, gr.nome ? el("p", { class: "k", style: "margin-bottom:4px" }, gr.nome) : null,
         gr.us.map(x => { const pg = progUni(mid, x.u), cv = capa(mid, "64px", "64px", 10, String(x.i + 1), 22); if (x.u.temas.some(tt => ehNovo(mid, tt))) cv.append(ponto(1, T("Temas novos", "Temas nuevos"))); return el("a", { class: "rb", href: "#m-" + mid + "-" + x.ui, style: "min-height:76px" }, cv,
@@ -1547,7 +1572,7 @@ const rvItem = (mid, t) => el("a", { class: "rv", href: "#t-" + mid + "-" + t.id
 function pertoProva() { const h = hoje(); let c = null, sub = "";
   const pv = provas().find(p => M[p.c.id] && new Date(p.dt) - Date.now() < 45 * 864e5);
   if (pv) { c = pv.c; sub = T(...TIPO[pv.tipo]).split(" ")[0] + " " + fmt(pv.dt); }
-  else { c = CATALOGO.find(x => M[x.id] && ((S.grade || {})[x.id] || {}).status === "repetir"); if (c) sub = T("final a repetir", "final a rendir de nuevo"); }
+  /* final a repetir sem data na Agenda não ganha destaque (pedido da Raquel): só aparece quando ela marca a data */
   if (!c) return null; const mid = c.id, ts = temas(M[mid]), due = t => { const r = proxRev(mid, t); return r && r.data <= h; };
   const ord = ts.filter(due).concat(ts.filter(t => !dataEstudo(mid, t)), ts.filter(t => dataEstudo(mid, t) && !due(t)));
   return el("section", { style: "display:flex;flex-direction:column;gap:12px" }, sh(T("Perto da prova", "Cerca del examen"), el("span", { class: "mu" }, nomeM(c) + " · " + sub)),
@@ -1563,13 +1588,13 @@ function finaisHome() { const l = CATALOGO.filter(c => !oculta(c) && finalPenden
     el("span", { style: "flex:1;display:flex;flex-direction:column;gap:2px" }, el("span", { class: "k" }, l.length > 1 ? l.length + T(" finais esperando resposta", " finales esperando respuesta") : T("Final feita", "Final rendido")),
       el("b", { style: "font-size:16px" }, l.map(nomeM).join(", ")), el("span", { class: "mu" }, T("Você passou? Conte como foi.", "¿Aprobaste? Contá cómo fue."))), ico("vai"))); }
 /* depois da final: como seguir com a matéria */
-const SEGUIR = () => [["enamed", T("Continuar para ENAMED e Revalida", "Seguir para ENAMED y Revalida"), T("Cartões ativos em ritmo leve e o botão Revalida em cada tema.", "Tarjetas activas a ritmo suave y el botón Revalida en cada tema.")],
-  ["mensal", T("Revisar 1 vez por mês", "Repasar 1 vez por mes"), T("Uma rodada curta no começo de cada mês, para não esquecer.", "Una ronda corta al comienzo de cada mes, para no olvidar.")],
-  ["pausa", T("Pausar por enquanto", "Pausar por ahora"), T("Sai das revisões. Dá para voltar quando quiser.", "Sale de los repasos. Podés volver cuando quieras.")]];
+const SEGUIR = () => [["arquivo", T("Arquivar", "Archivar"), T("Fica para consulta: abre, lê e busca, sem cartões, revisões nem lembretes. Dá para mudar depois.", "Queda para consulta: se abre, se lee y se busca, sin tarjetas, repasos ni recordatorios. Se puede cambiar después.")],
+  ["enamed", T("Seguir para ENAMED e Revalida", "Seguir para ENAMED y Revalida"), T("Cartões ativos em ritmo leve e o botão Revalida em cada tema.", "Tarjetas activas a ritmo suave y el botón Revalida en cada tema.")],
+  ["mensal", T("Revisar 1 vez por mês", "Repasar 1 vez por mes"), T("Uma rodada curta no começo de cada mês, para não esquecer.", "Una ronda corta al comienzo de cada mes, para no olvidar.")]];
 function opcoesSeguir(c, f) { return el("div", { style: "display:flex;flex-direction:column;gap:8px" }, SEGUIR().map(o => el("button", { type: "button", class: "op2", "data-o": o[0], onclick: () => f(o[0]) }, el("b", null, o[1]), el("span", { class: "mu" }, o[2])))); }
-function seguirLinha(c) { const g = (S.grade || {})[c.id] || {}; if (g.status !== "aprovada") return null; const modo = g.modo || (g.manter ? "enamed" : "pausa"), o = SEGUIR().find(x => x[0] === modo);
+function seguirLinha(c) { const g = (S.grade || {})[c.id] || {}; if (g.status !== "aprovada") return null; const modo = modoDe(g), o = SEGUIR().find(x => x[0] === modo);
   return el("button", { class: "linkb", style: "align-self:flex-start;min-height:44px", onclick: () => abrirFolha(fecha => folha(T("Como seguir com ", "Cómo seguir con ") + nomeM(c), [], [opcoesSeguir(c, m => { setGrade(c.id, { modo: m, manter: m === "enamed" }); fecha(); render(); })], [el("button", { class: "btn", onclick: fecha }, T("Fechar", "Cerrar"))])) },
-    T("Como seguir: ", "Cómo seguir: ") + o[1].toLowerCase() + " · " + T("mudar", "cambiar")); }
+    (modo === "arquivo" ? T("Arquivada: para consulta, sem cartões nem lembretes", "Archivada: para consulta, sin tarjetas ni recordatorios") : T("Como seguir: ", "Cómo seguir: ") + o[1].toLowerCase()) + " · " + T("mudar", "cambiar")); }
 function rodadaMes() { const mes = hoje().slice(0, 7), l = CATALOGO.filter(c => M[c.id] && ((S.grade || {})[c.id] || {}).modo === "mensal" && ((S.grade || {})[c.id] || {}).mes !== mes); if (!l.length) return null;
   return el("div", { class: "px", style: "display:flex;flex-direction:column;gap:10px" }, l.map(c => el("button", { type: "button", class: "cd", style: "display:flex;gap:14px;align-items:center;text-align:left;border:1px solid var(--ln);color:var(--tx);font:inherit;cursor:pointer", onclick: () => { setGrade(c.id, { mes }); iniciar(c.id); } }, capa(c.id, "52px", "52px", 12),
     el("span", { style: "flex:1;display:flex;flex-direction:column;gap:2px" }, el("span", { class: "k" }, T("Rodada do mês", "Ronda del mes")), el("b", { style: "font-size:16px" }, nomeM(c)), el("span", { class: "mu" }, M[c.id].cartoes.length + T(" cartões para não esquecer", " tarjetas para no olvidar"))), ico("play")))); }
@@ -1598,7 +1623,7 @@ function listaMedalhas() { const H = S.hist || {}, resp = Object.values(H).reduc
   const uni = Object.keys(M).reduce((a, mid) => a + M[mid].unidades.filter(u => { const p = progUni(mid, u); return p.tot > 0 && p.f === p.tot; }).length, 0);
   const fin = Object.values(S.grade || {}).filter(g => g.status === "aprovada").length;
   return [{ n: T("Constância", "Constancia"), cor: "#9a5a06", ic: '<path d="M29 22c3 7 8 9 8 17a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 5-1-5 0-9 1-14z"/>', niv: [3, 7, 30], v: maxSeq(), r: T("dias seguidos estudando cartões", "días seguidos estudiando tarjetas") },
-    { n: T("Revisão", "Repaso"), cor: "#5a1823", ic: '<rect x="18" y="26" width="16" height="22" rx="2"/><rect x="24" y="22" width="16" height="22" rx="2"/>', niv: [100, 500, 1000], v: resp, r: T("cartões respondidos", "tarjetas respondidas") },
+    { n: T("Revisão", "Repaso"), cor: "#3a6ea8", ic: '<rect x="18" y="26" width="16" height="22" rx="2"/><rect x="24" y="22" width="16" height="22" rx="2"/>', niv: [100, 500, 1000], v: resp, r: T("cartões respondidos", "tarjetas respondidas") },
     { n: T("Acerto", "Acierto"), cor: "#1f4d43", ic: '<circle cx="29" cy="36" r="10"/><circle cx="29" cy="36" r="4"/>', niv: [70, 80, 90], v: melhorSemana(), r: T("% de acerto em 7 dias seguidos com 50 cartões ou mais", "% de acierto en 7 días seguidos con 50 tarjetas o más") },
     { n: T("Domínio", "Dominio"), cor: "#2b3a7a", ic: '<path d="M20 37l6 6 13-14"/>', niv: [1, 3, 7], v: uni, r: T("unidades com todos os temas vistos", "unidades con todos los temas vistos") },
     { n: "Final", cor: "#6a3d7a", ic: '<path d="M20 26h18v6a9 9 0 0 1-18 0zM29 41v6M23 48h12"/>', niv: [1, 2, 4], v: fin, r: T("finais aprovadas", "finales aprobados") },
@@ -1636,17 +1661,23 @@ const planoIA = x => x == null ? "" : typeof x === "string" ? x : Array.isArray(
 function textoTema(mid, t) { const m = M[mid], cs_ = m.cartoes.filter(c => c[0] === t.id).map(c => c[2] + " " + c[3]).join(" | ");
   const res = (t.resumo || []).map(s => Array.isArray(s) ? s[0] + ": " + planoIA(s[1]) : planoIA(s)).join(" ");
   return [t.sub, t.chave && "Chave: " + t.chave, res, t.termos && "Termos: " + planoIA(t.termos), t.erro && "Erro comum: " + planoIA(t.erro), t.aviso && "Aviso: " + t.aviso, cs_ && "Cartões: " + cs_].filter(Boolean).join("\n").slice(0, 4000); }
-function temasParaIA(q) { const ws = [...new Set(tokIA(q))]; if (!ws.length) return [];
+/* busca em todo o Atlas: pontua os 168 temas; vão para o Gemini os 12 melhores (texto) e o índice de todos (só títulos) */
+const IA_MAX_TEMAS = 12, IA_MAX_CHARS = 42000;
+const raizIA = w => { const r = [w]; const s = w.replace(/(es|os|as|s)$/, ""); if (s.length >= 4 && s !== w) r.push(s); const sp = w.replace(/^(hiper|hipo|pseudo|anti)/, ""); if (sp !== w && sp.length >= 5) r.push(sp.slice(0, Math.max(5, sp.length - 4))); if (w.length >= 8) r.push(w.slice(0, w.length - 3)); return [...new Set(r)]; };
+function temasParaIA(q, max) { max = max || IA_MAX_TEMAS; const ws = [...new Set(tokIA(q))].map(raizIA); if (!ws.length) return [];
   const r = []; for (const mid in M) temas(M[mid]).forEach(t => { const nome = norm([t.nome, t.curto, M[mid].nome].join(" ")), sub = norm(t.sub || ""), corpo = norm(textoTema(mid, t));
-    let s = 0; ws.forEach(w => { if (nome.includes(w)) s += 5; if (sub.includes(w)) s += 3; if (corpo.includes(w)) s += 1; }); if (s > 0) r.push({ mid, t, s }); });
-  r.sort((a, b) => b.s - a.s); const top = r.slice(0, 4); top.slice(0, 2).forEach(x => ligados(x.mid, x.t.id).forEach(y => { if (top.length < 5 && !top.some(z => z.mid === y.mid && z.t.id === y.t.id)) top.push({ mid: y.mid, t: y.t, s: 0 }); }));
+    let s = 0; ws.forEach(vs => { if (vs.some(w => nome.includes(w))) s += 5; if (vs.some(w => sub.includes(w))) s += 3; if (vs.some(w => corpo.includes(w))) s += 1; }); if (s > 0) r.push({ mid, t, s }); });
+  r.sort((a, b) => b.s - a.s); const top = r.slice(0, max - 2); top.slice(0, 3).forEach(x => ligados(x.mid, x.t.id).forEach(y => { if (top.length < max && !top.some(z => z.mid === y.mid && z.t.id === y.t.id)) top.push({ mid: y.mid, t: y.t, s: 0 }); }));
+  r.slice(max - 2).forEach(x => { if (top.length < max && !top.includes(x)) top.push(x); });
   return top; }
+/* índice de todo o Atlas, só id, título e matéria: deixa o Gemini apontar um tema que não foi no texto */
+const indiceIA = () => Object.keys(M).flatMap(mid => temas(M[mid]).map(t => ({ id: mid + ":" + t.id, titulo: t.curto || t.nome, materia: M[mid].nome })));
 const chipTema = (mid, t) => el("a", { href: "#t-" + mid + "-" + t.id }, M[mid].nome + " · " + (t.curto || t.nome));
 async function perguntarIA(q, pinta) { const achados = temasParaIA(q), turno = { q, res: null };
   iaConv.push(turno); if (iaConv.length > 20) iaConv.shift(); iaCarregando = true; iaRes = null; pinta();
   try { const r = await fetch(IA_URL + "/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pergunta: q, idioma: S.lang === "es" ? "es" : "pt", hoje: hoje(),
       materias: CATALOGO.filter(c => !oculta(c)).map(c => ({ id: c.id, nome: nomeM(c) })),
-      temas: achados.map(x => ({ id: x.mid + ":" + x.t.id, titulo: x.t.nome, materia: M[x.mid].nome, texto: textoTema(x.mid, x.t) })) }) });
+      temas: (() => { let tot = 0; return achados.map(x => ({ id: x.mid + ":" + x.t.id, titulo: x.t.nome, materia: M[x.mid].nome, texto: textoTema(x.mid, x.t) })).filter(x => (tot += x.texto.length) <= IA_MAX_CHARS); })(), indice: indiceIA() }) });
     const j = await r.json().catch(() => ({}));
     if (r.status === 429) iaRes = { erro: j.erro === "limite_dia" ? T("O limite de perguntas de hoje acabou. Amanhã volta.", "Se terminó el límite de preguntas de hoy. Mañana vuelve.") : T("Muitas perguntas seguidas. Espere uns minutos e tente de novo.", "Muchas preguntas seguidas. Esperá unos minutos y probá de nuevo.") };
     else if (!r.ok) iaRes = { erro: T("Não deu para responder agora. Tente de novo mais tarde.", "No se pudo responder ahora. Probá de nuevo más tarde.") };
@@ -1675,6 +1706,14 @@ function cartaoAcao(a, pinta) {
     salvar = () => { const l = ((S.notasM = S.notasM || {})[a.c.id] = (S.notasM || {})[a.c.id] || []); l.push({ id: "n" + Date.now().toString(36), tipo: a.tn, v: a.v, dt: a.data || "" }); save(); a.feita = T("Nota salva. Ela aparece em Você.", "Nota guardada. Aparece en Vos."); }; }
   return el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:10px;border:1px solid var(--rev)" }, el("p", { class: "k", style: "color:var(--rev)" }, a.tipo === "compromisso" ? T("Salvar na Agenda?", "¿Guardar en la Agenda?") : T("Salvar a nota?", "¿Guardar la nota?")),
     el("b", null, txt), el("div", { style: "display:flex;gap:10px;flex-wrap:wrap" }, el("button", { class: "bw", onclick: () => { salvar(); pinta(); } }, T("Salvar", "Guardar")), el("button", { class: "bo", onclick: () => { a.feita = T("Nada foi salvo.", "No se guardó nada."); pinta(); } }, T("Cancelar", "Cancelar")))); }
+/* sugestões a partir das pendências dela, calculadas no aparelho; só a pergunta que ela enviar sai daqui */
+function sugPend() { const out = [], h = hoje(), nomeT = t => t.curto || t.nome;
+  const p = provas().find(x => M[x.c.id]); if (p) { const f = falta(p.dt), t = proxTema(p.c.id, temas(M[p.c.id])); if (f && f.d <= 30 && t) out.push({ rot: T("Prova de ", "Examen de ") + nomeM(p.c) + T(" em ", " en ") + dias(f.d), q: T("Quais são os pontos principais de ", "¿Cuáles son los puntos principales de ") + nomeT(t) + " (" + M[p.c.id].nome + ")?" }); }
+  const venc = []; for (const mid in M) temas(M[mid]).forEach(t => { const r = proxRev(mid, t); if (r && r.data <= h) venc.push([mid, t, r.data]); });
+  venc.sort((a, b) => a[2].localeCompare(b[2])).slice(0, 2).forEach(([mid, t]) => out.push({ rot: T("Revisão pendente: ", "Repaso pendiente: ") + nomeT(t), q: T("Me faz 3 perguntas rápidas sobre ", "Haceme 3 preguntas rápidas sobre ") + nomeT(t) + " (" + M[mid].nome + ")" }));
+  const nf = nFlags(); if (nf) out.push({ rot: nf + (nf === 1 ? T(" cartão errado para refazer", " tarjeta fallada para repetir") : T(" cartões errados para refazer", " tarjetas falladas para repetir")), ir: () => iniciar("flag") });
+  CATALOGO.filter(c => M[c.id] && ((S.grade || {})[c.id] || {}).status === "repetir").slice(0, 1).forEach(c => out.push({ rot: T("Final a refazer: ", "Final a rendir: ") + nomeM(c), q: T("O que é mais importante de ", "¿Qué es lo más importante de ") + nomeM(c) + T(" para a final?", " para el final?") }));
+  return out.slice(0, 4); }
 function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), ta = el("textarea", { id: "ia-q", "aria-label": T("Sua pergunta", "Tu pregunta"), placeholder: T("Ex.: por que a curva da hemoglobina vai para a direita?", "Ej.: ¿por qué la curva de la hemoglobina se va a la derecha?"), oninput: e => { iaTxt = e.target.value; } }); ta.value = iaTxt;
   const sug = IA_URL ? [T("O que desloca a curva da hemoglobina?", "¿Qué desplaza la curva de la hemoglobina?"), T("Quantas medalhas eu tenho?", "¿Cuántas medallas tengo?"), T("Marca a final de Bioquímica para 10/02 às 14h", "Agendá el final de Bioquímica el 10/02 a las 14")]
     : [T("O que desloca a curva da hemoglobina?", "¿Qué desplaza la curva de la hemoglobina?"), T("Como a gasometria se liga ao ácido-base?", "¿Cómo se conecta la gasometría con el ácido-base?"), T("O que cai sobre S. aureus?", "¿Qué entra sobre S. aureus?")];
@@ -1700,10 +1739,13 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
       r.temas.map(x => { const tt = tema(x[0], x[1]); return el("a", { class: "chip3", href: "#t-" + x[0] + "-" + tt.id }, T("Abrir ", "Abrir ") + M[x[0]].nome + " · " + (tt.curto || tt.nome)); })));
     if (r.acao) out.push(el("div", { class: "bloco" }, cartaoAcao(r.acao, pinta)));
     return out; };
+  const pend = sugPend();
   const pinta = () => {
     const conv = el("div", { class: "conv", role: "log", "aria-live": "polite" },
       iaConv.length ? iaConv.map(turnoEls) : [el("p", { class: "msg ele" }, T("Oi! Pergunte sobre qualquer tema do Atlas. Também posso marcar uma prova na Agenda, guardar uma nota ou mostrar seus números e medalhas.", "¡Hola! Preguntá sobre cualquier tema del Atlas. También puedo agendar un examen, guardar una nota o mostrarte tus números y medallas.")),
-        el("div", { class: "seg" }, sug.map(s => el("button", { type: "button", class: "chip3", onclick: () => { iaTxt = s; ta.value = s; ta.focus(); } }, s)))]);
+        pend.length ? el("p", { class: "mu", style: "margin:4px 0 -4px;font-size:13px" }, T("Das suas pendências", "De tus pendientes")) : null,
+        el("div", { class: "seg" }, pend.length ? pend.map(x => el("button", { type: "button", class: "chip3", title: x.q || "", onclick: () => { if (x.ir) { x.ir(); return; } iaTxt = x.q; ta.value = x.q; ta.focus(); } }, x.rot))
+          : sug.map(s => el("button", { type: "button", class: "chip3", onclick: () => { iaTxt = s; ta.value = s; ta.focus(); } }, s)))]);
     env.disabled = iaCarregando;
     box.replaceChildren(el("h1", { class: "sf", style: "font-size:36px" }, "Atlas AI"),
       el("p", { class: "mu", style: "margin:-10px 0 0" }, T("Pergunta sobre os seus temas, pendências e provas", "Preguntá sobre tus temas, pendientes y exámenes")),
@@ -1714,9 +1756,19 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
     const ult = conv.lastElementChild; if (iaConv.length && ult && ult.scrollIntoView) try { ult.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} };
   pinta(); return box; }
 /* abertura: uma vez por sessão, some sozinha ou com um toque */
-(function () { const a = document.getElementById("abre"); if (!a) return; let ja = false; try { ja = sessionStorage.getItem("abriu") === "1"; sessionStorage.setItem("abriu", "1"); } catch (e) {}
+(function () { const a = document.getElementById("abre"); if (!a) return; /* completa só na primeira abertura do dia (cerca de 3 s); um toque pula */
+  let ja = false; try { const d = new Date().toDateString(); ja = localStorage.getItem("atlas-abriu") === d; localStorage.setItem("atlas-abriu", d); } catch (e) {}
   const sai = () => { a.classList.add("sai"); setTimeout(() => a.remove(), 400); };
-  if (ja || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { a.remove(); return; } a.addEventListener("click", sai); setTimeout(sai, 1700); })();
+  if (ja || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { a.remove(); return; } a.addEventListener("click", sai); setTimeout(sai, 3000); })();
+/* computador: carrossel ganha setas (só com mouse; no toque o dedo rola) */
+function carrosseis(raiz) { if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  raiz.querySelectorAll(".shelf2").forEach(sh => { if ((sh.parentNode && sh.parentNode.classList.contains("carro")) || sh.getAttribute("role") === "group") return; /* filas de filtros ficam só com a barra fina */
+    const w = el("div", { class: "carro" }); sh.replaceWith(w); w.append(sh);
+    const passo = d => sh.scrollBy({ left: d * Math.max(200, sh.clientWidth * .8), behavior: "smooth" });
+    const ant = el("button", { type: "button", class: "seta ant", "aria-label": T("Ver anteriores", "Ver anteriores"), onclick: () => passo(-1) }, "\u2039");
+    const prx = el("button", { type: "button", class: "seta prx", "aria-label": T("Ver mais", "Ver más"), onclick: () => passo(1) }, "\u203a");
+    const atual = () => { ant.hidden = sh.scrollLeft < 24; prx.hidden = sh.scrollLeft + sh.clientWidth >= sh.scrollWidth - 8; };
+    sh.addEventListener("scroll", atual, { passive: true }); addEventListener("resize", atual, { passive: true }); w.append(ant, prx); atual(); requestAnimationFrame(atual); setTimeout(atual, 300); }); }
 function render() {
   marcaConhecidos(); const h = location.hash.slice(1), p = h.split("-"); let v, nav = "inicio";
   if (PUBLICO && (!S.aceite || verPriv || (S.aceite.v || 1) < ACEITE_V)) v = vPriv();
@@ -1744,14 +1796,14 @@ function render() {
     el("span", { class: "marca", html: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="27"/><ellipse cx="32" cy="32" rx="12" ry="27"/><path d="M5 32h54M9 18h46M9 46h46"/></svg>Atlas · Medicina UCES' }),
     el("p", null, T("Projeto independente de estudantes, sem vínculo oficial com a UCES. Material de estudo: confira sempre com o livro, as aulas e o material oficial.", "Proyecto independiente de estudiantes, sin vínculo oficial con la UCES. Material de estudio: confirmá siempre con el libro, las clases y el material oficial.")),
     el("div", { class: "lks" }, el("button", { class: "linkb", onclick: sobre }, T("Aviso e privacidade", "Aviso y privacidad")),
-      el("a", { href: "https://github.com/pdroarraes-creator/uces-medicina/blob/main/docs/METODOLOGIA.md", target: "_blank", rel: "noopener" }, T("Como o Atlas é feito", "Cómo se hace el Atlas")),
+      el("a", { href: "https://github.com/pdroarraes-creator/uces-medicina#readme", target: "_blank", rel: "noopener" }, T("Como o Atlas é feito", "Cómo se hace el Atlas")),
       el("button", { class: "linkb", onclick: novidades }, T("Novidades", "Novedades")),
       el("button", { class: "linkb", onclick: () => comentar(h) }, T("Comentário", "Comentario"))),
     el("p", { style: "font-variant-numeric:tabular-nums" }, T("Versão ", "Versión ") + VERSAO + " · " + VERSAO_DATA.split("-").reverse().join("/"))));
   const navAt = nav === "m" ? "explorar" : nav;
   document.querySelectorAll(".bn a, .bar .pill[data-n], #avBtn").forEach(a => { if (a.dataset.n === navAt) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.querySelectorAll(".lang").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === S.lang)));
-  presenca();
+  carrosseis(view); presenca();
 }
 
 /* ===== quem está online (room) ===== */
@@ -2086,7 +2138,8 @@ const TIPOS_NOTA = { p1: ["1º parcial", "1º parcial"], p2: ["2º parcial", "2�
 function todasNotas() {
   const a = comps(true, true).map(p => ({ mid: p.mid, fin: /^Final/.test(p.tipo), tipo: p.tipo + (p.ref && p.ref.titulo ? " · " + p.ref.titulo : ""), v: p.ref ? p.ref.nota : (S.notas || {})[p.k], dt: p.dt, origem: "agenda" })).filter(x => x.v != null);
   const b = Object.entries(S.notasM || {}).flatMap(([mid, l]) => l.map(x => ({ mid, fin: x.tipo === "final", tipo: T(...(TIPOS_NOTA[x.tipo] || TIPOS_NOTA.outro)), v: x.v, dt: x.dt || "", origem: "perfil", ref: x })));
-  const c = Object.entries(S.grade || {}).filter(([, g]) => g.status === "aprovada" && g.final != null).map(([mid, g]) => ({ mid, fin: true, tipo: T("Nota final", "Nota final"), v: g.final, dt: "", origem: "materia" }));
+  const c = Object.entries(S.grade || {}).flatMap(([mid, g]) => (g.tentativas || []).length ? g.tentativas.filter(x => x.v != null).map((x, i, l) => ({ mid, fin: true, tipo: T("Final", "Final") + (l.length > 1 ? " · " + (i + 1) + T("ª tentativa", "º intento") : "") + (x.ok ? "" : T(" (não passou)", " (no aprobó)")), v: x.v, dt: x.dt || "", origem: "materia" }))
+    : g.status === "aprovada" && g.final != null ? [{ mid, fin: true, tipo: T("Nota final", "Nota final"), v: g.final, dt: "", origem: "materia" }] : []);
   return a.concat(b, c);
 }
 function evolucao() {
@@ -2128,7 +2181,7 @@ function vPerfil() {
         el("div", { class: "barras", role: "img", "aria-label": T("Cartões por dia nos últimos 14 dias: ", "Tarjetas por día en los últimos 14 días: ") + E.ds.map(d => d.slice(8) + "/" + d.slice(5, 7) + " " + E.n(d)).join(", ") },
           E.ds.map(d => el("div", null, el("b", null, E.n(d) ? String(E.n(d)) : ""), el("i", { style: "height:" + Math.round(E.n(d) / E.max * 100) + "%" + (P.meta && E.n(d) >= P.meta ? ";background:var(--gr)" : "") }), el("small", null, d.slice(8)))))),
       ),
-    el("details", { class: "sec2" }, el("summary", { class: "rb ln" }, el("b", null, T("Notas", "Notas"))), secNotas()),
+    el("details", { class: "sec2" }, el("summary", { class: "rb ln" }, el("b", null, T("Boletim", "Boletín"))), secNotas()),
     el("details", { class: "sec2" }, el("summary", { class: "rb ln" }, el("b", null, T("Seus dados", "Tus datos"))),
       el("div", { class: "card" }, el("div", { class: "form" }, el("label", null, T("Nome", "Nombre"), fNome), el("label", null, T("Telefone (opcional)", "Teléfono (opcional)"), fTel),
           el("label", null, T("Ano em que começou o curso", "Año en que empezaste la carrera"), fIni), el("label", null, T("Meta de cartões por dia", "Meta de tarjetas por día"), fMeta),
