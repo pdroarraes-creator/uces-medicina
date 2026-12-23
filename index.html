@@ -1329,6 +1329,7 @@ function vExplorar() { const out = el("div", { style: "display:flex;flex-directi
   const ano = anoExp || anoAtual(), lista = CATALOGO.filter(c => anoDe(c) === ano && (editGrade || !oculta(c))), ocultas = CATALOGO.filter(c => anoDe(c) === ano && oculta(c)).length;
   const metaM = c => { const g = (S.grade || {})[c.id] || {}; if (g.status === "repetir") return T("A repetir", "A rendir de nuevo"); if (g.status === "aprovada") return arquivada(c) ? T("Arquivada", "Archivada") : T("Aprovada", "Aprobada"); return M[c.id] ? M[c.id].unidades.length + T(" unidades · ", " unidades · ") + temas(M[c.id]).length + T(" temas", " temas") : T("Sem conteúdo ainda", "Sin contenido todavía"); };
   naoBusca.append(...[el("div", { class: "shelf2", role: "group", "aria-label": T("Ano do curso", "Año de la carrera"), style: "padding:0;gap:8px" }, anosVis().map(a => el("button", { type: "button", class: "ch2", "aria-pressed": String(a === ano), onclick: () => { anoExp = a; editGrade = false; render(); } }, a === 7 ? "Extra" : a + "º " + T("ano", "año")))),
+    el("a", { class: "rb", href: "#revalida", style: "border:1px solid var(--ln);border-radius:14px;padding:12px 14px;text-decoration:none" }, el("span", { class: "tx" }, el("b", null, "ENAMED e Revalida"), el("span", { class: "mu" }, T("Questões reais do Inep, com a fonte", "Preguntas reales del Inep, con la fuente"))), el("span", { "aria-hidden": "true", style: "margin-left:auto;font-size:20px" }, "›")),
     el("h2", { class: "h2" }, T("Matérias do ", "Materias de ") + rotAno(ano)),
     editGrade ? secaoMaterias() : lista.length ? el("div", { class: "grid2" }, lista.map(c => el("a", { class: "tl2", href: "#m-" + c.id }, capa(c.id, "100%", "100%", 0), ponto(M[c.id] && nNovos(c.id), T("Temas novos", "Temas nuevos")),
       el("span", { class: "ov" }, el("span", { class: "sf", style: "font-size:20px;line-height:1.05" }, nomeM(c)), el("span", { style: "font-size:12px;font-weight:600;color:#d6d8de" }, metaM(c)))))) : el("p", { class: "mu", style: "font-size:14px" }, T("Nenhuma matéria neste ano.", "Ninguna materia en este año.")),
@@ -1479,10 +1480,59 @@ function abaRevalida(m, t) { const ped = T("Quero treinar \"" + t.nome + "\" (" 
   return el("div", { style: "display:flex;flex-direction:column;gap:16px" },
     el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:8px;border:1px solid var(--ln)" }, el("p", { class: "k" }, T("Como é a prova", "Cómo es el examen")),
       el("p", { style: "margin:0;color:var(--tx2)" }, T("ENAMED e Revalida cobram casos clínicos curtos, com foco no SUS, em clínica médica, cirurgia, ginecologia e obstetrícia, pediatria, medicina de família e saúde coletiva.", "ENAMED y Revalida evalúan casos clínicos cortos, con foco en el SUS, en clínica médica, cirugía, ginecología y obstetricia, pediatría, medicina familiar y salud colectiva."))),
+    el("a", { href: "#revalida", style: "font-weight:600" }, T("Ver as questões reais do Inep ›", "Ver las preguntas reales del Inep ›")),
     el("p", { class: "k" }, T("Treine com o seu Claude", "Practicá con tu Claude")),
     el("p", { style: "margin:0;color:var(--tx2)" }, T("Cada questão vem com a origem: prova real (com ano e link do Inep), simulado ou criada por IA. Questão sem fonte conferida não conta como prova real.", "Cada pregunta viene con su origen: examen real (con año y link del Inep), simulacro o creada por IA. Una pregunta sin fuente verificada no cuenta como examen real.")), el("p", { class: "sf", style: "font-size:20px;line-height:1.3" }, ped),
     el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, el("button", { class: "bw", onclick: () => { (navigator.clipboard ? navigator.clipboard.writeText(ped) : Promise.reject()).then(() => { S.revalidaN = (S.revalidaN || 0) + 1; save(); st.textContent = T("Copiado. Cole na conversa com o Claude.", "Copiado. Pegalo en la conversación con Claude."); }).catch(() => { st.textContent = T("Não deu para copiar. Selecione o texto acima.", "No se pudo copiar. Seleccioná el texto de arriba."); }); } }, T("Copiar pedido", "Copiar pedido")), st),
     el("p", { class: "mu", style: "margin:0" }, T("Pela lei de 06/11/2026, o ENAMED substitui a etapa teórica do Revalida; a etapa prática continua. Confira as regras do seu caso perto da formatura.", "Según la ley del 06/11/2026, el ENAMED reemplaza la etapa teórica del Revalida; la etapa práctica sigue. Confirmá las reglas de tu caso cerca de la graduación."))); }
+
+/* ===== ENAMED e Revalida: seção própria (entra pelo Explorar) =====
+   Questões reais vêm de dados/revalida.json, cada uma com prova, ano, número e link oficial do Inep.
+   Sem arquivo ou sem questões, mostra o pedido para treinar com o Claude. */
+let REV = null, revFiltro = "tudo", revResp = {};
+function carregaRevalida() { if (REV) return Promise.resolve(REV);
+  return fetch("dados/revalida.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { questoes: [] }).catch(() => ({ questoes: [], erro: true }))
+    .then(d => { const q = (Array.isArray(d.questoes) ? d.questoes : []).filter(x => x && x.id && x.link && /^https:\/\//.test(String(x.link)) && x.fonte && (x.tipo || "real") === "real");
+      REV = { questoes: q, atualizado: d.atualizado || null, erro: !!d.erro }; return REV; }); }
+function pedidoRevalida(nomeAlvo) { return T("Quero treinar " + nomeAlvo + " para o ENAMED e o Revalida. Primeiro procure questões reais de provas anteriores do Inep sobre isso e traga até 3, conferindo enunciado e gabarito no documento oficial. Em cada uma, diga a origem: prova real (prova, ano, número e link oficial), simulado (nome, resumindo em vez de copiar) ou criada por IA. Não diga o que mais cai nem a chance de cair. Se não achar questões reais, diga isso e crie no estilo da prova, marcando como criada por IA.",
+  "Quiero practicar " + nomeAlvo + " para el ENAMED y el Revalida (Brasil). Primero buscá preguntas reales de exámenes anteriores del Inep sobre esto y traé hasta 3, verificando enunciado y respuesta en el documento oficial. En cada una, decí el origen: examen real (examen, año, número y link oficial), simulacro (nombre, resumiendo en lugar de copiar) o creada por IA. No digas qué es lo que más cae ni la probabilidad de que caiga. Si no encontrás preguntas reales, decilo y creá al estilo del examen, marcándola como creada por IA."); }
+function vRevalida() {
+  const box = el("div", { style: "display:flex;flex-direction:column;gap:14px" }, el("p", { class: "mu" }, T("Carregando…", "Cargando…")));
+  const mats = CATALOGO.filter(c => M[c.id] && !oculta(c));
+  const st = el("span", { class: "mu", "aria-live": "polite" });
+  const fMat = el("select", { id: "rv-mat", "aria-label": T("Matéria para treinar", "Materia para practicar"), style: "min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:inherit;padding:0 10px" }, mats.map(c => el("option", { value: c.id }, nomeM(c))));
+  const claude = el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:10px;border:1px solid var(--ln)" }, el("p", { class: "k" }, T("Treinar com o seu Claude", "Practicar con tu Claude")),
+    el("p", { style: "margin:0;color:var(--tx2)" }, T("Escolha a matéria e copie o pedido. O Claude procura questões reais do Inep e diz a origem de cada uma.", "Elegí la materia y copiá el pedido. Claude busca preguntas reales del Inep y dice el origen de cada una.")),
+    el("div", { class: "row2" }, fMat, el("button", { class: "bw", style: "min-height:44px", onclick: () => { const c = CATALOGO.find(x => x.id === fMat.value), ped = pedidoRevalida(T("a matéria ", "la materia ") + nomeM(c));
+      (navigator.clipboard ? navigator.clipboard.writeText(ped) : Promise.reject()).then(() => { S.revalidaN = (S.revalidaN || 0) + 1; save(); st.textContent = T("Copiado. Cole na conversa com o Claude.", "Copiado. Pegalo en la conversación con Claude."); }).catch(() => { st.textContent = T("Não deu para copiar neste aparelho.", "No se pudo copiar en este dispositivo."); }); } }, T("Copiar pedido", "Copiar pedido"))), st);
+  const cartao = q => { const r = revResp[q.id], alts = Array.isArray(q.alternativas) ? q.alternativas.map(String) : [], gab = String(q.gabarito || "").trim().toUpperCase().slice(0, 1);
+    const letra = (a, i) => { const m = /^\s*([A-Ea-e])[\)\.\-:]/.exec(a); return m ? m[1].toUpperCase() : "ABCDE"[i]; };
+    const ligados = (Array.isArray(q.temas) ? q.temas : []).map(x => String(x).split(":")).filter(x => tema(x[0], x[1])).slice(0, 3);
+    return el("article", { class: "cd", style: "display:flex;flex-direction:column;gap:10px;border:1px solid var(--ln)" },
+      el("p", { class: "k", style: "color:var(--gr)" }, T("Prova real", "Examen real") + (q.area ? " · " + String(q.area).slice(0, 40) : "")),
+      el("p", { class: "mu", style: "margin:0;font-size:13px" }, String(q.fonte).slice(0, 160)),
+      q.enunciado ? el("p", { style: "margin:0;line-height:1.5" }, String(q.enunciado).slice(0, 3000)) : el("p", { style: "margin:0" }, T("Abra a questão no documento oficial do Inep.", "Abrí la pregunta en el documento oficial del Inep.")),
+      alts.length && gab ? el("div", { style: "display:flex;flex-direction:column;gap:8px" }, alts.map((a, i) => { const L = letra(a, i), escolhida = r === L, certa = L === gab;
+        return el("button", { class: "bo", style: "text-align:left;justify-content:flex-start;min-height:44px;white-space:normal" + (r ? (certa ? ";border-color:var(--gr)" : escolhida ? ";border-color:var(--rd)" : "") : ""), "aria-pressed": String(escolhida), disabled: !!r,
+          onclick: () => { revResp[q.id] = L; S.revalidaN = (S.revalidaN || 0) + 1; save(); render(); } }, String(a).slice(0, 600)); })) : null,
+      r ? el("p", { role: "status", style: "margin:0;font-weight:600" }, r === gab ? T("Certo. Gabarito oficial: ", "Correcto. Respuesta oficial: ") + gab : T("Gabarito oficial: ", "Respuesta oficial: ") + gab + T(". Você marcou ", ". Marcaste ") + r + ".") : null,
+      el("div", { style: "display:flex;gap:10px;flex-wrap:wrap;align-items:center" }, el("a", { href: q.link, target: "_blank", rel: "noopener", style: "font-weight:600" }, T("Ver no Inep ↗", "Ver en el Inep ↗")),
+        ligados.map(([mid, tid]) => el("a", { class: "ch2", href: "#t-" + mid + "-" + tid, style: "text-decoration:none" }, M[mid].nome + " · " + (tema(mid, tid).curto || tema(mid, tid).nome))))); };
+  carregaRevalida().then(D => { if (location.hash !== "#revalida") return;
+    const comQ = mats.filter(c => D.questoes.some(q => (q.materias || []).includes(c.id)));
+    if (revFiltro !== "tudo" && !comQ.some(c => c.id === revFiltro)) revFiltro = "tudo";
+    const lista = D.questoes.filter(q => revFiltro === "tudo" || (q.materias || []).includes(revFiltro));
+    box.replaceChildren(
+      el("section", { style: "display:flex;flex-direction:column;gap:10px" }, el("h2", { class: "h2" }, T("Questões reais", "Preguntas reales")),
+        D.questoes.length ? [comQ.length > 1 ? el("div", { class: "shelf2", role: "group", "aria-label": T("Filtrar por matéria", "Filtrar por materia"), style: "padding:0;gap:8px" },
+            [["tudo", T("Todas", "Todas")]].concat(comQ.map(c => [c.id, nomeM(c)])).map(([id, n]) => el("button", { type: "button", class: "ch2", "aria-pressed": String(revFiltro === id), onclick: () => { revFiltro = id; render(); } }, n))) : null,
+          el("p", { class: "mu", style: "margin:0" }, lista.length + T(lista.length === 1 ? " questão, com a fonte oficial" : " questões, com a fonte oficial", lista.length === 1 ? " pregunta, con la fuente oficial" : " preguntas, con la fuente oficial")),
+          lista.map(cartao)]
+        : el("p", { class: "mu", style: "margin:0" }, D.erro ? T("Não consegui carregar as questões agora.", "No pude cargar las preguntas ahora.") : T("As questões reais do Inep ainda estão sendo reunidas, cada uma com prova, ano e link oficial. Enquanto isso, treine com o seu Claude.", "Las preguntas reales del Inep todavía se están reuniendo, cada una con examen, año y link oficial. Mientras tanto, practicá con tu Claude."))),
+      claude); });
+  return el("div", { class: "v2 px", style: "gap:16px" }, el("h1", { class: "sf", style: "font-size:36px" }, "ENAMED e Revalida"),
+    el("p", { style: "margin:0;color:var(--tx2)" }, T("Só questões de provas oficiais do Inep, com a fonte. O Atlas não diz o que mais cai.", "Solo preguntas de exámenes oficiales del Inep, con la fuente. El Atlas no dice qué es lo que más cae.")),
+    box, el("p", { class: "mu", style: "margin:0" }, T("Pela lei de 06/11/2026, o ENAMED substitui a etapa teórica do Revalida; a etapa prática continua. Confira as regras do seu caso perto da formatura.", "Según la ley del 06/11/2026, el ENAMED reemplaza la etapa teórica del Revalida; la etapa práctica sigue. Confirmá las reglas de tu caso cerca de la graduación."))); }
 
 /* ===== Revisar ===== */
 function rodadaHoje() { const h = hoje(), due = new Set(); for (const mid in M) temas(M[mid]).forEach(t => { const r = proxRev(mid, t); if (r && r.data <= h) due.add(mid + ":" + t.id); });
@@ -1774,7 +1824,7 @@ function render() {
   marcaConhecidos(); const h = location.hash.slice(1), p = h.split("-"); let v, nav = "inicio";
   if (PUBLICO && (!S.aceite || verPriv || (S.aceite.v || 1) < ACEITE_V)) v = vPriv();
   else if (p[0] === "m" && (M[p[1]] || CATALOGO.some(x => x.id === p[1]))) { v = p[2] != null && M[p[1]] && M[p[1]].unidades[+p[2]] ? vUni(p[1], +p[2]) : vMat(p[1]); nav = "m"; } else if (p[0] === "t" && tema(p[1], p[2])) { v = vTem(p[1], p[2], p[3]); nav = "m"; }
-  else if (h === "cartoes") { v = vRev(); nav = "cartoes"; } else if (h === "explorar") { v = vExplorar(); nav = "explorar"; } else if (h === "agenda") { v = vAgenda(); nav = "agenda"; } else if (h === "ia") { v = vIA(); nav = "ia"; } else if (h === "perfil") { v = vPerfil(); nav = "perfil"; } else v = vHome();
+  else if (h === "cartoes") { v = vRev(); nav = "cartoes"; } else if (h === "explorar") { v = vExplorar(); nav = "explorar"; } else if (h === "revalida") { v = vRevalida(); nav = "explorar"; } else if (h === "agenda") { v = vAgenda(); nav = "agenda"; } else if (h === "ia") { v = vIA(); nav = "ia"; } else if (h === "perfil") { v = vPerfil(); nav = "perfil"; } else v = vHome();
   if (h !== "cartoes") sessao = false;
   view.replaceChildren(v); document.documentElement.style.setProperty("--barh", barh() + "px");
   document.documentElement.lang = S.lang === "es" ? "es" : "pt-BR";
