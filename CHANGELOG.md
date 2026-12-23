@@ -2,6 +2,21 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.3 · 23/12/2026
+
+Primeiros comentários da Raquel.
+
+### Mudou
+- **Cores:** azul claro (tons pastel) no lugar do bordô no logo, na abertura, no avatar, na capa da Fisiologia e nos botões principais, que deixaram de ser pretos. Texto e botões seguem com contraste AA, no claro e no escuro.
+- **Ícone do app** novo (globo azul), com o manifest e os links com versão para o navegador buscar de novo.
+- **Matéria aprovada fica arquivada** por padrão: abre, lê e busca, sem cartões, revisões nem lembretes. ENAMED e Revalida ou revisão mensal ficam como escolha. Quem tinha "pausar" passa a ver "arquivada".
+- **Depois de responder uma final,** o app segue para a próxima que ainda espera resposta.
+- **Boletim** (antes "Notas", em Você) guarda a nota de cada tentativa de final, inclusive quando não passou.
+- **Final a refazer** sem data: escolhe-se só a janela (mês e ano). Sem contagem nem destaque no Início até a data entrar na Agenda.
+- **Atlas AI:** busca nos 168 temas e manda ao Gemini os 12 mais próximos (antes 5) e o índice de todos os títulos. Sugestões de pergunta saem das pendências, calculadas no aparelho. Botão de enviar azul.
+- **Computador:** setas e barra de rolagem nos carrosséis.
+- **Documentação:** no repositório fica só o resumo (README). A versão completa foi para um lugar privado.
+
 ## 2027.2 · 23/12/2026
 
 ### Novo
@@ -29,5 +44,5 @@ Atualização para o ano letivo de 2027. As próximas mudanças vêm dos coment�
 - Caixa de escrever do Atlas AI herdava um estilo de outra parte do app (PR #18).
 
 ### Pendente, fora desta versão
-- Regras do banco (Firestore): proposta em `docs/firestore-regras-proposta.md`, a conferir no console.
+- Regras do banco (Firestore): conferidas e mantidas no console.
 - Fisiologia (parciais 2, 3 e 4) e Microbiologia em rascunho nos PRs #2 a #5.
