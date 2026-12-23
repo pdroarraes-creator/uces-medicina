@@ -2,6 +2,18 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.10 · 23/12/2026
+
+### Novo
+- **"Vou cursar de novo":** nova resposta ao fim da matéria, para quem não passou nos parciais ou abandonou (como o Inglês). Não pergunta final, sai do destaque e aparece no Boletim como "Cursar de novo". Dá para desfazer na página da matéria. Guardada como "a repetir" com marca própria, então nada que já foi respondido muda.
+- **Chances de final:** final não passada fica registrada, mesmo sem nota, e o Boletim mostra "A repetir · 1 de 3 finais". Não aparece no Início. "Não fiz" não conta como chance, e o app não diz o que acontece depois da 3ª: as duas regras ainda não estão decididas.
+
+- **Calendário com o que já passou:** provas e aulas que já passaram continuam no calendário e em "Já passaram", também de matéria aprovada, arquivada, a repetir ou de ano anterior. Só matéria oculta sai. Prova que já passou fica cinza e mostra a nota, se houver. Aula só dentro do período da matéria; sem período cadastrado, só no ano atual e de março a novembro. Próxima prova, contagem e destaques continuam só com o que vem pela frente e sem matéria aprovada.
+
+### Mudou
+- **Férias sem meta:** de dezembro a fevereiro o topo do Início não mostra os cartões do dia nem os dias seguidos.
+- **"Rever" nas férias:** a matéria a repetir só aparece como convite quando a nova final tem data na Agenda (pedido da Raquel).
+
 ## 2027.9 · 23/12/2026
 
 ### Mudou
