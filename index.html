@@ -1659,7 +1659,7 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
       ta, chips,
       el("div", { style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap" }, el("button", { class: "bw", disabled: iaCarregando, onclick: () => { const q = ta.value.trim(); if (q.length < 3) { st.textContent = T("Escreva a pergunta primeiro.", "Escribí la pregunta primero."); ta.focus(); return; } perguntarIA(q, pinta); } }, T("Perguntar", "Preguntar")),
         el("button", { class: "linkb", onclick: copiar }, T("Copiar para o Claude", "Copiar para Claude")), st),
-      resp,
+      resp || "",
       el("p", { class: "mu", style: "margin:0" }, T("A pergunta e o texto dos temas vão para o Google (Gemini). Não escreva dados pessoais. Seus números, notas e agenda não saem do Atlas.", "La pregunta y el texto de los temas van a Google (Gemini). No escribas datos personales. Tus números, notas y agenda no salen del Atlas."))); };
   pinta(); return box; }
 /* abertura: uma vez por sessão, some sozinha ou com um toque */
