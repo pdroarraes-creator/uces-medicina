@@ -508,6 +508,7 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 .ferias-t { font-size: 20px; line-height: 1.25; color: var(--mar-t) } .ferias-s { font-size: 15px; line-height: 1.45; color: var(--tx2) }
 @media (prefers-reduced-motion: no-preference) { .ferias-e { animation: acena .9s ease-in-out 2 both } }
 @keyframes acena { 0%, 100% { transform: none } 30% { transform: rotate(-9deg) translateY(-2px) } 65% { transform: rotate(7deg) } }
+.fora { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; margin: 0 0 12px; border-radius: 14px; background: var(--eb); color: var(--et); border: 1px solid color-mix(in srgb, var(--ek) 35%, transparent); font-size: 15px; line-height: 1.45 } .fora b { font-size: 16px }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
 
 /* computador: setas nos carrosséis (no celular, o dedo rola) */
@@ -601,10 +602,11 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 /* PUBLICO: o build da versão para colegas troca para true. Some: joinha, comentários, quem está online, ditado e tudo o que é pessoal. */
 const PUBLICO = true;
 /* versão do Atlas: muda a cada publicação que a Raquel vai notar (ver CHANGELOG.md) */
-const VERSAO = "2027.11", VERSAO_DATA = "2026-12-23";
+const VERSAO = "2027.12", VERSAO_DATA = "2026-12-23";
 /* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
 const ACEITE_V = 2;
 const NOVIDADES = [
+  ["Notas mais seguras entre aparelhos: se um aparelho lança a nota e o outro mexe depois na mesma matéria, as duas coisas ficam. Fora da conta, o Boletim e o Você avisam que as notas ficam só no aparelho.", "Notas más seguras entre dispositivos: si un dispositivo carga la nota y el otro cambia después algo de la misma materia, quedan las dos cosas. Fuera de la cuenta, el Boletín y Vos avisan que las notas quedan solo en el dispositivo."],
   ["Férias com cara de férias: o recado do Início ganhou destaque e um emoji. O título do mês no calendário também foi corrigido.", "Vacaciones con cara de vacaciones: el mensaje del Inicio ganó destaque y un emoji. También se corrigió el título del mes en el calendario."],
   ["Nova resposta \u201cVou cursar de novo\u201d, para quem não passou nos parciais ou abandonou. O Boletim mostra quantas das 3 finais já foram usadas. Nas férias, sem meta de cartões nem dias seguidos no topo.", "Nueva respuesta \u201cVoy a recursar\u201d, si no aprobaste los parciales o abandonaste. El Boletín muestra cuántos de los 3 finales ya se usaron. En vacaciones, sin meta de tarjetas ni días seguidos arriba."],
   ["Início: matéria aprovada ou com todos os temas vistos sai do destaque e de \u201cContinuar de onde parou\u201d. Nas férias, um recado e opções leves: questão do dia e 5 minutos de cartões.", "Inicio: una materia aprobada o con todos los temas vistos sale del destacado y de \u201cSeguir donde dejaste\u201d. En vacaciones, un mensaje y opciones livianas: pregunta del día y 5 minutos de tarjetas."],
@@ -881,7 +883,12 @@ const chancesTxt = c => { const g = (S.grade || {})[c.id || c] || {}, n = (g.ten
 const arquivada = c => { const g = (S.grade || {})[c.id || c] || {}; return g.status === "aprovada" && modoDe(g) === "arquivo"; };
 const mesAno = ym => { const [y, m] = ym.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleDateString(S.lang === "es" ? "es-AR" : "pt-BR", { month: "long", year: "numeric" }); };
 const tentativa = (c, v, ok) => { const g = (S.grade || {})[c.id] || {}, f = provasDe(c).filter(p => p[0] !== "p" && new Date(p[1]) <= Date.now()).pop(); return (g.tentativas || []).concat([{ v, ok, dt: f ? f[1].slice(0, 10) : hoje() }]); };
-function setGrade(id, m) { S.grade = S.grade || {}; S.grade[id] = Object.assign({}, S.grade[id], m, { t: Date.now() }); S.plano = null; save(); }
+/* cada campo da matéria (situação, nota da final, tentativas...) guarda a própria hora em tc: assim dois aparelhos que mexem em campos diferentes da mesma matéria não apagam um ao outro.
+   Matéria antiga, sem tc: os campos que já existiam ficam com a hora antiga (t), para não parecerem novos. */
+function setGrade(id, m) { S.grade = S.grade || {}; const g = S.grade[id] || {}, agora = Date.now();
+  const tc = Object.assign(g.tc ? {} : Object.fromEntries(Object.keys(g).filter(k => k !== "t" && k !== "tc").map(k => [k, g.t || 0])), g.tc || {});
+  for (const k of Object.keys(m)) if (k !== "t" && k !== "tc") tc[k] = agora;
+  S.grade[id] = Object.assign({}, g, m, { t: agora, tc }); S.plano = null; save(); }
 function anosVis() { const a = IDX.anos.map(x => x.ano); if (anoAtual() === 7 || CATALOGO.some(c => anoDe(c) === 7) || editGrade) a.push(7); return a; }
 let anoVer = null;
 const anoSel = () => anoVer || anoAtual();
@@ -2389,9 +2396,19 @@ function resumoBoletim() {
   return p.join(" · "); }
 const botaoBoletim = () => el("a", { class: "rb", href: "#boletim", style: "margin-top:8px;border:1px solid var(--ln);border-radius:14px;padding:14px 16px;text-decoration:none;background:var(--s1)" },
   el("span", { class: "tx" }, el("b", { style: "font-size:17px" }, T("Boletim", "Boletín")), el("span", { class: "mu" }, resumoBoletim())), el("span", { "aria-hidden": "true", class: "mu", style: "margin-left:auto;font-size:22px" }, "›"));
+/* aparelho fora da conta: aviso claro no Boletim e no Você, para ninguém achar que as notas foram para os outros aparelhos.
+   Enquanto a conta ainda está carregando (aceite online dado e a nuvem ainda não respondeu), não mostra nada. */
+function avisoConta() { if (!PUBLICO) return null; const logado = CAP.conta && !CAP.conta.anon;
+  if (logado) return el("p", { class: "mu", style: "margin:0 0 10px;font-size:14px" }, T("Na sua conta: as notas aparecem nos outros aparelhos em que você entrar.", "En tu cuenta: las notas aparecen en los otros dispositivos donde entres."));
+  if (S.aceite && S.aceite.nuvem && !CAP.contaVista) return null;
+  const st = el("span", { class: "sm", "aria-live": "polite" });
+  return el("div", { class: "fora", role: "status" }, el("b", null, T("Este aparelho está fora da sua conta", "Este dispositivo está fuera de tu cuenta")),
+    el("span", null, T("As notas e o progresso ficam só aqui e não aparecem nos outros aparelhos.", "Las notas y el progreso quedan solo acá y no aparecen en los otros dispositivos.")),
+    el("div", { class: "row", style: "gap:10px;align-items:center" }, el("button", { class: "btn solid", onclick: () => entrarGoogle(st) }, T("Entrar com Google", "Entrar con Google")), st)); }
 function vBoletim() {
   return el("div", { class: "inner" }, el("h1", { class: "sf", style: "font-size:36px;padding-top:6px" }, T("Boletim", "Boletín")),
     el("p", { class: "mu", style: "margin:0 0 10px" }, T("Todas as matérias até o ano atual, do mais recente ao mais antigo.", "Todas las materias hasta el año actual, de la más reciente a la más antigua.")),
+    avisoConta(),
     el("section", { id: "boletim", style: "display:flex;flex-direction:column;gap:10px" }, secNotas())); }
 function vPerfil() {
   const P = S.perfil || {}, E = evolucao(), logado = CAP.conta && !CAP.conta.anon, st = el("span", { class: "sm muted", "aria-live": "polite" });
@@ -2413,7 +2430,7 @@ function vPerfil() {
     st.textContent = msg; };
   return el("div", { class: "inner" }, el("h1", { class: "sf", style: "font-size:36px;padding-top:6px" }, T("Você", "Vos")),
     /* boletim como botão no topo do Você; abre a página própria (pedido do Pedro, 23/12) */
-    botaoBoletim(),
+    avisoConta(), botaoBoletim(),
     aparencia(), el("p", { class: "mu", style: "margin:22px 0 0;font-size:14px" }, T("Perfil: tudo aqui é opcional e fica neste aparelho. Só sai daqui se você aceitar compartilhar o perfil, lá embaixo.", "Perfil: todo acá es optativo y queda en este dispositivo. Solo sale de acá si aceptás compartir el perfil, más abajo.")),
     el("details", { class: "sec2" }, el("summary", { class: "rb ln" }, el("b", null, T("Sua evolução", "Tu evolución"))),
       el("div", { class: "stats", style: "grid-template-columns:repeat(auto-fit,minmax(110px,1fr))" }, tile(E.seq, T(E.seq === 1 ? "dia seguido" : "dias seguidos", E.seq === 1 ? "día seguido" : "días seguidos")),
@@ -2614,8 +2631,12 @@ function juntaEstados(a, b) { a = a || {}; b = b || {}; const nv = (a.ts || 0) >
   r.hist = une(vl.hist, nv.hist, (x, y) => [Math.max((x || [0])[0] || 0, (y || [0])[0] || 0), Math.max((x || [0, 0])[1] || 0, (y || [0, 0])[1] || 0)]);
   r.vistos = une(vl.vistos, nv.vistos, (x, y) => (x < y ? x : y));
   r.conhecidos = une(vl.conhecidos, nv.conhecidos, (x, y) => (x < y ? x : y));
-  r.grade = une(vl.grade, nv.grade, (v, n) => pega(n, v));
+  r.grade = une(vl.grade, nv.grade, (v, n) => juntaGrade(n, v));
+  /* notas das provas do calendário: vale, para cada prova, a mudança mais recente (a marca guarda a hora); sem marca, como antes */
+  const hn = (x, k) => (((x.marcas || {})["notas:" + k]) || {}).t || 0;
   r.notas = Object.assign({}, vl.notas || {}, nv.notas || {});
+  for (const k of Object.keys(r.notas)) { const inN = nv.notas && k in nv.notas, inV = vl.notas && k in vl.notas;
+    if (inN && inV && hn(vl, k) > hn(nv, k)) r.notas[k] = vl.notas[k]; }
   r.cal = Object.assign({}, vl.cal || {}, nv.cal || {});
   r.marcas = une(vl.marcas, nv.marcas, (v, n) => pega(n, v));
   const porId = (x, y) => { const m = new Map(); (x || []).forEach(i => { if (i && i.id) m.set(i.id, i); }); (y || []).forEach(i => { if (i && i.id) m.set(i.id, m.has(i.id) ? pega(i, m.get(i.id)) : i); }); return [...m.values()]; };
@@ -2629,8 +2650,16 @@ function juntaEstados(a, b) { a = a || {}; b = b || {}; const nv = (a.ts || 0) >
   for (const k of Object.keys(r.notas)) if (morto("notas:" + k)) delete r.notas[k]; for (const k of Object.keys(r.cal)) if (morto("cal:" + k)) delete r.cal[k];
   for (const k of Object.keys(mk)) if ((mk[k].t || 0) < velho) delete mk[k];
   r.plano = null; r.ts = Math.max(a.ts || 0, b.ts || 0); return r; }
+/* junta a mesma matéria de dois aparelhos campo a campo: fica, em cada campo, o valor com a hora mais recente.
+   Campo que só um aparelho tem continua (não some porque o outro mexeu depois em outro campo). Sem tc (dado antigo), a hora do campo é a da matéria (t). No empate, vale n (o estado mais novo). */
+function juntaGrade(n, v) { if (!n || typeof n !== "object") return v; if (!v || typeof v !== "object") return n;
+  const hora = (g, k) => (g.tc && k in g.tc ? g.tc[k] : (g.t || 0)), r = {}, tc = {};
+  for (const k of new Set(Object.keys(n).concat(Object.keys(v)))) { if (k === "t" || k === "tc") continue;
+    const emN = k in n, emV = k in v; const usaV = emV && (!emN || hora(v, k) > hora(n, k));
+    r[k] = usaV ? v[k] : n[k]; tc[k] = usaV ? hora(v, k) : hora(n, k); }
+  r.t = Math.max(n.t || 0, v.t || 0); r.tc = tc; return r; }
 /* quem está usando: cada conta lê e grava só a sua cópia; sair volta para o uso sem conta, que fica vazio depois de ser juntado a uma conta */
-async function trocaConta(u, N) { clearTimeout(syncT); CAP.conta = u; CAP.nuvemPronta = false; const lang = S.lang;
+async function trocaConta(u, N) { clearTimeout(syncT); CAP.conta = u; CAP.contaVista = true; CAP.nuvemPronta = false; const lang = S.lang;
   if (u && !u.anon) {
     const chave = KEY + ":" + u.uid; let local = null, semConta = null;
     try { local = JSON.parse(localStorage.getItem(chave)); } catch (e) {}

@@ -2,6 +2,14 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.12 · 23/12/2026
+
+### Corrigido
+- **Notas entre aparelhos:** a junção de dois aparelhos na mesma conta passou a ser feita campo a campo em cada matéria (situação, nota da final, tentativas, janela, "responder depois"). Antes, se um aparelho tinha a nota da final e o outro mexia depois em qualquer coisa da mesma matéria, ficava só a versão do segundo e a nota sumia. Cada campo agora guarda a própria hora; o dado antigo, sem essa hora, usa a hora da matéria, então nada do que já existe se perde. Nota de prova do calendário editada num aparelho também não volta mais ao valor antigo do outro.
+
+### Novo
+- **Aviso de aparelho fora da conta:** no Boletim e no Você, quando o aparelho não está na conta, aparece "Este aparelho está fora da sua conta", com o botão Entrar com Google. Na conta, o Boletim diz que as notas aparecem nos outros aparelhos.
+
 ## 2027.11 · 23/12/2026
 
 ### Mudou
