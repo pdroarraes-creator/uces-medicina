@@ -531,8 +531,8 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 .ia2 .seg > * { align-self: flex-start }
 .ia2 .bloco { align-self: flex-start; width: min(100%, 420px) }
 .chip3 { display: inline-flex; align-items: center; min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--ln); background: var(--s1); color: var(--tx); font: 600 13px var(--fb); text-decoration: none; cursor: pointer }
-.ia2 .comp { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 5; display: flex; gap: 8px; align-items: flex-end; padding: 8px 0; background: var(--bg) }
-.ia2 .comp textarea { flex: 1; min-height: 48px; max-height: 140px; border-radius: 24px; padding: 12px 16px; resize: none }
+.ia2 .escreve { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 5; display: flex; gap: 8px; align-items: flex-end; padding: 8px 0; background: var(--bg) }
+.ia2 .escreve textarea { flex: 1; width: auto; min-height: 48px; max-height: 140px; border-radius: 24px; padding: 12px 16px; resize: none }
 .ia2 .env { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 0; background: var(--tx); color: var(--bg); display: grid; place-items: center; cursor: pointer }
 .ia2 .env:disabled { opacity: .5; cursor: default }
 .ia2 textarea { width: 100%; min-height: 110px; border-radius: 14px; border: 1px solid var(--ln); background: var(--s1); color: var(--tx); font: 16px/1.45 var(--fb); padding: 12px 14px; resize: vertical }
@@ -1682,7 +1682,7 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
     box.replaceChildren(el("h1", { class: "sf", style: "font-size:36px" }, "Atlas AI"),
       el("p", { class: "mu", style: "margin:-10px 0 0" }, T("Pergunta sobre os seus temas, pendências e provas", "Preguntá sobre tus temas, pendientes y exámenes")),
       conv,
-      el("div", { class: "comp" }, ta, env),
+      el("div", { class: "escreve" }, ta, env),
       el("p", { class: "mu", style: "margin:-6px 0 0" }, T("A pergunta e o texto dos temas vão para o Google (Gemini). Não escreva dados pessoais. Seus números, notas e agenda não saem do Atlas.", "La pregunta y el texto de los temas van a Google (Gemini). No escribas datos personales. Tus números, notas y agenda no salen del Atlas."), " ",
         el("button", { class: "linkb", onclick: copiar }, T("Copiar para o Claude", "Copiar para Claude")), " ", st));
     const ult = conv.lastElementChild; if (iaConv.length && ult && ult.scrollIntoView) try { ult.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} };
