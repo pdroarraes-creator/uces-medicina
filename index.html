@@ -503,6 +503,11 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 .sec2 > summary::after { content: "›"; color: var(--mu); font-size: 20px; transition: transform .2s } .sec2[open] > summary::after { transform: rotate(90deg) }
 .sec2[open] > summary { border-bottom-color: transparent } .sec2 > :not(summary) { margin-top: 12px }
 .sec2 + .sec2, .sec2 { margin-top: 0 }
+.ferias { display: flex; gap: 14px; align-items: center; padding: 18px 16px; border-radius: 18px; background: var(--mar-s); color: var(--mar-t) }
+.ferias-e { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--s1); display: grid; place-items: center; font-size: 30px; line-height: 1; transform-origin: 50% 80% }
+.ferias-t { font-size: 20px; line-height: 1.25; color: var(--mar-t) } .ferias-s { font-size: 15px; line-height: 1.45; color: var(--tx2) }
+@media (prefers-reduced-motion: no-preference) { .ferias-e { animation: acena .9s ease-in-out 2 both } }
+@keyframes acena { 0%, 100% { transform: none } 30% { transform: rotate(-9deg) translateY(-2px) } 65% { transform: rotate(7deg) } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
 
 /* computador: setas nos carrosséis (no celular, o dedo rola) */
@@ -596,10 +601,11 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 /* PUBLICO: o build da versão para colegas troca para true. Some: joinha, comentários, quem está online, ditado e tudo o que é pessoal. */
 const PUBLICO = true;
 /* versão do Atlas: muda a cada publicação que a Raquel vai notar (ver CHANGELOG.md) */
-const VERSAO = "2027.10", VERSAO_DATA = "2026-12-23";
+const VERSAO = "2027.11", VERSAO_DATA = "2026-12-23";
 /* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
 const ACEITE_V = 2;
 const NOVIDADES = [
+  ["Férias com cara de férias: o recado do Início ganhou destaque e um emoji. O título do mês no calendário também foi corrigido.", "Vacaciones con cara de vacaciones: el mensaje del Inicio ganó destaque y un emoji. También se corrigió el título del mes en el calendario."],
   ["Nova resposta \u201cVou cursar de novo\u201d, para quem não passou nos parciais ou abandonou. O Boletim mostra quantas das 3 finais já foram usadas. Nas férias, sem meta de cartões nem dias seguidos no topo.", "Nueva respuesta \u201cVoy a recursar\u201d, si no aprobaste los parciales o abandonaste. El Boletín muestra cuántos de los 3 finales ya se usaron. En vacaciones, sin meta de tarjetas ni días seguidos arriba."],
   ["Início: matéria aprovada ou com todos os temas vistos sai do destaque e de \u201cContinuar de onde parou\u201d. Nas férias, um recado e opções leves: questão do dia e 5 minutos de cartões.", "Inicio: una materia aprobada o con todos los temas vistos sale del destacado y de \u201cSeguir donde dejaste\u201d. En vacaciones, un mensaje y opciones livianas: pregunta del día y 5 minutos de tarjetas."],
   ["Boletim: toque no campo da nota e escreva. Fica salvo ali mesmo, sem formulário. Nota de final pergunta se você passou.", "Boletín: tocá el campo de la nota y escribí. Se guarda ahí mismo, sin formulario. La nota de un final pregunta si aprobaste."],
@@ -1688,7 +1694,7 @@ function calMes() { const box = el("div", { style: "display:flex;flex-direction:
     const E = eventosEntre(dias[0], dias[dias.length - 1]), ir = n => { agMes = iso(new Date(y, mo - 1 + n, 1)).slice(0, 7); pinta(); };
     const nomes = [1, 2, 3, 4, 5, 6, 0].map(i => new Date(2026, 1, i + 1).toLocaleDateString(loc(), { weekday: "short" }).replace(".", ""));
     const l = E[sel] || [], leg = (cor, txt) => el("span", { class: "mu", style: "display:inline-flex;align-items:center;gap:6px" }, el("span", { class: "dot", style: "background:" + cor }), txt);
-    box.replaceChildren(el("div", { style: "display:flex;align-items:center;justify-content:space-between;gap:8px" }, el("h1", { class: "sf", style: "font-size:34px;text-transform:capitalize", "aria-live": "polite" }, pri.toLocaleDateString(loc(), { month: "long", year: "numeric" })),
+    box.replaceChildren(el("div", { style: "display:flex;align-items:center;justify-content:space-between;gap:8px" }, el("h1", { class: "sf", style: "font-size:34px", "aria-live": "polite" }, (m => m.charAt(0).toUpperCase() + m.slice(1))(pri.toLocaleDateString(loc(), { month: "long", year: "numeric" }))),
         el("div", { style: "display:flex;gap:6px" }, el("button", { class: "circ", type: "button", "aria-label": T("Mês anterior", "Mes anterior"), onclick: () => ir(-1), html: IC.volta }), el("button", { class: "circ", type: "button", "aria-label": T("Próximo mês", "Mes siguiente"), onclick: () => ir(1), html: IC.vai.replace(/14/g, "20") }))),
       el("div", { style: "display:flex;gap:14px;flex-wrap:wrap" }, leg(COR.a, T("Aula", "Clase")), leg(COR.p, T("Prova", "Examen")), leg(COR.pp, T("Prova que já passou", "Examen que ya pasó")), leg(COR.o, T("Outro", "Otro"))),
       el("div", { class: "mes2" }, nomes.map(n => el("span", { class: "dn", "aria-hidden": "true" }, n)),
@@ -1763,9 +1769,13 @@ function feriasBloco(nf) { const q = REV ? questaoDoDia(REV) : null;
   const rever = CATALOGO.filter(c => M[c.id] && !oculta(c) && ((S.grade || {})[c.id] || {}).status === "repetir" && !recursa(c) && provasDe(c).some(x => new Date(x[1]) > Date.now())).slice(0, 2);
   const novas = CATALOGO.filter(c => anoDe(c) === anoAtual() + 1 && !oculta(c) && M[c.id]).slice(0, 2);
   const op = (icone, titulo, sub, acao) => el("button", { type: "button", onclick: acao }, ico(icone), el("b", { style: "font-size:15px" }, titulo), el("span", { class: "mu", style: "font-size:12px" }, sub));
-  return [el("div", { class: "px", style: "display:flex;flex-direction:column;gap:2px;margin-bottom:-8px" },
-      el("p", { style: "margin:0;font-weight:700;font-size:17px" }, T("Você está de férias, aproveite!", "¡Estás de vacaciones, disfrutá!")),
-      el("p", { class: "mu", style: "margin:0;font-size:14px" }, T("Se quiser, use um pouquinho do dia para aquecer o cérebro.", "Si querés, usá un ratito del día para calentar el cerebro."))),
+  /* destaque das férias (pedido do Pedro): faixa com emoji; o emoji acena duas vezes, só sem movimento reduzido e depois da abertura */
+  const atraso = document.getElementById("abre") ? "4.3s" : ".25s";
+  return [el("div", { class: "px" }, el("div", { class: "ferias" },
+      el("span", { class: "ferias-e", "aria-hidden": "true", style: "animation-delay:" + atraso }, "\u{1F3D6}\uFE0F"),
+      el("span", { style: "display:flex;flex-direction:column;gap:4px;min-width:0" },
+        el("b", { class: "ferias-t" }, T("Você está de férias, aproveite!", "¡Estás de vacaciones, disfrutá!")),
+        el("span", { class: "ferias-s" }, T("Se quiser, use um pouquinho do dia para aquecer o cérebro.", "Si querés, usá un ratito del día para calentar el cerebro."))))),
     el("div", { class: "tiles2 px" },
       op("alvo", T("Questão do dia", "Pregunta del día"), q ? T("Prova real · ", "Examen real · ") + q.prova : T("Prova real do Inep, com a fonte", "Examen real del Inep, con la fuente"),
         () => { revPin = true; revFiltro = "tudo"; revTema = ""; revMostrar = 10; location.hash = "#revalida"; }),

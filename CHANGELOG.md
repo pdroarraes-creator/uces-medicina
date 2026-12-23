@@ -2,6 +2,14 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.11 · 23/12/2026
+
+### Mudou
+- **Recado de férias em destaque:** "Você está de férias, aproveite!" agora fica numa faixa azul clara, com letra maior e um emoji de praia (pedido do Pedro). O emoji acena duas vezes ao abrir, depois da abertura; com movimento reduzido ligado no aparelho, fica parado. As palavras e as opções são as mesmas.
+
+### Corrigido
+- **Título do mês no calendário:** saía "Dezembro De 2026"; agora só a primeira letra é maiúscula ("Dezembro de 2026", "Diciembre de 2026").
+
 ## 2027.10 · 23/12/2026
 
 ### Novo
