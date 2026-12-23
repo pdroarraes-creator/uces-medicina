@@ -1,5 +1,6 @@
-# Worker do Atlas AI (rascunho). Nome novo, separado dos Workers da viagem e do Caju.
-name = "atlas-ai"
+# Worker do Atlas AI. Publicado pelo Cloudflare a partir desta pasta (Diretório raiz = servidor).
+# O nome tem que ser igual ao do Worker no painel.
+name = "uces-medicina"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
@@ -9,9 +10,8 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 LIMITE_DIA = "100"
 
 # KV só para os contadores dos limites (nenhuma pergunta ou resposta fica guardada).
-# Criar um KV novo (por exemplo "atlas-ai") e colocar o id dele aqui:
-# [[kv_namespaces]]
-# binding = "ATLAS"
-# id = "COLOQUE_O_ID_DO_KV_AQUI"
+[[kv_namespaces]]
+binding = "ATLAS"
+id = "9e2c6864885444bebfbfe938e9cb3af2"
 
 # Segredo (nunca neste arquivo): GEMINI_API_KEY, no painel do Worker.

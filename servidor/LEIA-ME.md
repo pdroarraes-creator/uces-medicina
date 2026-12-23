@@ -19,7 +19,7 @@ O Atlas é um site público, então a chave do Gemini não pode ficar nele. Este
 
 ## Para ligar
 
-1. Criar o Worker `atlas-ai` (Workers e Pages > Criar > Worker), colar o `worker.js` no editor e implantar.
-2. Em Configurações > Variáveis e segredos: segredo `GEMINI_API_KEY`. Em Vinculações: KV com o nome `ATLAS`.
+1. No Cloudflare, o Worker `uces-medicina` está ligado a este repositório. Em Configurações > Build, o Diretório raiz é `servidor`: cada mudança nesta pasta na `main` publica o Worker sozinha. O KV `ATLAS` já vem do `wrangler.toml`.
+2. Em Configurações > Variáveis e segredos: segredo `GEMINI_API_KEY` (só no painel, nunca no repositório).
 3. Abrir `/health` no endereço do Worker: deve mostrar `chave: true` e `kv: true` (nunca mostra a chave).
 4. Preencher `IA_URL` no `index.html` com o endereço do Worker e publicar o Atlas.

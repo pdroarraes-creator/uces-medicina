@@ -561,15 +561,22 @@ const TIPO = { p: ["Parcial", "Parcial"], f: ["Final", "Final"], fc: ["Final (da
 
 /* ===== estado: salvo neste aparelho e, quando a conta permite, também na conta ===== */
 const KEY = "atlas-medicina-v1";
-let S = { lang: "es", nick: "", cards: {}, rev: {}, quiz: {}, draft: {}, fb: {}, plano: null, today: { date: "", n: 0 }, ts: 0 };
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.cards) S = Object.assign(S, s); } catch (e) {}
+/* cada conta tem a sua cópia neste aparelho (KEY:uid); KEY sozinho é o uso sem conta. CONTA_ATIVA lembra quem entrou por último. */
+const CONTA_ATIVA = "atlas-conta-ativa";
+const estadoVazio = () => ({ lang: "es", nick: "", cards: {}, rev: {}, quiz: {}, draft: {}, fb: {}, plano: null, today: { date: "", n: 0 }, ts: 0 });
+let KEY_ATIVA = KEY;
+try { const u = localStorage.getItem(CONTA_ATIVA); if (u && /^[A-Za-z0-9_-]{6,128}$/.test(u)) KEY_ATIVA = KEY + ":" + u; } catch (e) {}
+let S = estadoVazio();
+try { const s = JSON.parse(localStorage.getItem(KEY_ATIVA)); if (s && s.cards) S = Object.assign(S, s); } catch (e) {}
 const CAP = { db: null, user: null, room: null, dic: null, id: null };
 let syncT = null, syncBusy = false;
-function save() { S.ts = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+function save() { S.ts = Date.now(); try { localStorage.setItem(KEY_ATIVA, JSON.stringify(S)); } catch (e) {}
   /* só sincroniza depois de ler o que já está salvo: um aparelho vazio não pode apagar o progresso da nuvem */
   if (CAP.db && CAP.id && CAP.pronto) { clearTimeout(syncT); syncT = setTimeout(async function sync() { if (syncBusy) { syncT = setTimeout(sync, 1500); return; } syncBusy = true;
     try { await CAP.db.doc("data/users/" + CAP.id + "/estado").set({ json: JSON.stringify(S), ts: S.ts }); } catch (e) {} syncBusy = false; }, 2500); }
-  if (PUBLICO && CAP.nuvem && CAP.conta && !CAP.conta.anon && CAP.nuvemPronta) { clearTimeout(syncT); syncT = setTimeout(() => { CAP.nuvem.gravar(JSON.stringify(S), S.ts).catch(() => { CAP.nuvemErro = true; }); if (S.perfil && S.perfil.nuvem) CAP.nuvem.perfil(resumoPerfil()).catch(() => {}); }, 2500); } }
+  if (PUBLICO && CAP.nuvem && CAP.conta && !CAP.conta.anon && CAP.nuvemPronta) { const dono = CAP.conta.uid; clearTimeout(syncT); syncT = setTimeout(() => {
+    /* só grava se quem está usando ainda é a mesma conta: uma troca de conta no meio não leva os dados de uma para a outra */
+    if (!CAP.conta || CAP.conta.uid !== dono || !CAP.nuvemPronta || KEY_ATIVA !== KEY + ":" + dono) return; CAP.nuvem.gravar(JSON.stringify(S), S.ts).catch(() => { CAP.nuvemErro = true; }); if (S.perfil && S.perfil.nuvem) CAP.nuvem.perfil(resumoPerfil()).catch(() => {}); }, 2500); } }
 
 const T = (pt, es) => S.lang === "es" ? es : pt;
 const BUILD = {}, M = {};
@@ -1581,7 +1588,7 @@ function desafios() { const H = S.hist || {}, h = hoje(), seg = new Date(h + "T1
 /* Atlas AI. IA_URL vazio: a tela diz que ainda não está ligado e só copia a pergunta para o Claude.
    Com IA_URL: procura os temas do próprio Atlas que tratam da pergunta, manda só esse texto ao servidor (api/atlas-ai.js),
    que pergunta ao Gemini, e mostra a resposta com os temas de origem. Nada pessoal vai junto (nem nome, nem provas, nem progresso). */
-const IA_URL = "";
+const IA_URL = "https://uces-medicina.pdroarraes.workers.dev";
 let iaTxt = "", iaRes = null, iaCarregando = false;
 const STOPIA = new Set("que qual quais como para por porque com sem uma uns umas dos das nos nas pelo pela isso esse essa este esta sobre entre mais menos muito muita quando onde quem cual cuales cómo como para por porque con sin una unos unas los las del al eso ese esa este esta sobre entre más menos mucho mucha cuando donde quien explica explicar explique diferenca diferencia".split(" "));
 const tokIA = s => norm(s).split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !STOPIA.has(w));
@@ -2166,15 +2173,54 @@ function vPriv() {
 
 /* ===== nuvem da versão pública (Firebase, em nuvem.js) ===== */
 function temProgresso(x) { return !!x && (Object.values(x.cards || {}).some(c => c && (c.flag || c.streak)) || Object.values(x.rev || {}).some(Boolean) || Object.keys(x.quiz || {}).length > 0); }
+/* junta dois estados da mesma pessoa sem perder nada: une listas, fica com o maior avanço e, no empate, com o mais novo */
+function juntaEstados(a, b) { a = a || {}; b = b || {}; const nv = (a.ts || 0) >= (b.ts || 0) ? a : b, vl = nv === a ? b : a, r = Object.assign({}, vl, nv);
+  const une = (x, y, f) => { const o = Object.assign({}, x || {}); for (const k in (y || {})) o[k] = k in o ? f(o[k], y[k], k) : y[k]; return o; };
+  const doNovo = k => (x, y) => (nv[k] && k in nv ? x : y);
+  r.cards = Object.assign({}, vl.cards || {}, nv.cards || {});
+  r.quiz = Object.assign({}, vl.quiz || {}, nv.quiz || {});
+  r.rev = une(vl.rev, nv.rev, (x, y) => Math.max(+x || 0, +y || 0));
+  r.hist = une(vl.hist, nv.hist, (x, y) => [Math.max((x || [0])[0] || 0, (y || [0])[0] || 0), Math.max((x || [0, 0])[1] || 0, (y || [0, 0])[1] || 0)]);
+  r.vistos = une(vl.vistos, nv.vistos, (x, y) => (x < y ? x : y));
+  r.conhecidos = une(vl.conhecidos, nv.conhecidos, (x, y) => (x < y ? x : y));
+  r.grade = Object.assign({}, vl.grade || {}, nv.grade || {});
+  r.notas = Object.assign({}, vl.notas || {}, nv.notas || {});
+  const porId = (x, y) => { const m = new Map(); (x || []).concat(y || []).forEach(i => { if (i && i.id) m.set(i.id, i); }); return [...m.values()]; };
+  r.agenda = porId(vl.agenda, nv.agenda);
+  r.notasM = {}; new Set(Object.keys(vl.notasM || {}).concat(Object.keys(nv.notasM || {}))).forEach(mid => { r.notasM[mid] = porId((vl.notasM || {})[mid], (nv.notasM || {})[mid]); });
+  r.ultimos = [...new Set((nv.ultimos || []).concat(vl.ultimos || []))].slice(0, 12);
+  r.revalidaN = Math.max(vl.revalidaN || 0, nv.revalidaN || 0);
+  const ta = (a.today || {}), tb = (b.today || {}); r.today = ta.date === tb.date ? { date: ta.date || "", n: Math.max(ta.n || 0, tb.n || 0) } : ((ta.date || "") > (tb.date || "") ? ta : tb);
+  r.plano = null; r.ts = Math.max(a.ts || 0, b.ts || 0); return r; }
+/* quem está usando: cada conta lê e grava só a sua cópia; sair volta para o uso sem conta, que fica vazio depois de ser juntado a uma conta */
+async function trocaConta(u, N) { clearTimeout(syncT); CAP.conta = u; CAP.nuvemPronta = false; const lang = S.lang;
+  if (u && !u.anon) {
+    const chave = KEY + ":" + u.uid; let local = null, semConta = null;
+    try { local = JSON.parse(localStorage.getItem(chave)); } catch (e) {}
+    /* primeira vez desta conta neste aparelho: o que foi feito sem conta entra nela (uma vez só) */
+    if (!local) { try { semConta = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} }
+    let base = juntaEstados(local, semConta && semConta.cards ? semConta : null);
+    let nuvem = null;
+    try { const d = await N.ler(); if (d && typeof d.json === "string") { const r = JSON.parse(d.json); if (r && r.cards) nuvem = Object.assign({ ts: d.ts || 0 }, r); } CAP.nuvemErro = false; }
+    catch (e) { CAP.nuvemErro = true; }
+    if (!CAP.conta || CAP.conta.uid !== u.uid) return; /* trocou de conta enquanto lia: a próxima troca cuida */
+    /* cópia de segurança do que havia antes da primeira junção desta conta neste aparelho (fica guardada, não é apagada) */
+    const COPIA = "atlas-medicina-copia:" + u.uid;
+    try { if (!localStorage.getItem(COPIA) && (semConta || nuvem)) localStorage.setItem(COPIA, JSON.stringify({ quando: new Date().toISOString(), aparelho: local || semConta, nuvem })); } catch (e) {}
+    if (nuvem) base = juntaEstados(base, nuvem);
+    S = Object.assign(estadoVazio(), base); S.lang = lang || S.lang; KEY_ATIVA = chave; migrarCartoes();
+    try { localStorage.setItem(CONTA_ATIVA, u.uid); localStorage.setItem(chave, JSON.stringify(S)); if (semConta) localStorage.removeItem(KEY); } catch (e) {}
+    CAP.nuvemPronta = !CAP.nuvemErro; if (CAP.nuvemPronta) save();
+  } else if (KEY_ATIVA !== KEY) {
+    /* saiu da conta: a cópia dela fica guardada com a chave da conta; quem usar depois começa do uso sem conta */
+    KEY_ATIVA = KEY; try { localStorage.removeItem(CONTA_ATIVA); } catch (e) {}
+    let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    S = Object.assign(estadoVazio(), s && s.cards ? s : {}); S.lang = lang;
+  }
+  presenca(); render(); renderOnline(); }
 function ligarNuvem() {
   const vai = () => { const N = window.NUVEM; if (!N || CAP.nuvem) return; CAP.nuvem = N;
-    N.onUser(async u => { CAP.conta = u; CAP.nuvemPronta = false;
-      if (u && !u.anon) { try { const d = await N.ler();
-          /* a nuvem vence quando este aparelho está vazio, ou quando ela é mais nova */
-          if (d && typeof d.json === "string") { const r = JSON.parse(d.json);
-            if (r && r.cards && (!temProgresso(S) || (temProgresso(r) && (d.ts || 0) > (S.ts || 0)))) { const lang = S.lang; S = Object.assign(S, r); S.lang = lang; S.plano = null; migrarCartoes(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} } }
-          CAP.nuvemPronta = true; CAP.nuvemErro = false; save(); } catch (e) { CAP.nuvemErro = true; } }
-      presenca(); render(); renderOnline(); });
+    N.onUser(u => trocaConta(u, N));
     N.onOnline(o => { CAP.online = o; renderOnline(); });
     if (querEntrar) { querEntrar = false; N.entrar().catch(() => {}); } };
   if (window.NUVEM) vai(); else addEventListener("nuvem", vai, { once: true });
