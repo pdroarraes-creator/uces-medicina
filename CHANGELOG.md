@@ -2,6 +2,12 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.9 · 23/12/2026
+
+### Mudou
+- **Início sem matéria terminada:** o destaque e "Continuar de onde parou" só mostram matéria em andamento, com tema ainda por ver. Saem as aprovadas, arquivadas, ocultas, com a final feita esperando resposta e a repetir sem data nova na Agenda. Elas continuam em Explorar, na busca e em Revisar. Sem nada a continuar, as seções somem.
+- **Início nas férias (dezembro a fevereiro):** no lugar do destaque, um recado ("Você está de férias, aproveite! Se quiser, use um pouquinho do dia para aquecer o cérebro.") e opções para escolher: "Questão do dia" (uma questão real do Inep com a fonte, a mesma o dia todo em qualquer aparelho, aberta no topo do ENAMED e Revalida), "Tenho 5 minutos", "Só os que errei" quando houver cartão marcado, "Rever" a matéria a repetir e as matérias novas do próximo ano, essas duas só quando houver conteúdo no Atlas. O convite para rever não fala de prova nem de data. Sem meta, contagem nem sequência nessa área. Final a repetir só aparece com a nova data na Agenda. Em março volta o Início de aulas.
+
 ## 2027.8 · 23/12/2026
 
 ### Mudou
