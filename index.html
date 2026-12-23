@@ -412,7 +412,7 @@ body { padding-bottom: 0 !important }
 .cvb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
 .cvb .ini { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--fs); color: #f3f1ec }
 .cvb .num { position: absolute; right: 9px; bottom: 4px; font-family: var(--fs); color: #fff; line-height: 1 }
-.shelf2 { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 0 16px; scroll-snap-type: x proximity } .shelf2::-webkit-scrollbar { display: none }
+.shelf2 { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 0 16px; scroll-padding-inline: 16px; scroll-snap-type: x proximity } .shelf2::-webkit-scrollbar { display: none }
 .shelf2 > * { flex: 0 0 auto; scroll-snap-align: start; animation: up .42s cubic-bezier(.2,.8,.2,1) both } .shelf2 > *:nth-child(2) { animation-delay: .05s } .shelf2 > *:nth-child(3) { animation-delay: .1s } .shelf2 > *:nth-child(n+4) { animation-delay: .15s }
 .ch2 { font: 600 14px var(--fb); min-height: 38px; padding: 0 15px; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap; flex: 0 0 auto; background: var(--s2); color: var(--tx); transition: background .2s, color .2s }
 .ch2[aria-pressed="true"] { background: var(--mar); color: var(--on-mar) }
@@ -1763,7 +1763,7 @@ function carrosseis(raiz) { if (!window.matchMedia || !matchMedia("(hover: hover
     const passo = d => sh.scrollBy({ left: d * Math.max(200, sh.clientWidth * .8), behavior: "smooth" });
     const ant = el("button", { type: "button", class: "seta ant", "aria-label": T("Ver anteriores", "Ver anteriores"), onclick: () => passo(-1) }, "\u2039");
     const prx = el("button", { type: "button", class: "seta prx", "aria-label": T("Ver mais", "Ver más"), onclick: () => passo(1) }, "\u203a");
-    const atual = () => { ant.hidden = sh.scrollLeft < 8; prx.hidden = sh.scrollLeft + sh.clientWidth >= sh.scrollWidth - 8; };
+    const atual = () => { ant.hidden = sh.scrollLeft < 24; prx.hidden = sh.scrollLeft + sh.clientWidth >= sh.scrollWidth - 8; };
     sh.addEventListener("scroll", atual, { passive: true }); addEventListener("resize", atual, { passive: true }); w.append(ant, prx); atual(); requestAnimationFrame(atual); setTimeout(atual, 300); }); }
 function render() {
   marcaConhecidos(); const h = location.hash.slice(1), p = h.split("-"); let v, nav = "inicio";
