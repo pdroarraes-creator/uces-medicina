@@ -1,0 +1,151 @@
+/* Atlas AI: Worker do Cloudflare entre o Atlas e o Gemini (rascunho, ainda não publicado).
+ * Mesmo modelo do Worker do site da viagem: site no GitHub Pages, segredo no painel do Cloudflare, origem permitida e KV para limites.
+ *
+ * Sem senha (decisão do Pedro, risco controlado): protegem a origem do Atlas, o limite por aparelho e o teto diário.
+ *
+ * O Pedro coloca no painel do Worker (Configurações > Variáveis e segredos):
+ *   GEMINI_API_KEY  (segredo) chave do Google AI Studio
+ *   ALLOWED_ORIGIN  (texto, opcional) padrão https://pdroarraes-creator.github.io
+ *   GEMINI_MODEL    (texto, opcional) padrão gemini-3.5-flash-lite
+ *   LIMITE_DIA      (texto, opcional) perguntas por dia, padrão 100
+ * e liga um KV com o nome ATLAS (recomendado: guarda só os contadores dos limites; nenhuma pergunta ou resposta fica guardada).
+ *
+ * Rotas: GET /health (só diz o que está configurado), POST /ask (pergunta).
+ * O app manda a pergunta, o texto de até 5 temas do próprio Atlas, a data de hoje e a lista de matérias (só ids e nomes).
+ * O Gemini responde só com o texto dos temas e pode sugerir UMA ação (compromisso, nota de prova, indicadores, abrir matéria).
+ * Quem executa a ação é o app, depois que a Raquel confirma. Indicadores e medalhas são calculados no aparelho e não vêm para cá.
+ */
+const MODELO_PADRAO = "gemini-3.5-flash-lite";
+const MAX_PERGUNTA = 500, MAX_TEMAS = 5, MAX_TEXTO = 4000;
+const MAX_POR_10MIN = 20, LIMITE_DIA = 100;
+const TIPOS_COMP = ["exame", "parcial", "final", "aula", "visita", "trabalho", "apresentacao", "pratica", "outro"];
+const TIPOS_NOTA = ["p1", "p2", "p3", "p4", "rec", "final", "tp", "outro"];
+const ACOES = ["nenhuma", "compromisso", "nota_prova", "indicadores", "abrir_materia"];
+
+const SISTEMA = [
+  "Você é o Atlas AI, ajudante de estudo de uma estudante de medicina.",
+  "Responda SOMENTE com base nos TEMAS DO ATLAS enviados na mensagem. Não use conhecimento de fora deles.",
+  "Se os temas não trazem a resposta, ou trazem só parte dela, diga isso claramente em \"resposta\", marque \"encontrou\" como false e não complete com informação de fora.",
+  "Nunca invente valores, doses, números ou referências.",
+  "Em \"temas\", liste os ids exatos dos temas de onde tirou a resposta. Se não encontrou, liste os temas mais próximos.",
+  "Responda em no máximo 6 frases curtas, no idioma da pergunta (português ou espanhol), em texto simples, sem markdown.",
+  "AÇÕES: preencha \"acao\" só quando a pergunta pedir claramente uma delas; senão use tipo \"nenhuma\".",
+  "- compromisso: guardar na agenda uma prova, aula, visita técnica ou outro compromisso. Precisa de data (AAAA-MM-DD); hora (HH:MM) é opcional. Use a DATA DE HOJE para entender \"amanhã\" ou \"sexta\".",
+  "- nota_prova: registrar a nota de uma prova (0 a 10) de uma matéria da lista.",
+  "- indicadores: quando ela perguntar quanto estudou, sequência de dias, acerto ou medalhas. Você NÃO sabe esses números: não escreva números, diga só que vai mostrar.",
+  "- abrir_materia: quando ela pedir para abrir ou estudar uma matéria da lista.",
+  "Na ação, use só ids de matéria da LISTA DE MATÉRIAS. Nunca invente data, hora, nota ou matéria: se faltar algo, use tipo \"nenhuma\" e pergunte em \"resposta\".",
+  "Quando houver ação, \"resposta\" diz em uma frase o que será feito e lembra que ela precisa confirmar.",
+].join("\n");
+
+const ESQUEMA = {
+  type: "object",
+  properties: {
+    encontrou: { type: "boolean", description: "true só se a resposta está nos temas enviados" },
+    resposta: { type: "string", description: "resposta curta, só com base nos temas" },
+    temas: { type: "array", items: { type: "string" }, description: "ids dos temas usados" },
+    acao: {
+      type: "object",
+      properties: {
+        tipo: { type: "string", enum: ACOES },
+        materia: { type: ["string", "null"], description: "id da matéria da lista" },
+        data: { type: ["string", "null"], description: "AAAA-MM-DD" },
+        hora: { type: ["string", "null"], description: "HH:MM" },
+        titulo: { type: ["string", "null"], description: "descrição curta do compromisso" },
+        tipo_compromisso: { type: ["string", "null"], enum: TIPOS_COMP.concat([null]) },
+        tipo_nota: { type: ["string", "null"], enum: TIPOS_NOTA.concat([null]) },
+        valor: { type: ["number", "null"], description: "nota de 0 a 10" },
+      },
+      required: ["tipo", "materia", "data", "hora", "titulo", "tipo_compromisso", "tipo_nota", "valor"],
+    },
+  },
+  required: ["encontrou", "resposta", "temas", "acao"],
+};
+
+const limpa = (x, max) => String(x == null ? "" : x).replace(/\s+/g, " ").trim().slice(0, max);
+
+function textoDaResposta(r) { /* Interactions API: steps[].type "model_output" com content[].text */
+  const out = [];
+  (r && r.steps || []).forEach(s => { if (s && s.type === "model_output") (s.content || []).forEach(c => { if (c && c.type === "text" && c.text) out.push(c.text); }); });
+  if (!out.length && r && typeof r.output_text === "string") out.push(r.output_text);
+  return out.join("");
+}
+
+/* contadores no KV (se não houver KV, os limites ficam só por conta do código de acesso e do Google) */
+async function conta(env, k, ttl) { if (!env.ATLAS) return 0; const n = (Number(await env.ATLAS.get(k)) || 0) + 1; await env.ATLAS.put(k, String(n), { expirationTtl: ttl }); return n; }
+async function le(env, k) { return env.ATLAS ? Number(await env.ATLAS.get(k)) || 0 : 0; }
+
+async function perguntaAoGemini(env, pergunta, temas, hoje, materias) {
+  const blocos = temas.length ? temas.map(t => "### id: " + t.id + "\nMatéria: " + t.materia + "\nTema: " + t.titulo + "\n" + t.texto).join("\n\n") : "(nenhum tema do Atlas trata disso)";
+  const lista = materias.map(m => m.id + " = " + m.nome).join("; ");
+  const corpo = {
+    model: env.GEMINI_MODEL || MODELO_PADRAO,
+    store: false,
+    system_instruction: SISTEMA,
+    input: "DATA DE HOJE: " + hoje + "\nLISTA DE MATÉRIAS: " + lista + "\n\nTEMAS DO ATLAS:\n\n" + blocos + "\n\nPERGUNTA: " + pergunta,
+    response_format: { type: "text", mime_type: "application/json", schema: ESQUEMA },
+    generation_config: { max_output_tokens: 900 },
+  };
+  const chama = () => fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+    method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "Content-Type": "application/json", "Api-Revision": "2026-05-20" }, body: JSON.stringify(corpo) });
+  let r = await chama();
+  for (let i = 0; i < 2 && (r.status === 503 || r.status === 429); i++) { await new Promise(ok => setTimeout(ok, 1500)); r = await chama(); }
+  if (!r.ok) throw Object.assign(new Error("gemini"), { status: r.status });
+  let o; try { o = JSON.parse(textoDaResposta(await r.json())); } catch (e) { throw Object.assign(new Error("formato"), { status: 502 }); }
+  return o;
+}
+
+/* confere a ação sugerida; o app confere de novo e só grava depois da confirmação da Raquel */
+function acaoValida(a, materias) {
+  if (!a || !ACOES.includes(a.tipo) || a.tipo === "nenhuma") return { tipo: "nenhuma" };
+  const ids = new Set(materias.map(m => m.id)), mat = a.materia && ids.has(String(a.materia)) ? String(a.materia) : null;
+  if (a.tipo === "indicadores") return { tipo: "indicadores" };
+  if (a.tipo === "abrir_materia") return mat ? { tipo: "abrir_materia", materia: mat } : { tipo: "nenhuma" };
+  if (a.tipo === "compromisso") {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(a.data || ""))) return { tipo: "nenhuma" };
+    return { tipo: "compromisso", materia: mat, data: a.data, hora: /^\d{2}:\d{2}$/.test(String(a.hora || "")) ? a.hora : null, titulo: limpa(a.titulo, 60), tipo_compromisso: TIPOS_COMP.includes(a.tipo_compromisso) ? a.tipo_compromisso : "outro" };
+  }
+  if (a.tipo === "nota_prova") {
+    const v = Number(a.valor); if (!mat || !isFinite(v) || v < 0 || v > 10) return { tipo: "nenhuma" };
+    return { tipo: "nota_prova", materia: mat, valor: Math.round(v * 10) / 10, tipo_nota: TIPOS_NOTA.includes(a.tipo_nota) ? a.tipo_nota : "outro", data: /^\d{4}-\d{2}-\d{2}$/.test(String(a.data || "")) ? a.data : null };
+  }
+  return { tipo: "nenhuma" };
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url), origem = env.ALLOWED_ORIGIN || "https://pdroarraes-creator.github.io";
+    const cors = { "Access-Control-Allow-Origin": origem, "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" };
+    const json = (b, status = 200) => new Response(JSON.stringify(b), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...cors } });
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    if (request.method === "GET" && url.pathname === "/health")
+      return json({ ok: true, chave: !!env.GEMINI_API_KEY, kv: !!env.ATLAS, modelo: env.GEMINI_MODEL || MODELO_PADRAO, origem });
+    if (request.method !== "POST" || url.pathname !== "/ask") return json({ erro: "rota" }, 404);
+    if ((request.headers.get("Origin") || "") !== origem) return json({ erro: "origem" }, 403);
+    if (!env.GEMINI_API_KEY) return json({ erro: "nao_configurado" }, 503);
+
+    const ip = request.headers.get("CF-Connecting-IP") || "?";
+    let b = {}; try { b = await request.json(); } catch (e) {}
+
+    const pergunta = limpa(b.pergunta, MAX_PERGUNTA);
+    const temas = (Array.isArray(b.temas) ? b.temas : []).slice(0, MAX_TEMAS).map(t => ({ id: limpa(t && t.id, 80), titulo: limpa(t && t.titulo, 120), materia: limpa(t && t.materia, 60), texto: limpa(t && t.texto, MAX_TEXTO) })).filter(t => t.id && t.texto);
+    const hoje = /^\d{4}-\d{2}-\d{2}$/.test(String(b.hoje || "")) ? b.hoje : new Date().toISOString().slice(0, 10);
+    const materias = (Array.isArray(b.materias) ? b.materias : []).slice(0, 80).map(m => ({ id: limpa(m && m.id, 40), nome: limpa(m && m.nome, 60) })).filter(m => /^[a-z0-9_-]+$/.test(m.id));
+    if (pergunta.length < 3) return json({ erro: "pergunta" }, 400);
+
+    /* nada de resposta guardada: cada pessoa recebe só a resposta da própria pergunta */
+    const dez = Math.floor(Date.now() / 6e5), dia = new Date().toISOString().slice(0, 10);
+    if (await le(env, "ip:" + ip + ":" + dez) >= MAX_POR_10MIN) return json({ erro: "limite" }, 429);
+    if (await le(env, "dia:" + dia) >= (Number(env.LIMITE_DIA) || LIMITE_DIA)) return json({ erro: "limite_dia" }, 429);
+    await conta(env, "ip:" + ip + ":" + dez, 700); await conta(env, "dia:" + dia, 9e4);
+
+    try {
+      const o = await perguntaAoGemini(env, pergunta, temas, hoje, materias), ids = new Set(temas.map(t => t.id));
+      const usados = (Array.isArray(o.temas) ? o.temas : []).map(String).filter(x => ids.has(x));
+      const res = { encontrou: o.encontrou === true && usados.length > 0, resposta: limpa(o.resposta, 1500), temas: usados.length ? usados : temas.map(t => t.id), acao: acaoValida(o.acao, materias) };
+      return json(res);
+    } catch (e) {
+      return json({ erro: e.status === 429 ? "limite_google" : "gemini" }, e.status === 429 ? 429 : 502);
+    }
+  },
+};
