@@ -2,6 +2,12 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.2 · 23/12/2026
+
+### Novo
+- **Termos de privacidade, versão 2 do aceite:** explicam o Atlas AI (a pergunta vai ao Google Gemini sem nome, e-mail, notas nem agenda; no plano gratuito o Google pode usar o conteúdo) e o uso das contagens sem nome e dos comentários para melhorar o app. Não treinamos IA com os dados. Quem aceitou a versão anterior vê o que mudou e aceita de novo (PR #20).
+- **Botão Comentário** no rodapé: grava só o texto, a versão, a tela e o idioma, sem nome, e-mail nem conta. Só aparece o campo para quem aceitou a conexão online; depende da regra de `comentarios` no Firestore (PR #20).
+
 ## 2027.1 · 23/12/2026
 
 Atualização para o ano letivo de 2027. As próximas mudanças vêm dos comentários da Raquel no uso.
@@ -23,6 +29,5 @@ Atualização para o ano letivo de 2027. As próximas mudanças vêm dos coment�
 - Caixa de escrever do Atlas AI herdava um estilo de outra parte do app (PR #18).
 
 ### Pendente, fora desta versão
-- Termos de privacidade com o Atlas AI e com o uso para melhorar o app: rascunho em revisão pelo Pedro.
 - Regras do banco (Firestore): proposta em `docs/firestore-regras-proposta.md`, a conferir no console.
 - Fisiologia (parciais 2, 3 e 4) e Microbiologia em rascunho nos PRs #2 a #5.
