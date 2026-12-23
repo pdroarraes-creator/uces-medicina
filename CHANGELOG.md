@@ -2,6 +2,15 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.6 · 23/12/2026
+
+### Mudou
+- **Boletim:** no Você virou um botão com o resumo (matérias, finais a responder); o boletim completo abre numa página própria, com voltar.
+
+### Corrigido
+- **Topo:** "Medicina · UCES" não quebra mais em duas linhas no celular, então o logo fica alinhado com o nome. Em telas estreitas, letras um pouco menores.
+- **Abertura:** depois de cada atualização ela aparece completa de novo, mesmo que o app já tenha sido aberto naquele dia. Os 4 s agora contam a partir de quando ela aparece na tela, não do carregamento.
+
 ## 2027.5 · logo novo · 23/12/2026
 
 ### Mudou
