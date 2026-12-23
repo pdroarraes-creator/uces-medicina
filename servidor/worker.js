@@ -156,7 +156,7 @@ export default {
       const o = await perguntaAoGemini(env, pergunta, temas, hoje, materias, idioma, indice), ids = new Set(temas.map(t => t.id)), idsIdx = new Set(indice.map(t => t.id));
       const citados = (Array.isArray(o.temas) ? o.temas : []).map(String), usados = citados.filter(x => ids.has(x)), doIndice = citados.filter(x => !ids.has(x) && idsIdx.has(x)).slice(0, 3);
       /* "encontrou" só vale para texto que foi enviado; tema só do índice é sugestão para abrir */
-      const res = { encontrou: o.encontrou === true && usados.length > 0, resposta: limpa(o.resposta, 1500), temas: usados.length || doIndice.length ? usados.concat(doIndice) : temas.slice(0, 5).map(t => t.id), acao: acaoValida(o.acao, materias) };
+      const res = { encontrou: o.encontrou === true && usados.length > 0, resposta: limpa(o.resposta, 1500), temas: usados.concat(doIndice), /* sem tema citado, não mostra nenhum: antes caía nos 5 primeiros enviados, mesmo sem relação */ acao: acaoValida(o.acao, materias) };
       return json(res);
     } catch (e) {
       return json({ erro: e.status === 429 ? "limite_google" : "gemini" }, e.status === 429 ? 429 : 502);
