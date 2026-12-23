@@ -2,6 +2,16 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.6 · conteúdo de Fisiologia · 23/12/2026
+
+### Novo
+- **Fisiologia, parcial 4 completo:** 5 temas novos: sistema sensorial, sentidos especiais, sistema motor, escala de Glasgow e casos clínicos de endócrino. 46 cartões novos, sempre no fim da lista de cada tema, para não mexer no progresso dos antigos.
+- **Neuro II:** receptores com dupla inervação e fármacos, líquor na meningite, medidas para baixar a pressão intracraniana.
+- **Endócrino e Reprodutivo:** complementos do apunte de Endocrinologia 1 em tireoide, pâncreas, GH, suprarrenal, hipófise posterior, masculino e ciclo.
+
+### Mudou
+- Valores que mudam entre fontes (ureia na osmolaridade, PIC, Glasgow, receptor da bexiga) aparecem em "Para confirmar com o professor".
+
 ## 2027.6 · 23/12/2026
 
 ### Mudou

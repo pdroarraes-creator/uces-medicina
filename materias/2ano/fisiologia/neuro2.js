@@ -1,6 +1,7 @@
 /* Fisiologia (2º ano), unidade Neuro II: receptores autônomos, LCR e pressão intracraniana (parcial 4). Criado em 16/12/2026 pelo Claude do Pedro.
  Fonte: Guía ampliada de Neurofisiología (seções 5 a 11, a mesma da unidade Neuro) e o resumo da sessão de 14/12 (cartões errados e pontos a confirmar).
- Completa os pendentes da unidade Neuro. Glasgow é conhecimento geral (não está no guia). Cartões: só acrescentar no fim. */
+ Completa os pendentes da unidade Neuro. Glasgow é conhecimento geral (não está no guia). Cartões: só acrescentar no fim.
+ 23/12/2026: entrou o que faltava do parcial 4 (dupla inervação, fármacos, meningite, medidas da PIC e o tema Glasgow). */
 window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  const { tx, g, caixa, seta, svg, v, tabela } = H;
  const AVISO = H.AVISO || T("Modelo simplificado. Confira com o livro ou com o professor.", "Modelo simplificado. Confirma con el libro o con el profesor.");
@@ -130,6 +131,45 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  }
  };
 
+ Object.assign(figuras, {
+    nRecFarm() {
+      return tabela(T("Fármacos que ativam ou bloqueiam cada receptor", "Fármacos que activan o bloquean cada receptor"), [T("Agonistas", "Agonistas"), T("Antagonistas", "Antagonistas")], [
+        ["α1", v.tx(T("noradrenalina, fenilefrina", "noradrenalina, fenilefrina")), v.tx(T("fenoxibenzamina, prazosina", "fenoxibenzamina, prazosina"))],
+        ["α2", v.tx(T("clonidina", "clonidina")), v.tx(T("ioimbina", "yohimbina"))],
+        ["β1", v.tx(T("noradrenalina, adrenalina, dobutamina", "noradrenalina, adrenalina, dobutamina")), v.tx(T("propranolol, metoprolol", "propranolol, metoprolol"))],
+        ["β2", v.tx(T("adrenalina, albuterol", "adrenalina, albuterol")), v.tx(T("propranolol, butoxamina", "propranolol, butoxamina"))],
+        [T("Nicotínico", "Nicotínico"), v.tx(T("ACh, nicotina", "ACh, nicotina")), v.tx(T("curare; hexametônio (gânglio)", "curare; hexametonio (ganglio)"))],
+        [T("Muscarínico", "Muscarínico"), v.tx(T("ACh, muscarina", "ACh, muscarina")), v.tx(T("atropina", "atropina"))]
+      ], T("Serve para raciocinar efeitos: a atropina tira o freio vagal (taquicardia, boca seca, midríase).", "Sirve para razonar efectos: la atropina saca el freno vagal (taquicardia, boca seca, midriasis)."), null, T("Sua guia nova, do Costanzo cap. 2 (tabela 2-2). ", "Tu guía nueva, del Costanzo cap. 2 (tabla 2-2). ") + AVISO);
+    },
+    nLCRmen() {
+      return tabela(T("Líquor na meningite", "LCR en la meningitis"), [T("Normal", "Normal"), T("Bacteriana", "Bacteriana"), T("Viral", "Viral")], [
+        [T("Aspecto", "Aspecto"), v.tx(T("claro", "claro")), v.up(T("turvo", "turbio")), v.tx(T("claro", "claro"))],
+        [T("Células", "Células"), v.tx(T("quase nenhuma", "casi ninguna")), v.up(T("neutrófilos", "neutrófilos")), v.up(T("linfócitos", "linfocitos"))],
+        [T("Glicose", "Glucosa"), v.tx(T("60% da do sangue", "60% de la sangre")), v.dn(T("baixa", "baja")), v.eq(T("normal", "normal"))],
+        [T("Proteínas", "Proteínas"), v.tx(T("baixas", "bajas")), v.up(T("altas", "altas")), v.up(T("pouco altas", "poco altas"))]
+      ], T("A bactéria consome glicose e chama neutrófilos; o vírus deixa a glicose normal. A tuberculosa tem linfócitos com glicose baixa.", "La bacteria consume glucosa y llama neutrófilos; el virus deja la glucosa normal. La tuberculosa tiene linfocitos con glucosa baja."), null, T("Bacteriana: caso da sua aula; resto: conhecimento geral. ", "Bacteriana: caso de tu clase; el resto: conocimiento general. ") + AVISO);
+    },
+    nPicMed() {
+      return tabela(T("Como baixar a PIC: cada medida tira um volume", "Cómo bajar la PIC: cada medida saca un volumen"), [T("Volume que cai", "Volumen que baja"), T("Como", "Cómo")], [
+        [T("Drenar líquor", "Drenar LCR"), v.dn(T("líquor", "LCR")), v.tx(T("cateter no ventrículo", "catéter en el ventrículo"))],
+        [T("Hiperventilar", "Hiperventilar"), v.dn(T("sangue", "sangre")), v.tx(T("CO₂ baixo contrai os vasos; só por pouco tempo", "CO₂ bajo contrae los vasos; solo por poco tiempo"))],
+        [T("Salina hipertônica ou manitol", "Salina hipertónica o manitol"), v.dn(T("água do encéfalo", "agua del encéfalo")), v.tx(T("puxa água por osmose", "saca agua por ósmosis"))],
+        [T("Cabeceira a 30°", "Cabecera a 30°"), v.dn(T("sangue venoso", "sangre venosa")), v.tx(T("cabeça reta: ajuda o retorno venoso", "cabeza recta: ayuda el retorno venoso"))]
+      ], T("É Monro-Kellie ao contrário: para a PIC cair, um dos três volumes tem de cair.", "Es Monro-Kellie al revés: para que la PIC baje, uno de los tres volúmenes tiene que bajar."), null, T("Caso do seu apunte de Endocrinologia 1 e sua guia ampliada de neuro (seção 11). ", "Caso de tu apunte de Endocrinología 1 y tu guía ampliada de neuro (sección 11). ") + AVISO);
+    },
+    nGCS() {
+      return tabela(T("Escala de coma de Glasgow", "Escala de coma de Glasgow"), [T("Ocular", "Ocular"), T("Verbal", "Verbal"), T("Motora", "Motora")], [
+        ["6", v.na("—"), v.na("—"), v.tx(T("obedece", "obedece"))],
+        ["5", v.na("—"), v.tx(T("orientado", "orientado")), v.tx(T("localiza a dor", "localiza el dolor"))],
+        ["4", v.tx(T("espontânea", "espontánea")), v.tx(T("confuso", "confuso")), v.tx(T("retira", "retira"))],
+        ["3", v.tx(T("ao falar", "al hablarle")), v.tx(T("palavras inadequadas", "palabras inapropiadas")), v.dn(T("decorticação", "decorticación"))],
+        ["2", v.tx(T("à dor", "al dolor")), v.tx(T("sons", "sonidos")), v.dn(T("descerebração", "descerebración"))],
+        ["1", v.na(T("não abre", "no abre")), v.na(T("nenhuma", "ninguna")), v.na(T("nenhuma", "ninguna"))]
+      ], T("Some a melhor resposta de cada coluna: 3 a 15. 13 a 15 leve, 9 a 12 moderado, 8 ou menos grave.", "Sumá la mejor respuesta de cada columna: 3 a 15. 13 a 15 leve, 9 a 12 moderado, 8 o menos grave."), null, T("Conhecimento geral (Teasdale e Jennett). ", "Conocimiento general (Teasdale y Jennett). ") + AVISO);
+    },
+ });
+
  const temas = [
  {
  id: "receptores", n: "4.2",
@@ -137,8 +177,9 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  curto: T("Receptores do SNA", "Receptores del SNA"),
  sub: T("Nicotínico, M2, M3, α1, α2, β1, β2, β3; susto x sofá; exceções", "Nicotínico, M2, M3, α1, α2, β1, β2, β3; susto x sillón; excepciones"),
  estudado: "2026-12-14",
- figuras: ["receptores", "orgaos", "pupila"],
- aviso: T("Do Guía ampliada de Neurofisiología, pp. 7–9. β1 na renina (rim) é conhecimento geral, não está no guia.", "De la Guía ampliada de Neurofisiología, pp. 7–9. β1 en la renina (riñón) es conocimiento general, no está en la guía."),
+ figuras: ["receptores", "orgaos", "pupila", "nRecFarm"],
+ aviso: T("Do Guía ampliada de Neurofisiología, pp. 7–9. β1 na renina (rim) é conhecimento geral, não está no guia. Dupla inervação, regras e fármacos: guia de 14/12 à noite, conferida com o Costanzo cap. 2 (tabelas 2-2 a 2-4).", "De la Guía ampliada de Neurofisiología, pp. 7–9. β1 en la renina (riñón) es conocimiento general, no está en la guía. Doble inervación, reglas y fármacos: guía del 14/12 a la noche, cotejada con el Costanzo cap. 2 (tablas 2-2 a 2-4)."),
+ confirmar: [T("Bexiga: no Costanzo (tabela 2-3) o detrusor relaxa por β2; na sua guia ampliada, por β3. Qual a cátedra usa?", "Vejiga: en el Costanzo (tabla 2-3) el detrusor se relaja por β2; en tu guía ampliada, por β3. ¿Cuál usa la cátedra?")],
  chave: T("Pré-ganglionar sempre ACh em nicotínico. Pós: simpático noradrenalina (α e β), parassimpático ACh (M2 coração, M3 músculo liso e glândulas). α1 contrai vasos, β1 acelera o coração, β2 dilata brônquios, M3 faz miose.", "Preganglionar siempre ACh en nicotínico. Pos: simpático noradrenalina (α y β), parasimpático ACh (M2 corazón, M3 músculo liso y glándulas). α1 contrae vasos, β1 acelera el corazón, β2 dilata bronquios, M3 hace miosis."),
  resumo: [
  [T("Regra de ouro", "Regla de oro"), [
@@ -154,6 +195,21 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  [T("Exceções e clínica", "Excepciones y clínica"), [
  T("Suor: simpático, mas com ACh em M3. Medula suprarrenal: gânglio modificado, nicotínico; libera adrenalina e noradrenalina no sangue.", "Sudor: simpático, pero con ACh en M3. Médula suprarrenal: ganglio modificado, nicotínico; libera adrenalina y noradrenalina a la sangre."),
  T("Atropina bloqueia muscarínicos (↑ FC, ↓ secreções). Betabloqueador β1 baixa FC e força. Horner: ptose, miose, anidrose.", "La atropina bloquea muscarínicos (↑ FC, ↓ secreciones). El betabloqueante β1 baja FC y fuerza. Horner: ptosis, miosis, anhidrosis.")
+ ]],
+ [T("Dupla inervação", "Doble inervación"), [
+ T("Quase todos os órgãos recebem as duas divisões, que agem de forma recíproca ou sinérgica. Coração: o simpático sobe e o parassimpático baixa frequência, condução e força. Parede digestiva e da bexiga: o simpático relaxa, o parassimpático contrai.", "Casi todos los órganos reciben las dos divisiones, que actúan de forma recíproca o sinérgica. Corazón: el simpático sube y el parasimpático baja frecuencia, conducción y fuerza. Pared digestiva y de la vejiga: el simpático relaja, el parasimpático contrae."),
+ T("Nodo SA: se a pressão cai, o centro vasomotor sobe o simpático e baixa o parassimpático ao mesmo tempo. Não competem: as duas mudanças sobem a frequência.", "Nodo SA: si baja la presión, el centro vasomotor sube el simpático y baja el parasimpático a la vez. No compiten: los dos cambios suben la frecuencia."),
+ T("Bexiga. Enchimento: manda o simpático (L1 a L3); o detrusor relaxa por β2 (β3 na sua guia ampliada) e o esfíncter interno contrai por α1. Esvaziamento: manda o parassimpático (S2 a S4); o detrusor contrai e o esfíncter interno relaxa, os dois por receptor M. O esfíncter externo é esquelético e voluntário.", "Vejiga. Llenado: manda el simpático (L1 a L3); el detrusor se relaja por β2 (β3 en tu guía ampliada) y el esfínter interno se contrae por α1. Vaciado: manda el parasimpático (S2 a S4); el detrusor se contrae y el esfínter interno se relaja, los dos por receptor M. El esfínter externo es esquelético y voluntario."),
+ T("Só têm simpático: sudoríparas, músculo liso dos vasos, pilomotores, fígado, tecido adiposo e rim. Genitais masculinos: ejaculação simpática, ereção parassimpática.", "Solo tienen simpático: sudoríparas, músculo liso de los vasos, pilomotores, hígado, tejido adiposo y riñón. Genitales masculinos: eyaculación simpática, erección parasimpática.")
+ ]],
+ [T("Três regras do livro", "Tres reglas del libro"), [
+ T("1) No parassimpático, o órgão efetor tem SÓ receptores muscarínicos. 2) No simpático há os quatro adrenérgicos e, nas sudoríparas, muscarínicos. 3) O receptor vai com a função: α1 contrai músculo liso (vasos, esfíncteres, pilomotores, radial da íris); β1 faz o coração e o metabolismo (gliconeogênese, lipólise, renina); β2 relaxa músculo liso (bronquíolos, parede da bexiga e do tubo digestivo).", "1) En el parasimpático, el órgano efector tiene SOLO receptores muscarínicos. 2) En el simpático están los cuatro adrenérgicos y, en las sudoríparas, muscarínicos. 3) El receptor va con la función: α1 contrae músculo liso (vasos, esfínteres, pilomotores, radial del iris); β1 hace el corazón y el metabolismo (gluconeogénesis, lipólisis, renina); β2 relaja músculo liso (bronquiolos, pared de la vejiga y del tubo digestivo)."),
+ T("α2 é inibidor. Como autorreceptor na terminal simpática, a noradrenalina freia sua própria liberação; como heterorreceptor na terminal parassimpática digestiva, freia a liberação de ACh. A medula suprarrenal não tem α2.", "El α2 es inhibidor. Como autorreceptor en la terminal simpática, la noradrenalina frena su propia liberación; como heterorreceptor en la terminal parasimpática digestiva, frena la liberación de ACh. La médula suprarrenal no tiene α2."),
+ T("Noradrenalina x adrenalina: o α1 é pouco sensível e precisa da noradrenalina concentrada que sai da terminal; o β1 é ativado pelas duas; o β2 sobretudo pela adrenalina da medula suprarrenal.", "Noradrenalina x adrenalina: el α1 es poco sensible y necesita la noradrenalina concentrada que sale de la terminal; el β1 lo activan las dos; el β2 sobre todo la adrenalina de la médula suprarrenal.")
+ ]],
+ [T("Nicotínicos e muscarínicos", "Nicotínicos y muscarínicos"), [
+ T("Nicotínicos: placa motora (N1), todos os pós-ganglionares simpáticos e parassimpáticos (N2) e medula suprarrenal. São receptor e canal de Na⁺ e K⁺ ao mesmo tempo: entra Na⁺, sai K⁺ e o potencial fica perto de 0 mV, despolariza. O curare bloqueia os dois; o hexametônio só o do gânglio (bloqueador ganglionar).", "Nicotínicos: placa motora (N1), todas las posganglionares simpáticas y parasimpáticas (N2) y médula suprarrenal. Son receptor y canal de Na⁺ y K⁺ a la vez: entra Na⁺, sale K⁺ y el potencial queda cerca de 0 mV, despolariza. El curare bloquea los dos; el hexametonio solo el del ganglio (bloqueante ganglionar)."),
+ T("Muscarínicos: em todos os órgãos efetores do parassimpático e, do simpático, nas sudoríparas. M1, M3 e M5 agem como o α1 (Gq, IP3, sobe o Ca²⁺); M2 e M4 baixam o AMPc. No nodo SA a Gi do M2 abre canais de K⁺ direto e baixa a frequência.", "Muscarínicos: en todos los órganos efectores del parasimpático y, del simpático, en las sudoríparas. M1, M3 y M5 actúan como el α1 (Gq, IP3, sube el Ca²⁺); M2 y M4 bajan el AMPc. En el nodo SA la Gi del M2 abre canales de K⁺ directo y baja la frecuencia.")
  ]]
  ],
  memo: [
@@ -181,7 +237,8 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  { q: T("Miose é feita por:", "La miosis la hace:"), o: [T("M3, esfíncter da pupila", "M3, esfínter de la pupila"), T("α1, músculo radial", "α1, músculo radial"), T("β2", "β2"), T("Nicotínico", "Nicotínico")], c: 0, d: 1,
  e: T("A certa é a primeira. α1 no radial dá midríase.", "La correcta es la primera. α1 en el radial da midriasis.") },
  { q: T("Que receptor tem a medula suprarrenal?", "¿Qué receptor tiene la médula suprarrenal?"), o: [T("Nicotínico", "Nicotínico"), T("Muscarínico M3", "Muscarínico M3"), "β1", "α2"], c: 0, d: 1,
- e: T("A certa é a primeira: ela é um gânglio simpático modificado.", "La correcta es la primera: es un ganglio simpático modificado.") }
+ e: T("A certa é a primeira: ela é um gânglio simpático modificado.", "La correcta es la primera: es un ganglio simpático modificado.") },
+ { q: T("O hexametônio bloqueia:", "El hexametonio bloquea:"), o: [T("Só o nicotínico do gânglio", "Solo el nicotínico del ganglio"), T("O nicotínico da placa motora", "El nicotínico de la placa motora"), T("Os muscarínicos do órgão", "Los muscarínicos del órgano"), T("Os receptores β", "Los receptores β")], c: 0, e: T("É bloqueador ganglionar; o curare bloqueia a placa motora e também o gânglio.", "Es bloqueante ganglionar; el curare bloquea la placa motora y también el ganglio."), d: 1 }
  ],
  termos: [["nicotínico", "nicotínico"], ["muscarínico", "muscarínico"], ["midríase", "midriasis"], ["miose", "miosis"], ["detrusor", "detrusor"]],
  erro: T("Dizer que β1 faz vasoconstrição (é α1), que β1 usa Gq (é Gs), que a miose é α1 (é M3), ou chamar o receptor da suprarrenal só de \"colinérgico\" (é nicotínico). E trocar somático (movimento voluntário) com autônomo (visceral).", "Decir que β1 hace vasoconstricción (es α1), que β1 usa Gq (es Gs), que la miosis es α1 (es M3), o llamar al receptor de la suprarrenal solo \"colinérgico\" (es nicotínico). Y confundir somático (movimiento voluntario) con autónomo (visceral).")
@@ -192,8 +249,8 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  curto: "LCR",
  sub: T("Produção, circulação, reabsorção; comunicante x não comunicante; onde punçar", "Producción, circulación, reabsorción; comunicante x no comunicante; dónde punzar"),
  estudado: "2026-12-14",
- figuras: ["ventriculos", "puncao"],
- aviso: T("Do Guía ampliada de Neurofisiología, seções 7 e 8. Os volumes (500 ml/dia, 150 ml) são orientativos e variam com a fonte.", "De la Guía ampliada de Neurofisiología, secciones 7 y 8. Los volúmenes (500 ml/día, 150 ml) son orientativos y varían según la fuente."),
+ figuras: ["ventriculos", "puncao", "nLCRmen"],
+ aviso: T("Do Guía ampliada de Neurofisiología, seções 7 e 8. Os volumes (500 ml/dia, 150 ml) são orientativos e variam com a fonte. Composição conferida com o Costanzo (tabela 3-6); pressão de abertura, flutuação do encéfalo e meningite viral são conhecimento geral.", "De la Guía ampliada de Neurofisiología, secciones 7 y 8. Los volúmenes (500 ml/día, 150 ml) son orientativos y varían según la fuente. Composición cotejada con el Costanzo (tabla 3-6); presión de apertura, flotación del encéfalo y meningitis viral son conocimiento general."),
  chave: T("Produz nos plexos coroides, circula laterais → Monro → 3º → Sylvius → 4º → Magendie e Luschka → subaracnóideo, e é reabsorvido nas granulações aracnoides para os seios venosos.", "Se produce en los plexos coroideos, circula laterales → Monro → 3º → Silvio → 4º → Magendie y Luschka → subaracnoideo, y se reabsorbe en las granulaciones aracnoideas hacia los senos venosos."),
  resumo: [
  [T("Funções", "Funciones"), [
@@ -207,6 +264,14 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  [T("Hidrocefalia e punção", "Hidrocefalia y punción"), [
  T("Não comunicante: bloqueio dentro dos ventrículos (estenose do aqueduto). Comunicante: falha a reabsorção.", "No comunicante: bloqueo dentro de los ventrículos (estenosis del acueducto). Comunicante: falla la reabsorción."),
  T("Punção lombar em L3–L4 ou L4–L5 (a medula termina em L1–L2). Perigosa com massa ou HIC: herniação.", "Punción lumbar en L3–L4 o L4–L5 (la médula termina en L1–L2). Peligrosa con masa o HIC: herniación.")
+ ]],
+ [T("Composição e barreira", "Composición y barrera"), [
+ T("Composição comparada ao plasma (Costanzo, tabela 3-6): iguais Na⁺, Cl⁻, HCO₃⁻ e osmolaridade; mais baixos K⁺, Ca²⁺, glicose (uns 60% da do sangue), aminoácidos e pH; quase nada de proteína (cerca de 15 a 45 mg/dL) e colesterol; mais creatinina. Pressão de abertura na punção, deitado: cerca de 5 a 20 cmH₂O.", "Composición comparada con el plasma (Costanzo, tabla 3-6): iguales Na⁺, Cl⁻, HCO₃⁻ y osmolaridad; más bajos K⁺, Ca²⁺, glucosa (un 60% de la sangre), aminoácidos y pH; casi nada de proteína (unos 15 a 45 mg/dL) y colesterol; más creatinina. Presión de apertura en la punción, acostado: unos 5 a 20 cmH₂O."),
+ T("Barreira hematoencefálica: junções estreitas entre as células endoteliais dos capilares cerebrais, com astrócitos ao redor. Passam fácil as substâncias lipossolúveis (O₂, CO₂); a glicose passa por transportador; muitas drogas não passam.", "Barrera hematoencefálica: uniones estrechas entre las células endoteliales de los capilares cerebrales, con astrocitos alrededor. Pasan fácil las sustancias liposolubles (O₂, CO₂); la glucosa pasa por transportador; muchas drogas no pasan."),
+ T("Órgãos circunventriculares: lugares sem barreira, onde o cérebro \"prova\" o sangue. Área postrema (vômito por toxinas), eminência média e neuro-hipófise (hormônios).", "Órganos circunventriculares: lugares sin barrera, donde el cerebro \"prueba\" la sangre. Área postrema (vómito por toxinas), eminencia media y neurohipófisis (hormonas).")
+ ]],
+ [T("Meningite", "Meningitis"), [
+ T("Meningite: bacteriana tem líquor turvo, neutrófilos, glicose baixa e proteína alta; viral tem líquor claro, linfócitos e glicose normal; tuberculosa tem linfócitos, glicose baixa e proteína muito alta. Hidrocefalia de pressão normal do idoso: marcha alterada, incontinência urinária e demência.", "Meningitis: la bacteriana tiene LCR turbio, neutrófilos, glucosa baja y proteína alta; la viral tiene LCR claro, linfocitos y glucosa normal; la tuberculosa tiene linfocitos, glucosa baja y proteína muy alta. Hidrocefalia normotensiva del anciano: marcha alterada, incontinencia urinaria y demencia.")
  ]]
  ],
  memo: [
@@ -227,7 +292,8 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  { q: T("Onde o LCR é reabsorvido?", "¿Dónde se reabsorbe el LCR?"), o: [T("Granulações aracnoides, para os seios venosos", "Granulaciones aracnoideas, hacia los senos venosos"), T("Plexos coroides", "Plexos coroideos"), T("Aqueduto de Sylvius", "Acueducto de Silvio"), T("Forames de Monro", "Agujeros de Monro")], c: 0, d: 1,
  e: T("A certa é a primeira. Plexos coroides produzem.", "La correcta es la primera. Los plexos coroideos producen.") },
  { q: T("Em que nível se faz a punção lombar no adulto?", "¿A qué nivel se hace la punción lumbar en el adulto?"), o: [T("L3–L4 ou L4–L5", "L3–L4 o L4–L5"), T("L1–L2", "L1–L2"), T("T12–L1", "T12–L1"), T("S1–S2", "S1–S2")], c: 0,
- e: T("A certa é a primeira: abaixo do fim da medula (L1–L2).", "La correcta es la primera: debajo del final de la médula (L1–L2).") }
+ e: T("A certa é a primeira: abaixo do fim da medula (L1–L2).", "La correcta es la primera: debajo del final de la médula (L1–L2).") },
+ { q: T("Líquor turvo, glicose baixa, proteínas altas e polimorfonucleares:", "LCR turbio, glucosa baja, proteínas altas y polimorfonucleares:"), o: [T("Meningite (caso da sua aula)", "Meningitis (caso de tu clase)"), T("Líquor normal", "LCR normal"), T("Hidrocefalia sem infecção", "Hidrocefalia sin infección"), T("Hemorragia antiga", "Hemorragia antigua")], c: 0, e: T("Da aula de infecções do SNC.", "De la clase de infecciones del SNC."), d: 1 }
  ],
  termos: [["plexo coroide", "plexo coroideo"], ["aqueduto", "acueducto"], ["granulação aracnoide", "granulación aracnoidea"], ["hidrocefalia", "hidrocefalia"]],
  erro: T("Trocar produção (plexos coroides) com reabsorção (granulações), ou comunicante com não comunicante.", "Confundir producción (plexos coroideos) con reabsorción (granulaciones), o comunicante con no comunicante.")
@@ -238,8 +304,9 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  curto: "PIC",
  sub: T("Três volumes, PPC = PAM − PIC, círculo vicioso, tríade de Cushing, Glasgow", "Tres volúmenes, PPC = PAM − PIC, círculo vicioso, tríada de Cushing, Glasgow"),
  estudado: "2026-12-14",
- figuras: ["monro", "circulo"],
- aviso: T("Do Guía ampliada de Neurofisiología, seções 9 a 11 (PIC normal 5–15 mmHg está na p. 11). A escala de Glasgow é conhecimento geral: não está no guia nem no Costanzo.", "De la Guía ampliada de Neurofisiología, secciones 9 a 11 (PIC normal 5–15 mmHg está en la p. 11). La escala de Glasgow es conocimiento general: no está en la guía ni en el Costanzo."),
+ figuras: ["monro", "circulo", "nPicMed"],
+ aviso: T("Do Guía ampliada de Neurofisiología, seções 9 a 11 (PIC normal 5–15 mmHg está na p. 11). A escala de Glasgow é conhecimento geral: não está no guia nem no Costanzo. O corte de 20 a 22 mmHg, o fluxo e a autorregulação, o VI par e a herniação uncal também são conhecimento geral.", "De la Guía ampliada de Neurofisiología, secciones 9 a 11 (PIC normal 5–15 mmHg está en la p. 11). La escala de Glasgow es conocimiento general: no está en la guía ni en el Costanzo. El corte de 20 a 22 mmHg, el flujo y la autorregulación, el VI par y la herniación uncal también son conocimiento general."),
+ confirmar: [T("Os valores de PIC (5 a 15 mmHg, hipertensão acima de 20 a 22) e o exemplo da PPC: são os que a cátedra usa?", "Los valores de PIC (5 a 15 mmHg, hipertensión por encima de 20 a 22) y el ejemplo de la PPC: ¿son los que usa la cátedra?")],
  chave: T("Crânio rígido: cérebro 80%, sangue 10%, LCR 10%, soma constante. PPC = PAM − PIC. PIC alta → PPC baixa → isquemia → edema → PIC mais alta. Cushing: hipertensão, bradicardia, respiração irregular.", "Cráneo rígido: cerebro 80%, sangre 10%, LCR 10%, suma constante. PPC = PAM − PIC. PIC alta → PPC baja → isquemia → edema → PIC más alta. Cushing: hipertensión, bradicardia, respiración irregular."),
  resumo: [
  [T("Monro-Kellie", "Monro-Kellie"), [
@@ -254,6 +321,21 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  T("HIC: cefaleia, vômitos, alteração da consciência, papiledema, alterações pupilares. Tríade de Cushing (tardia): hipertensão, bradicardia, respiração irregular.", "HIC: cefalea, vómitos, alteración de la conciencia, papiledema, alteraciones pupilares. Tríada de Cushing (tardía): hipertensión, bradicardia, respiración irregular."),
  T("Glasgow (conhecimento geral): olho 4, verbal 5, motor 6; máximo 15.", "Glasgow (conocimiento general): ojo 4, verbal 5, motor 6; máximo 15."),
  T("Tratamento: cabeceira a 30°, cabeça neutra, manitol ou salina hipertônica, drenagem de LCR, tratar a causa; hiperventilação só temporária.", "Tratamiento: cabecera a 30°, cabeza neutra, manitol o solución hipertónica, drenaje de LCR, tratar la causa; hiperventilación solo temporal.")
+ ]],
+ [T("Valores, curva e fluxo", "Valores, curva y flujo"), [
+ T("PIC normal no adulto deitado: cerca de 5 a 15 mmHg. Hipertensão intracraniana: acima de 20 a 22 mmHg sustentados.", "PIC normal en el adulto acostado: unos 5 a 15 mmHg. Hipertensión intracraneal: más de 20 a 22 mmHg sostenidos."),
+ T("Como compensa: primeiro o líquor vai para o saco dural da coluna e se reabsorve mais; depois sai sangue venoso. Enquanto há reserva, a PIC quase não sobe (parte plana da curva); quando acaba, um pouco mais de volume a dispara (parte íngreme).", "Cómo compensa: primero el LCR se va al saco dural de la columna y se reabsorbe más; después sale sangre venosa. Mientras hay reserva, la PIC casi no sube (parte plana de la curva); cuando se agota, un poco más de volumen la dispara (parte empinada)."),
+ T("Fluxo cerebral normal: cerca de 50 mL por 100 g por minuto, uns 15% do débito cardíaco. Com PAM de 60 a 150 mmHg as arteríolas se ajustam e o fluxo fica constante.", "Flujo cerebral normal: unos 50 mL por 100 g por minuto, cerca del 15% del gasto cardíaco. Con PAM de 60 a 150 mmHg las arteriolas se ajustan y el flujo queda constante."),
+ T("O CO₂ é o regulador local mais forte: CO₂ alto dilata (mais sangue, mais PIC) e CO₂ baixo contrai (menos sangue, menos PIC).", "El CO₂ es el regulador local más fuerte: CO₂ alto dilata (más sangre, más PIC) y CO₂ bajo contrae (menos sangre, menos PIC).")
+ ]],
+ [T("Sinais e herniação", "Signos y herniación"), [
+ T("Cefaleia (pior deitado e de manhã), vômitos em jato, edema de papila, visão dupla pelo VI par e queda do nível de consciência (Glasgow).", "Cefalea (peor al acostarse y a la mañana), vómitos en chorro, edema de papila, visión doble por el VI par y baja del nivel de conciencia (Glasgow)."),
+ T("Herniação uncal: comprime o III par e dá midríase do mesmo lado. Amigdalina (pelo forame magno): comprime o bulbo e pode parar a respiração.", "Herniación uncal: comprime el III par y da midriasis del mismo lado. Amigdalina (por el agujero occipital): comprime el bulbo y puede parar la respiración."),
+ T("Edema de papila: a pressão passa pelo espaço ao redor do nervo óptico e trava o transporte axoplasmático; pode demorar a aparecer. Herniação: o tecido passa de um compartimento a outro e comprime vasos, nervos cranianos e tronco; é emergência.", "Papiledema: la presión pasa por el espacio alrededor del nervio óptico y traba el transporte axoplásmico; puede tardar en aparecer. Herniación: el tejido pasa de un compartimento a otro y comprime vasos, nervios craneales y tronco; es una emergencia.")
+ ]],
+ [T("Avaliar e baixar a PIC", "Evaluar y bajar la PIC"), [
+ T("Avaliação: exame neurológico seriado (consciência, pupilas, força), TC ou RM, fundo de olho e, em pacientes graves, monitorização invasiva da PIC. A punção lombar não é o primeiro exame se há suspeita de massa: pode precipitar a herniação.", "Evaluación: examen neurológico seriado (conciencia, pupilas, fuerza), TC o RM, fondo de ojo y, en pacientes graves, monitoreo invasivo de la PIC. La punción lumbar no es el primer estudio si se sospecha una masa: puede precipitar la herniación."),
+ T("Tratamento na guia: cabeceira a uns 30° com cabeça e pescoço retos; boa oxigenação e ventilação; tratar febre, dor e agitação; manitol ou salina hipertônica (controlando sódio, rim e hemodinâmica); drenagem ventricular externa; tratar a causa. A hiperventilação é só temporária, na piora aguda.", "Tratamiento en la guía: cabecera a unos 30° con cabeza y cuello rectos; buena oxigenación y ventilación; tratar fiebre, dolor y agitación; manitol o salina hipertónica (controlando sodio, riñón y hemodinamia); drenaje ventricular externo; tratar la causa. La hiperventilación es solo temporaria, en el deterioro agudo.")
  ]]
  ],
  memo: [
@@ -278,11 +360,44 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  { q: T("PAM 90 e PIC 30. PPC?", "PAM 90 y PIC 30. ¿PPC?"), o: ["60", "120", "80", "30"], c: 0,
  e: T("A certa é a primeira: 90 − 30 = 60.", "La correcta es la primera: 90 − 30 = 60.") },
  { q: T("Glasgow máximo:", "Glasgow máximo:"), o: ["15", "12", "10", "20"], c: 0, d: 1,
- e: T("A certa é a primeira: olho 4 + verbal 5 + motor 6.", "La correcta es la primera: ojo 4 + verbal 5 + motor 6.") }
+ e: T("A certa é a primeira: olho 4 + verbal 5 + motor 6.", "La correcta es la primera: ojo 4 + verbal 5 + motor 6.") },
+ { q: T("PAM 100 mmHg e PIC 25 mmHg. A PPC é:", "PAM 100 mmHg y PIC 25 mmHg. La PPC es:"), o: ["125 mmHg", "25 mmHg", "75 mmHg", "4 mmHg"], c: 2, e: "PPC = PAM − PIC." },
+ { q: T("Na herniação uncal, a pupila do mesmo lado:", "En la herniación uncal, la pupila del mismo lado:"), o: [T("Contrai pelo simpático", "Se contrae por el simpático"), T("Não muda", "No cambia"), T("Dilata pela compressão do III par", "Se dilata por la compresión del III par"), T("Dilata pelo VI par", "Se dilata por el VI par")], c: 2, e: T("O III par leva as fibras parassimpáticas da pupila.", "El III par lleva las fibras parasimpáticas de la pupila.") },
+ { q: T("Por que a hiperventilação é só uma medida curta?", "¿Por qué la hiperventilación es solo una medida corta?"), o: [T("Porque sobe o CO₂", "Porque sube el CO₂"), T("Porque CO₂ muito baixo contrai demais os vasos e dá isquemia", "Porque CO₂ muy bajo contrae demasiado los vasos y da isquemia"), T("Porque aumenta o líquor", "Porque aumenta el LCR"), T("Porque baixa a PAM", "Porque baja la PAM")], c: 1, e: T("Baixa a PIC, mas pode deixar o cérebro sem sangue.", "Baja la PIC, pero puede dejar al cerebro sin sangre.") }
  ],
  termos: [["pressão de perfusão cerebral", "presión de perfusión cerebral"], ["papiledema", "papiledema"], ["herniação", "herniación"], ["tríade de Cushing", "tríada de Cushing"]],
  erro: T("Calcular a PAM com a sistólica (é diastólica + 1/3 do pulso), esquecer que a bomba Na⁺/K⁺ tira 3 Na⁺ e põe 2 K⁺, ou dar Glasgow máximo diferente de 15.", "Calcular la PAM con la sistólica (es diastólica + 1/3 del pulso), olvidar que la bomba Na⁺/K⁺ saca 3 Na⁺ y mete 2 K⁺, o dar un Glasgow máximo distinto de 15.")
- }
+ },
+ { id: "glasgow", n: "4.5",
+ nome: T("Escala de coma de Glasgow", "Escala de coma de Glasgow"), curto: "Glasgow",
+ sub: T("Abertura ocular, resposta verbal e motora: como se pontua, gravidade, decorticação e descerebração", "Apertura ocular, respuesta verbal y motora: cómo se puntúa, gravedad, decorticación y descerebración"),
+ estudado: "2026-12-14", figuras: ["nGCS"],
+ confirmar: [T("A cátedra usa a escala clássica (ao falar, à dor) ou a versão nova (ao som, à pressão)?", "¿La cátedra usa la escala clásica (al hablarle, al dolor) o la versión nueva (al sonido, a la presión)?")],
+ aviso: T("A escala é conhecimento geral (Teasdale e Jennett) e decorticação e descerebração vêm do Costanzo cap. 3. O caso de Glasgow 11 é do seu apunte de Endocrinologia 1. A versão nova da escala troca alguns nomes (\"ao som\", \"à pressão\"): use a que a cátedra pedir.", "La escala es conocimiento general (Teasdale y Jennett) y decorticación y descerebración salen del Costanzo cap. 3. El caso de Glasgow 11 es de tu apunte de Endocrinología 1. La versión nueva de la escala cambia algunos nombres (\"al sonido\", \"a la presión\"): usá la que pida la cátedra."),
+ chave: T("Ocular (1 a 4) + verbal (1 a 5) + motora (1 a 6) = 3 a 15. Anota-se a melhor resposta de cada um, separado. 8 ou menos é coma grave.", "Ocular (1 a 4) + verbal (1 a 5) + motora (1 a 6) = 3 a 15. Se anota la mejor respuesta de cada uno, por separado. 8 o menos es coma grave."),
+ resumo: [
+ [T("Como pontuar", "Cómo puntuar"), [T("Ocular: 4 espontânea, 3 ao falar, 2 à dor, 1 não abre.", "Ocular: 4 espontánea, 3 al hablarle, 2 al dolor, 1 no abre."), T("Verbal: 5 orientado, 4 confuso, 3 palavras inadequadas, 2 sons incompreensíveis, 1 nenhuma. Intubado não se avalia: anota-se V como \"T\".", "Verbal: 5 orientado, 4 confuso, 3 palabras inapropiadas, 2 sonidos incomprensibles, 1 ninguna. Intubado no se evalúa: se anota V como \"T\"."), T("Motora: 6 obedece, 5 localiza a dor, 4 retira (flexão normal), 3 flexão anormal (decorticação), 2 extensão (descerebração), 1 nenhuma. A motora é a que mais prediz o prognóstico.", "Motora: 6 obedece, 5 localiza el dolor, 4 retira (flexión normal), 3 flexión anormal (decorticación), 2 extensión (descerebración), 1 ninguna. La motora es la que más predice el pronóstico.")]],
+ [T("Gravidade", "Gravedad"), [T("13 a 15 leve, 9 a 12 moderado, 3 a 8 grave. Com 8 ou menos é coma: não protege a via aérea e se pensa em intubar.", "13 a 15 leve, 9 a 12 moderado, 3 a 8 grave. Con 8 o menos es coma: no protege la vía aérea y se piensa en intubar."), T("Um Glasgow que cai é um dos sinais de que a PIC está subindo.", "Un Glasgow que baja es uno de los signos de que la PIC sube.")]],
+ [T("Posturas", "Posturas"), [T("Decorticação (M3): braços flexionados sobre o peito e pernas estendidas; lesão acima do tronco (córtex ou cápsula interna).", "Decorticación (M3): brazos flexionados sobre el pecho y piernas extendidas; lesión por encima del tronco (corteza o cápsula interna)."), T("Descerebração (M2): braços e pernas estendidos, braços em pronação; lesão do tronco abaixo do núcleo rubro. É pior.", "Descerebración (M2): brazos y piernas extendidos, brazos en pronación; lesión del tronco por debajo del núcleo rojo. Es peor.")]],
+ [T("O caso do seu apunte", "El caso de tu apunte"), [T("16 anos, depois de um vírus: abre os olhos à dor (O2), diz frases confusas (V4) e localiza a dor (M5). Glasgow 11, moderado.", "16 años, después de un virus: abre los ojos al dolor (O2), dice frases confusas (V4) y localiza el dolor (M5). Glasgow 11, moderado.")]]
+ ],
+ memo: [["O 4", "+", "V 5", "+", "M 6", "=", "15"], [T("#Grave:", "#Grave:"), "≤ 8", ">", T("intubar", "intubar")], ["#M3:", T("decorticação", "decorticación"), ">", "#M2:", T("descerebração", "descerebración")]],
+ mapa: { c: "Glasgow", r: [
+ { t: T("Ocular", "Ocular"), f: [T("1 a 4", "1 a 4"), T("4 espontânea", "4 espontánea")] },
+ { t: T("Verbal", "Verbal"), f: [T("1 a 5", "1 a 5"), T("5 orientado", "5 orientado")] },
+ { t: T("Motora", "Motora"), f: [T("1 a 6", "1 a 6"), T("3 decorticação", "3 decorticación"), T("2 descerebração", "2 descerebración")] },
+ { t: T("Gravidade", "Gravedad"), f: [T("13–15 leve", "13–15 leve"), T("9–12 moderado", "9–12 moderado"), T("3–8 grave", "3–8 grave")] }] },
+ guiada: { q: T("Abre os olhos quando você fala, diz palavras soltas sem sentido e retira o braço à dor. Qual é o Glasgow e a gravidade?", "Abre los ojos cuando le hablás, dice palabras sueltas sin sentido y retira el brazo al dolor. ¿Cuál es el Glasgow y la gravedad?"), dicas: [T("Pontue cada componente separado.", "Puntuá cada componente por separado."), T("Retirar o braço é diferente de localizar a dor.", "Retirar el brazo es distinto de localizar el dolor.")],
+ r: T("O3 + V3 + M4 = 10: moderado.", "O3 + V3 + M4 = 10: moderado.") },
+ quiz: [
+ { q: T("A escala de Glasgow vai de:", "La escala de Glasgow va de:"), o: ["3 a 15", "0 a 15", "1 a 10", "3 a 12"], c: 0, e: T("O 1-4, V 1-5, M 1-6.", "O 1-4, V 1-5, M 1-6.") },
+ { q: T("Retira o braço diante da dor (flexão normal). Resposta motora:", "Retira el brazo ante el dolor (flexión normal). Respuesta motora:"), o: ["M5", "M4", "M3", "M2"], c: 1, e: T("Localizar é M5; flexão anormal é M3.", "Localizar es M5; flexión anormal es M3.") },
+ { q: T("Abre os olhos ao falar, está confuso e obedece ordens. Glasgow:", "Abre los ojos al hablarle, está confuso y obedece órdenes. Glasgow:"), o: ["12", "11", "13", "14"], c: 2, e: "O3 + V4 + M6 = 13.", d: 1 },
+ { q: T("Postura de decorticação corresponde a:", "Postura de decorticación corresponde a:"), o: [T("M2, extensão de braços e pernas", "M2, extensión de brazos y piernas"), T("M5, localiza a dor", "M5, localiza el dolor"), T("M3, flexão anormal dos braços", "M3, flexión anormal de los brazos"), T("M1, sem resposta", "M1, sin respuesta")], c: 2, e: T("A lesão está acima do tronco.", "La lesión está por encima del tronco.") },
+ { q: T("Um Glasgow de 8 ou menos é:", "Un Glasgow de 8 o menos es:"), o: [T("Leve", "Leve"), T("Moderado", "Moderado"), T("Normal se está dormindo", "Normal si está dormido"), T("Grave: coma, pensar em intubar", "Grave: coma, pensar en intubar")], c: 3, e: T("Não protege a via aérea.", "No protege la vía aérea.") }
+ ],
+ termos: [["abertura ocular", "apertura ocular"], ["decorticação", "decorticación"], ["descerebração", "descerebración"], ["localiza a dor", "localiza el dolor"], ["núcleo rubro", "núcleo rojo"]],
+ erro: T("Dar 0 a quem não responde: o mínimo de cada item é 1, então o Glasgow mínimo é 3.", "Poner 0 a quien no responde: el mínimo de cada ítem es 1, así que el Glasgow mínimo es 3.") }
  ];
 
  const cartoes = [
@@ -303,7 +418,19 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  ["pic", 0, T("Monro-Kellie em uma frase?", "¿Monro-Kellie en una frase?"), T("No crânio rígido cérebro (80%), sangue (10%) e LCR (10%) somam um volume constante: se um cresce, os outros cedem até a reserva acabar.", "En el cráneo rígido cerebro (80%), sangre (10%) y LCR (10%) suman un volumen constante: si uno crece, los otros ceden hasta que se acaba la reserva.")],
  ["pic", 0, T("O círculo vicioso da PIC alta?", "¿El círculo vicioso de la PIC alta?"), T("PIC alta → PPC baixa → isquemia → falta ATP → bomba Na⁺/K⁺ falha → edema → PIC mais alta.", "PIC alta → PPC baja → isquemia → falta ATP → bomba Na⁺/K⁺ falla → edema → PIC más alta.")],
  ["pic", 0, T("Tríade de Cushing?", "¿Tríada de Cushing?"), T("Hipertensão (pressão de pulso ampla), bradicardia e respiração irregular. Sinal tardio de HIC grave.", "Hipertensión (presión de pulso amplia), bradicardia y respiración irregular. Signo tardío de HIC grave.")],
- ["pic", 1, T("Glasgow: máximo de cada parte e total?", "Glasgow: ¿máximo de cada parte y total?"), T("Olho 4, verbal 5 (4 = confusa), motor 6. Total 15. Conhecimento geral.", "Ojo 4, verbal 5 (4 = confusa), motor 6. Total 15. Conocimiento general.")]
+ ["pic", 1, T("Glasgow: máximo de cada parte e total?", "Glasgow: ¿máximo de cada parte y total?"), T("Olho 4, verbal 5 (4 = confusa), motor 6. Total 15. Conhecimento geral.", "Ojo 4, verbal 5 (4 = confusa), motor 6. Total 15. Conocimiento general.")],
+ ["receptores", 0, T("As três regras do Costanzo para os receptores do órgão?", "¿Las tres reglas del Costanzo para los receptores del órgano?"), T("Parassimpático: só muscarínicos. Simpático: os quatro adrenérgicos (e M nas sudoríparas). α1 contrai, β1 coração e metabolismo, β2 relaxa.", "Parasimpático: solo muscarínicos. Simpático: los cuatro adrenérgicos (y M en las sudoríparas). α1 contrae, β1 corazón y metabolismo, β2 relaja.")],
+ ["receptores", 0, T("Bexiga: quem manda no enchimento e no esvaziamento?", "Vejiga: ¿quién manda en el llenado y en el vaciado?"), T("Enchimento: simpático (detrusor relaxa por β2 no Costanzo, β3 na sua guia; esfíncter interno contrai por α1). Esvaziamento: parassimpático (detrusor contrai e esfíncter relaxa, por M).", "Llenado: simpático (detrusor se relaja por β2 en el Costanzo, β3 en tu guía; esfínter interno se contrae por α1). Vaciado: parasimpático (detrusor se contrae y esfínter se relaja, por M).")],
+ ["receptores", 1, T("Curare x hexametônio?", "¿Curare x hexametonio?"), T("O curare bloqueia o nicotínico da placa motora e do gânglio; o hexametônio só o do gânglio (bloqueador ganglionar).", "El curare bloquea el nicotínico de la placa motora y del ganglio; el hexametonio solo el del ganglio (bloqueante ganglionar).")],
+ ["receptores", 0, T("Por que um agonista β2 ajuda na asma?", "¿Por qué un agonista β2 ayuda en el asma?"), T("β2 (Gs, AMPc) relaxa o músculo liso do brônquio: broncodilatação.", "β2 (Gs, AMPc) relaja el músculo liso del bronquio: broncodilatación.")],
+ ["lcr", 0, T("Líquor na meningite bacteriana x viral?", "¿LCR en la meningitis bacteriana x viral?"), T("Bacteriana: turvo, neutrófilos, glicose baixa, proteína alta. Viral: claro, linfócitos, glicose normal.", "Bacteriana: turbio, neutrófilos, glucosa baja, proteína alta. Viral: claro, linfocitos, glucosa normal.")],
+ ["pic", 1, T("Por que hiperventilar baixa a PIC?", "¿Por qué hiperventilar baja la PIC?"), T("O CO₂ baixo contrai os vasos cerebrais, cai o volume de sangue e, por Monro-Kellie, cai a PIC.", "El CO₂ bajo contrae los vasos cerebrales, baja el volumen de sangre y, por Monro-Kellie, baja la PIC.")],
+ ["pic", 0, T("PIC normal e quando é hipertensão intracraniana?", "¿PIC normal y cuándo es hipertensión intracraneal?"), T("5 a 15 mmHg; acima de 20 a 22 sustentados.", "5 a 15 mmHg; más de 20 a 22 sostenidos.")],
+ ["pic", 0, T("Três medidas para baixar a PIC do caso do apunte?", "¿Tres medidas para bajar la PIC del caso del apunte?"), T("Drenar líquor, hiperventilar e salina hipertônica: cada uma tira um volume.", "Drenar LCR, hiperventilar y salina hipertónica: cada una saca un volumen.")],
+ ["pic", 0, T("Midríase de um lado com PIC alta?", "¿Midriasis de un lado con PIC alta?"), T("Herniação uncal comprimindo o III par do mesmo lado.", "Herniación uncal comprimiendo el III par del mismo lado.")],
+ ["glasgow", 1, T("Componentes e pontuação do Glasgow?", "¿Componentes y puntuación del Glasgow?"), T("Ocular 1 a 4, verbal 1 a 5, motora 1 a 6: total de 3 a 15.", "Ocular 1 a 4, verbal 1 a 5, motora 1 a 6: total de 3 a 15.")],
+ ["glasgow", 0, T("Glasgow leve, moderado e grave?", "¿Glasgow leve, moderado y grave?"), T("13 a 15 leve, 9 a 12 moderado, 8 ou menos grave (coma, pensar em intubar).", "13 a 15 leve, 9 a 12 moderado, 8 o menos grave (coma, pensar en intubar).")],
+ ["glasgow", 0, T("Decorticação x descerebração?", "¿Decorticación x descerebración?"), T("Decorticação (M3): braços em flexão, lesão acima do tronco. Descerebração (M2): tudo em extensão, lesão no tronco; é pior.", "Decorticación (M3): brazos en flexión, lesión por encima del tronco. Descerebración (M2): todo en extensión, lesión en el tronco; es peor.")]
  ];
 
  return {
@@ -314,9 +441,7 @@ window.registrarUnidade("fisiologia", "neuro2", 7, (T, U, H) => {
  curto: T("Neuro II", "Neuro II"),
  fonte: T("Guía ampliada de Neurofisiología e sessão de 14/12/2026", "Guía ampliada de Neurofisiología y sesión del 14/12/2026"),
  temas,
- pendentes: [
- T("Conferir com o professor: valores de PIC e PPC e a escala de Glasgow (o professor deu Glasgow, PIC, LCR e receptores)", "Confirmar con el profesor: valores de PIC y PPC y la escala de Glasgow (el profesor dio Glasgow, PIC, LCR y receptores)")
- ],
+ pendentes: [],
  nota: null
  }
  };
