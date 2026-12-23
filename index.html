@@ -596,10 +596,11 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 /* PUBLICO: o build da versão para colegas troca para true. Some: joinha, comentários, quem está online, ditado e tudo o que é pessoal. */
 const PUBLICO = true;
 /* versão do Atlas: muda a cada publicação que a Raquel vai notar (ver CHANGELOG.md) */
-const VERSAO = "2027.8", VERSAO_DATA = "2026-12-23";
+const VERSAO = "2027.9", VERSAO_DATA = "2026-12-23";
 /* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
 const ACEITE_V = 2;
 const NOVIDADES = [
+  ["Início: matéria aprovada ou com todos os temas vistos sai do destaque e de \u201cContinuar de onde parou\u201d. Nas férias, um recado e opções leves: questão do dia e 5 minutos de cartões.", "Inicio: una materia aprobada o con todos los temas vistos sale del destacado y de \u201cSeguir donde dejaste\u201d. En vacaciones, un mensaje y opciones livianas: pregunta del día y 5 minutos de tarjetas."],
   ["Boletim: toque no campo da nota e escreva. Fica salvo ali mesmo, sem formulário. Nota de final pergunta se você passou.", "Boletín: tocá el campo de la nota y escribí. Se guarda ahí mismo, sin formulario. La nota de un final pregunta si aprobaste."],
   ["Notebook, celular e tablet na mesma conta agora juntam o progresso: um aparelho não apaga mais o que o outro fez.", "Notebook, celular y tablet con la misma cuenta ahora juntan el progreso: un dispositivo ya no borra lo que hizo el otro."],
   ["No Boletim, toque na matéria para editar ou incluir notas. Nota de final pergunta se você passou.", "En el Boletín, tocá la materia para editar o agregar notas. La nota de un final pregunta si aprobaste."],
@@ -1276,6 +1277,14 @@ function progUni(mid, u) { const tot = u.temas.length + (u.pendentes || []).leng
 function proxTema(mid, ts) { ts = ts || temas(M[mid]); const h = hoje(); return ts.find(t => { const r = proxRev(mid, t); return r && r.data <= h; }) || ts.find(t => !dataEstudo(mid, t)) || ts[0]; }
 const uniDe = (mid, tid) => M[mid].unidades.findIndex(u => u.temas.some(t => t.id === tid));
 const matsComConteudo = () => CATALOGO.filter(c => M[c.id] && !oculta(c));
+/* matéria em andamento: ainda tem tema a ver e não está aprovada, arquivada, oculta nem com a final já feita esperando resposta;
+   final a repetir só conta quando a nova data já está na Agenda (pedido da Raquel). Só essas entram no destaque e em "Continuar de onde parou". */
+function emAndamento(mid) { const c = CATALOGO.find(x => x.id === mid); if (!c || !M[mid] || fora(c) || arquivada(c) || finalPendente(c)) return false;
+  const g = (S.grade || {})[mid] || {}; if (g.status === "repetir" && !provasDe(c).some(x => new Date(x[1]) > Date.now())) return false;
+  return temas(M[mid]).some(t => !dataEstudo(mid, t)); }
+/* questão real do dia nas férias: a mesma o dia inteiro e em qualquer aparelho, girando pelas questões das matérias dela */
+function questaoDoDia(D) { const ids = new Set(matsComConteudo().map(c => c.id)), l = D.questoes.filter(q => (q.materias || []).some(m => ids.has(m))), base = l.length ? l : D.questoes;
+  if (!base.length) return null; const n = Math.floor(new Date(hoje() + "T12:00:00Z").getTime() / 864e5); return base[n % base.length]; }
 /* eventos de um intervalo de dias: só compromissos (provas, aulas, visitas e o que ela adiciona); revisões ficam em Revisar */
 function eventosEntre(d0, d1) { const E = {}, add = (d, x) => { if (d >= d0 && d <= d1) (E[d] = E[d] || []).push(x); }, h = hoje();
   comps(true).forEach(p => { const d = p.dt.slice(0, 10), prova = !p.ref || ["exame", "parcial", "final"].includes(p.ref.tipo);
@@ -1310,8 +1319,8 @@ function vHome() {
   /* filtro por matéria, continuar, revisar hoje, matérias e unidades */
   const mats = matsComConteudo(); if (filtroIni !== "tudo" && !M[filtroIni]) filtroIni = "tudo";
   const alvo = filtroIni !== "tudo" ? [filtroIni] : mats.map(c => c.id).sort((a, b) => { const due = m => temas(M[m]).some(t => { const r = proxRev(m, t); return r && r.data <= h; }); const pvm = m => { const c = CATALOGO.find(x => x.id === m), p = provasDe(c).find(x => new Date(x[1]) > Date.now()); return p ? +new Date(p[1]) : Infinity; }; return due(b) - due(a) || pvm(a) - pvm(b); });
-  let hero = null;
-  if (alvo.length) { const mid = alvo[0], t = proxTema(mid), ui = uniDe(mid, t.id), u = M[mid].unidades[ui], pg = progUni(mid, u), st = stTema(mid, t);
+  let hero = null; const heroMid = filtroIni !== "tudo" ? (emAndamento(filtroIni) ? filtroIni : null) : emAulas() ? alvo.find(emAndamento) : null;
+  if (heroMid) { const mid = heroMid, t = proxTema(mid), ui = uniDe(mid, t.id), u = M[mid].unidades[ui], pg = progUni(mid, u), st = stTema(mid, t);
     hero = el("div", { class: "px" }, el("a", { class: "hero2", href: "#t-" + mid + "-" + t.id }, capa(mid, "100%", "100%", 0),
       el("span", { class: "ov" }, el("span", { class: "k", style: "color:#d6d8de" }, (st.txt === T("Revisar hoje", "Repasar hoy") ? T("Revisar", "Repasar") : dataEstudo(mid, t) ? T("Continuar", "Continuar") : T("Começar", "Empezar")) + " · " + M[mid].nome),
         el("span", { class: "sf", style: "font-size:28px" }, t.curto || t.nome),
@@ -1346,13 +1355,13 @@ function vHome() {
     el("div", { class: "px", style: "display:flex;justify-content:space-between;align-items:baseline;margin-bottom:-14px" }, el("p", { class: "k" }, T("Esta semana", "Esta semana")),
       el("a", { href: "#agenda", onclick: () => { agDia = sel; agMes = sel.slice(0, 7); }, style: "color:var(--tx);font:700 13px var(--fb);min-height:32px;display:flex;align-items:center;gap:4px;text-decoration:none" }, T("Ver mês", "Ver mes"), ico("vai"))),
     semana, el("p", { class: "px", style: "margin:-12px 0 0;font-size:14px;color:var(--tx2)" }, diaTxt()),
-    finaisHome(), prova, cardsRepetir(), rodadaMes(),
-    el("div", { class: "tiles2 px" },
+    emAulas() ? finaisHome() : null, prova, cardsRepetir(), rodadaMes(),
+    !emAulas() ? (filtroIni === "tudo" && CATALOGO.some(perguntaInicio) ? fechamentoBloco() : feriasBloco(nf)) : el("div", { class: "tiles2 px" },
       el("button", { type: "button", onclick: () => iniciarRapido() }, ico("relogio"), el("b", { style: "font-size:15px" }, T("Tenho 5 minutos", "Tengo 5 minutos")), el("span", { class: "mu", style: "font-size:12px" }, T("10 cartões rápidos", "10 tarjetas rápidas"))),
       el("button", { type: "button", onclick: () => iniciar(nf ? "flag" : "todos") }, ico("alvo"), el("b", { style: "font-size:15px" }, T("Só os que errei", "Solo las que fallé")), el("span", { class: "mu", style: "font-size:12px" }, nf ? nf + T(" cartões com (!)", " tarjetas con (!)") : T("Nenhum erro marcado", "Ningún error marcado")))),
     mats.length > 1 ? el("div", { class: "shelf2", role: "group", "aria-label": T("Filtrar por matéria", "Filtrar por materia"), style: "gap:8px" },
       [["tudo", T("Tudo", "Todo")]].concat(mats.map(c => [c.id, nomeM(c)])).map(x => el("button", { type: "button", class: "ch2", "aria-pressed": String(filtroIni === x[0]), onclick: () => { filtroIni = x[0]; render(); } }, x[1]))) : null,
-    hero, pertoProva(), continuarSec(alvo.length ? alvo[0] + ":" + proxTema(alvo[0]).id : ""), revSec, matSec, uniSec, contaTopo());
+    hero, pertoProva(), continuarSec(heroMid ? heroMid + ":" + proxTema(heroMid).id : ""), revSec, matSec, uniSec, contaTopo());
 }
 /* matéria a repetir: lembrete no Início */
 function cardsRepetir() { const l = CATALOGO.filter(c => ((S.grade || {})[c.id] || {}).status === "repetir" && provasDe(c).some(x => new Date(x[1]) > Date.now())); if (!l.length) return null;
@@ -1392,9 +1401,17 @@ function vExplorar() { const out = el("div", { style: "display:flex;flex-directi
 function finalPendente(c) { const g = (S.grade || {})[c.id] || {}; if (g.status === "aprovada" || g.status === "repetir" || g.oculta || (g.adiar && g.adiar > hoje())) return null;
   const f = provasDe(c).filter(p => p[0] !== "p" && new Date(p[1]) <= Date.now()).sort((a, b) => new Date(a[1]) - new Date(b[1])).pop();
   return f && Date.now() - new Date(f[1]) < 150 * 864e5 ? f : null; }
+/* férias (dezembro a fevereiro): matéria do ano sem situação respondida e sem prova pela frente, mesmo sem data de final no Atlas (Inglês, por exemplo).
+   Situação basta, nota não é obrigatória. Quem já respondeu (aprovada ou a repetir) não é perguntado de novo. */
+function fechamentoPendente(c) { if (emAulas() || oculta(c) || anoDe(c) !== anoAtual()) return false; const g = (S.grade || {})[c.id] || {};
+  if (g.status === "aprovada" || g.status === "repetir" || (g.adiar && g.adiar > hoje())) return false;
+  return !provasDe(c).some(p => new Date(p[1]) > Date.now()); }
+const aResponder = c => !oculta(c) && (!!finalPendente(c) || fechamentoPendente(c));
+/* no Início, "Responder depois" guarda as perguntas até março; elas continuam no Boletim e na página da matéria */
+const perguntaInicio = c => fechamentoPendente(c) && !((((S.grade || {})[c.id] || {}).depois || "") > hoje());
 /* final a refazer sem data: ela escolhe só a janela (mês e ano); contagem e avisos só depois que a data entra na Agenda */
 /* respondida uma final, segue para a próxima que ainda espera resposta (ou volta ao início) */
-function proximaFinal(c) { const n = CATALOGO.find(x => x.id !== c.id && !oculta(x) && finalPendente(x)); if (n) location.hash = "#m-" + n.id; else if (location.hash !== "#inicio") location.hash = "#inicio"; else render(); scrollTo(0, 0); }
+function proximaFinal(c) { if (/^#?(inicio)?$/.test(location.hash)) { render(); return; } const n = CATALOGO.find(x => x.id !== c.id && aResponder(x)); if (n) location.hash = "#m-" + n.id; else location.hash = "#inicio"; scrollTo(0, 0); }
 function janelaFinal(c, g) { /* lista de meses (os próximos 18), porque o campo de mês não existe no Firefox nem no Safari do computador */
   const meses = []; { const d0 = new Date(); for (let i = 0; i < 18; i++) { const d = new Date(d0.getFullYear(), d0.getMonth() + i, 1); meses.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0")); } }
   if (g.janela && !meses.includes(g.janela)) meses.unshift(g.janela);
@@ -1406,23 +1423,23 @@ function janelaFinal(c, g) { /* lista de meses (os próximos 18), porque o campo
     el("div", { class: "row2" }, inp, el("button", { class: "bo", style: "min-height:44px", onclick: () => { if (!/^\d{4}-\d{2}$/.test(inp.value)) { inp.focus(); return; } setGrade(c.id, { janela: inp.value }); proximaFinal(c); } }, T("Guardar", "Guardar"))),
     el("p", { class: "mu", style: "margin:0;font-size:13px" }, T("Sem contagem nem avisos até você pôr a data na Agenda.", "Sin cuenta regresiva ni avisos hasta que pongas la fecha en la Agenda.")),
     el("div", { class: "row2" }, el("button", { class: "linkb", style: "min-height:44px", onclick: () => menuMateria(c) }, T("Já tenho a data", "Ya tengo la fecha")),
-      CATALOGO.some(x => x.id !== c.id && !oculta(x) && finalPendente(x)) ? el("button", { class: "linkb", style: "min-height:44px", onclick: () => proximaFinal(c) }, T("Próxima final", "Siguiente final") + " \u203a") : null)); }
+      CATALOGO.some(x => x.id !== c.id && aResponder(x)) ? el("button", { class: "linkb", style: "min-height:44px", onclick: () => proximaFinal(c) }, T("Próxima final", "Siguiente final") + " \u203a") : null)); }
 function cardFinal(c) { const f = finalPendente(c), g = (S.grade || {})[c.id] || {}, box = el("div", { class: "cd final2" });
   if (g.status === "repetir") { const p = provasDe(c).find(x => new Date(x[1]) > Date.now());
     box.append(el("p", { class: "k" }, g.naoFez ? T("Final a fazer", "Final a rendir") : T("Final a repetir", "Final a rendir de nuevo")), el("p", { style: "margin:0;font-size:14px;color:var(--tx2)" }, T("A matéria continua ativa, com revisões e cartões, até a nova prova.", "La materia sigue activa, con repasos y tarjetas, hasta el nuevo examen.")),
       p ? el("p", { style: "margin:0;font-weight:600" }, T("Nova data: ", "Nueva fecha: ") + fmt(p[1]) + horaTxt(p[1])) : janelaFinal(c, g));
     return box; }
-  if (!f) return null;
+  if (!f && !fechamentoPendente(c)) return null;
   const passo2 = ok => { const inp = el("input", { type: "number", min: "0", max: "10", step: "0.5", inputmode: "decimal", id: "fin-nota", "aria-label": T("Nota da final", "Nota del final"), style: "width:96px;min-height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:400 26px var(--fs);text-align:center" });
-    const segue = v => { if (ok) passo3(v); else { setGrade(c.id, { status: "repetir", naoFez: false, tentativas: v != null ? tentativa(c, v, false) : (g.tentativas || []) }); render(); } };
+    const segue = v => { if (ok) passo3(v); else { setGrade(c.id, { status: "repetir", naoFez: false, tentativas: v != null ? tentativa(c, v, false) : (g.tentativas || []) }); if (/^#?(inicio)?$/.test(location.hash)) proximaFinal(c); else render(); } };
     box.replaceChildren(el("p", { class: "k" }, ok ? T("Parabéns", "Felicitaciones") : T("Fica para a próxima", "Será la próxima")), el("label", { for: "fin-nota", style: "font-weight:600" }, T("Qual foi a nota?", "¿Qué nota sacaste?")),
       el("div", { style: "display:flex;align-items:center;gap:12px" }, inp, el("span", { class: "mu" }, T("Vai para o seu boletim, em Você.", "Va a tu boletín, en Vos."))),
       el("div", { class: "row2" }, el("button", { class: "bw", onclick: () => { const v = inp.value === "" ? null : Math.max(0, Math.min(10, +inp.value)); segue(v); } }, T("Continuar", "Continuar")), el("button", { class: "linkb", onclick: () => segue(null) }, T("Pular", "Saltar"))));
     inp.focus(); };
   const passo3 = nota => { box.replaceChildren(el("p", { class: "k" }, nota != null ? T("Nota ", "Nota ") + nota : T("Final feita", "Final rendido")), el("b", null, T("Como você quer seguir com ", "¿Cómo querés seguir con ") + nomeM(c) + "?"),
       opcoesSeguir(c, modo => { const m = { status: "aprovada", modo, manter: modo === "enamed", janela: null }; if (nota != null) { m.final = nota; m.tentativas = tentativa(c, nota, true); } setGrade(c.id, m); proximaFinal(c); })); };
-  box.append(el("p", { class: "k" }, T("Final feita", "Final rendido")), el("p", { style: "margin:0;font-weight:600" }, T("A final foi em ", "El final fue el ") + fmt(f[1]) + T(". Você passou?", ". ¿Aprobaste?")),
-    el("div", { class: "row2" }, el("button", { class: "bw", onclick: () => passo2(true) }, T("Passei", "Aprobé")), el("button", { class: "bo", onclick: () => passo2(false) }, T("Não passei", "No aprobé")), el("button", { class: "bo", onclick: () => { setGrade(c.id, { status: "repetir", naoFez: true }); render(); } }, T("Não fiz", "No lo rendí"))),
+  box.append(el("p", { class: "k" }, f ? T("Final feita", "Final rendido") : T("Fim do ano", "Fin del año")), el("p", { style: "margin:0;font-weight:600" }, f ? T("A final foi em ", "El final fue el ") + fmt(f[1]) + T(". Você passou?", ". ¿Aprobaste?") : T("Como terminou ", "¿Cómo terminó ") + nomeM(c) + T("? Você passou?", "? ¿Aprobaste?")),
+    el("div", { class: "row2" }, el("button", { class: "bw", onclick: () => passo2(true) }, T("Passei", "Aprobé")), el("button", { class: "bo", onclick: () => passo2(false) }, T("Não passei", "No aprobé")), el("button", { class: "bo", onclick: () => { setGrade(c.id, { status: "repetir", naoFez: true }); if (/^#?(inicio)?$/.test(location.hash)) proximaFinal(c); else render(); } }, T("Não fiz", "No lo rendí"))),
     el("button", { class: "linkb", style: "align-self:flex-start;min-height:40px", onclick: () => { setGrade(c.id, { adiar: addDays(hoje(), 3) }); render(); } }, T("Ainda não sei", "Todavía no sé")));
   return box; }
 function vMat(mid) { const c = CATALOGO.find(x => x.id === mid); if (!c) return vHome();
@@ -1540,9 +1557,9 @@ function abaRevalida(m, t) { const ped = T("Quero treinar \"" + t.nome + "\" (" 
 /* ===== ENAMED e Revalida: seção própria (entra pelo Explorar) =====
    Questões reais vêm de dados/revalida.json, cada uma com prova, ano, número e link oficial do Inep.
    Sem arquivo ou sem questões, mostra o pedido para treinar com o Claude. */
-let REV = null, revFiltro = "tudo", revTema = "", revResp = {}, revMostrar = 10;
+let REV = null, revFiltro = "tudo", revTema = "", revResp = {}, revMostrar = 10, revPin = false;
 function carregaRevalida() { if (REV) return Promise.resolve(REV);
-  return fetch("dados/revalida.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { questoes: [] }).catch(() => ({ questoes: [], erro: true }))
+  return (typeof fetch === "function" ? fetch("dados/revalida.json", { cache: "no-cache" }) : Promise.reject(new Error("sem fetch"))).then(r => r.ok ? r.json() : { questoes: [] }).catch(() => ({ questoes: [], erro: true }))
     .then(d => { const okUrl = u => /^https:\/\/download\.inep\.gov\.br\//.test(String(u || ""));
       const q = (Array.isArray(d.questoes) ? d.questoes : []).filter(x => x && x.id && x.origem === "Prova real" && okUrl(x.url_prova) && /^[A-E]$/.test(String(x.gabarito || "")) && x.alternativas && Array.isArray(x.enunciado))
         .map(x => Object.assign({}, x, { temas: (x.temas || []).filter(t => { const [m, id] = String(t).split(":"); return tema(m, id); }) }))
@@ -1599,7 +1616,9 @@ function vRevalida() {
     const lista = daMat.filter(q => !revTema || q.temas.includes(revTema));
     const fTema = temasM.length ? el("select", { "aria-label": T("Tema", "Tema"), style: "min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:inherit;padding:0 10px;max-width:100%", onchange: e => { revTema = e.target.value; revMostrar = 10; render(); } },
       [el("option", { value: "" }, T("Todos os temas", "Todos los temas"))].concat(temasM.map(t => el("option", { value: revFiltro + ":" + t.id, selected: revTema === revFiltro + ":" + t.id }, t.curto || t.nome)))) : null;
+    const qd = revPin ? questaoDoDia(D) : null;
     box.replaceChildren(
+      qd ? el("section", { style: "display:flex;flex-direction:column;gap:10px" }, el("h2", { class: "h2" }, T("Questão do dia", "Pregunta del día")), cartao(qd, D.meta)) : null,
       el("section", { style: "display:flex;flex-direction:column;gap:10px" }, el("h2", { class: "h2" }, T("Questões reais", "Preguntas reales")),
         D.questoes.length ? [comQ.length > 1 ? el("div", { class: "shelf2", role: "group", "aria-label": T("Filtrar por matéria", "Filtrar por materia"), style: "padding:0;gap:8px" },
             [["tudo", T("Todas", "Todas")]].concat(comQ.map(c => [c.id, nomeM(c)])).map(([id, n]) => el("button", { type: "button", class: "ch2", "aria-pressed": String(revFiltro === id), onclick: () => { revFiltro = id; revTema = ""; revMostrar = 10; render(); } }, n))) : null,
@@ -1710,7 +1729,34 @@ function pertoProva() { const h = hoje(); let c = null, sub = "";
   const ord = ts.filter(due).concat(ts.filter(t => !dataEstudo(mid, t)), ts.filter(t => dataEstudo(mid, t) && !due(t)));
   return el("section", { style: "display:flex;flex-direction:column;gap:12px" }, sh(T("Perto da prova", "Cerca del examen"), el("span", { class: "mu" }, nomeM(c) + " · " + sub)),
     el("div", { class: "shelf2" }, ord.slice(0, 12).map(t => rvItem(mid, t)))); }
-function continuarSec(pular) { const l = (S.ultimos || []).filter(k => k !== pular).map(k => { const [mid, tid] = k.split(":"); return M[mid] && tema(mid, tid) ? [mid, tema(mid, tid)] : null; }).filter(Boolean).slice(0, 8);
+/* antes das férias: uma matéria por vez; ao responder vai para a próxima. "Responder depois" leva às férias na hora */
+function fechamentoBloco() { const l = CATALOGO.filter(perguntaInicio), c = l[0], card = cardFinal(c);
+  return el("div", { class: "px", style: "display:flex;flex-direction:column;gap:10px" },
+    el("div", null, el("p", { style: "margin:0;font-weight:700;font-size:17px" }, T("Antes das férias, conte como terminou cada matéria.", "Antes de las vacaciones, contá cómo terminó cada materia.")),
+      el("p", { class: "mu", style: "margin:2px 0 0;font-size:14px" }, T("Uma de cada vez. Depois o Início entra no modo férias.", "Una por vez. Después el Inicio pasa a modo vacaciones."))),
+    el("div", { style: "display:flex;gap:12px;align-items:center" }, capa(c.id, "44px", "44px", 10), el("b", { style: "font-size:18px" }, nomeM(c))),
+    card,
+    el("button", { class: "linkb", style: "align-self:flex-start;min-height:44px", onclick: () => { const ate = (+hoje().slice(0, 4) + (hoje().slice(5, 7) >= "03" ? 1 : 0)) + "-03-01"; l.forEach(x => setGrade(x.id, { depois: ate })); render(); } },
+      T("Responder depois (fica no Boletim)", "Responder después (queda en el Boletín)"))); }
+/* Início nas férias (dezembro a fevereiro): recado de férias e opções leves para escolher, sem meta, contagem nem sequência.
+   Final a repetir aparece acima (cardsRepetir) só quando a nova data está na Agenda. Em março volta o Início de aulas. */
+function feriasBloco(nf) { const q = REV ? questaoDoDia(REV) : null;
+  if (!REV && !feriasBloco.tentou) { feriasBloco.tentou = true; carregaRevalida().then(() => { if (/^#?(inicio)?$/.test(location.hash)) redesenha(); }); }
+  /* convites, só com conteúdo no Atlas: matéria a repetir (sem falar de prova nem de data: a final só ganha destaque com data na Agenda) e matéria nova do próximo ano */
+  const rever = CATALOGO.filter(c => M[c.id] && !oculta(c) && ((S.grade || {})[c.id] || {}).status === "repetir").slice(0, 2);
+  const novas = CATALOGO.filter(c => anoDe(c) === anoAtual() + 1 && !oculta(c) && M[c.id]).slice(0, 2);
+  const op = (icone, titulo, sub, acao) => el("button", { type: "button", onclick: acao }, ico(icone), el("b", { style: "font-size:15px" }, titulo), el("span", { class: "mu", style: "font-size:12px" }, sub));
+  return [el("div", { class: "px", style: "display:flex;flex-direction:column;gap:2px;margin-bottom:-8px" },
+      el("p", { style: "margin:0;font-weight:700;font-size:17px" }, T("Você está de férias, aproveite!", "¡Estás de vacaciones, disfrutá!")),
+      el("p", { class: "mu", style: "margin:0;font-size:14px" }, T("Se quiser, use um pouquinho do dia para aquecer o cérebro.", "Si querés, usá un ratito del día para calentar el cerebro."))),
+    el("div", { class: "tiles2 px" },
+      op("alvo", T("Questão do dia", "Pregunta del día"), q ? T("Prova real · ", "Examen real · ") + q.prova : T("Prova real do Inep, com a fonte", "Examen real del Inep, con la fuente"),
+        () => { revPin = true; revFiltro = "tudo"; revTema = ""; revMostrar = 10; location.hash = "#revalida"; }),
+      op("relogio", T("Tenho 5 minutos", "Tengo 5 minutos"), T("10 cartões rápidos", "10 tarjetas rápidas"), () => iniciarRapido()),
+      nf ? op("alvo", T("Só os que errei", "Solo las que fallé"), nf + T(" cartões com (!)", " tarjetas con (!)"), () => iniciar("flag")) : null,
+      rever.map(c => op("vai", T("Rever ", "Repasar ") + nomeM(c), T("No seu ritmo", "A tu ritmo"), () => { location.hash = "#m-" + c.id; })),
+      novas.map(c => op("vai", nomeM(c), T("Matéria nova do ", "Materia nueva de ") + (anoAtual() + 1) + T("º ano · sem pressa", "º año · sin apuro"), () => { location.hash = "#m-" + c.id; })))]; }
+function continuarSec(pular) { const l = (S.ultimos || []).filter(k => k !== pular).map(k => { const [mid, tid] = k.split(":"); return emAndamento(mid) && tema(mid, tid) ? [mid, tema(mid, tid)] : null; }).filter(Boolean).slice(0, 8);
   if (!l.length) return null;
   return el("section", { style: "display:flex;flex-direction:column;gap:12px" }, sh(T("Continuar de onde parou", "Seguir donde dejaste")),
     el("div", { class: "shelf2" }, l.map(x => el("a", { class: "rv", href: "#t-" + x[0] + "-" + x[1].id }, capa(x[0], "156px", "100px", 12, x[1].n, 28),
@@ -2416,6 +2462,7 @@ function editorNotas(mid, l) { const c = CATALOGO.find(x => x.id === mid);
     x.origem === "perfil" ? el("button", { class: "linkb", onclick: e => { const bt = e.currentTarget; if (!bt.dataset.ok) { bt.dataset.ok = "1"; bt.textContent = T("confirmar", "confirmar"); return; } S.notasM[mid] = S.notasM[mid].filter(y => y !== x.ref); if (x.ref.id) marca("nota:" + x.ref.id, true); save(); render(); } }, T("excluir", "eliminar"))
     : x.origem === "agenda" ? el("button", { class: "linkb", onclick: () => mudaNota(x, null) }, T("limpar", "borrar")) : el("small", { class: "muted" }, T("(final da matéria)", "(final de la materia)")));
   return el("div", { style: "display:flex;flex-direction:column;gap:10px;padding-top:4px" },
+    c && aResponder(c) ? el("a", { href: "#m-" + mid, style: "font-weight:600;min-height:44px;display:flex;align-items:center" }, T("Contar como terminou ", "Contar cómo terminó ") + nomeM(c) + " \u203a") : null,
     l.length ? el("ul", { style: "list-style:none;padding:0" }, l.map(item)) : el("p", { class: "sm muted", style: "margin:0" }, T("Sem notas ainda.", "Sin notas todavía.")),
     el("div", { style: "display:flex;flex-wrap:wrap;gap:8px;align-items:center" }, el("span", { class: "sm" }, T("Outra nota:", "Otra nota:")), fTipo,
       celInput(null, T("Outra nota", "Otra nota"), v => { if (v != null) incluiNota(mid, fTipo.value, v, ""); }))); }
@@ -2434,7 +2481,7 @@ function secNotas() {
   const linha = mid => { const l = por[mid].slice().sort((x, y) => (x.dt || "").localeCompare(y.dt || "")), par = l.filter(x => !x.fin), fins = l.filter(x => x.fin), fin = fins.length ? fins[fins.length - 1].v : null, m = med(par);
     const det = el("tr", { class: "det", hidden: !notasAbertas.has(mid) }, el("td", { colspan: "4" }, editorNotas(mid, l)));
     const cM = CATALOGO.find(x => x.id === mid), gM = cM ? ((S.grade || {})[mid] || {}) : {};
-    const sit = !cM ? "" : gM.status === "aprovada" ? T("Aprovada", "Aprobada") : gM.status === "repetir" ? T("A repetir", "A rendir de nuevo") + (gM.janela ? " · " + mesAno(gM.janela) : "") : finalPendente(cM) ? T("Final a responder", "Final a responder") : (anoDe(cM) < anoAtual() || !emAulas()) ? (l.length ? "" : T("Sem nota lançada", "Sin nota cargada")) : T("Cursando", "Cursando");
+    const sit = !cM ? "" : gM.status === "aprovada" ? T("Aprovada", "Aprobada") : gM.status === "repetir" ? T("A repetir", "A rendir de nuevo") + (gM.janela ? " · " + mesAno(gM.janela) : "") : finalPendente(cM) ? T("Final a responder", "Final a responder") : fechamentoPendente(cM) ? T("A responder", "A responder") : (anoDe(cM) < anoAtual() || !emAulas()) ? (l.length ? "" : T("Sem nota lançada", "Sin nota cargada")) : T("Cursando", "Cursando");
     const bt = el("button", { class: "nmat", "aria-expanded": String(!det.hidden), onclick: () => { det.hidden = !det.hidden; if (det.hidden) notasAbertas.delete(mid); else notasAbertas.add(mid); bt.setAttribute("aria-expanded", String(!det.hidden)); } }, nome(mid), sit ? el("small", { class: "muted", style: "display:block;font-weight:400" }, sit) : null);
     return { ref: fin != null ? fin : m, trs: [el("tr", null, el("th", { scope: "row" }, bt), el("td", { class: "par" }, el("div", { class: "cels" }, par.map(x => celNota(x, x.tipo)), par.length < 6 ? celNova(mid, par) : null)),
       el("td", { class: "num" }, m != null ? n1(m) : "—"), el("td", { class: "num fin" }, fins.length ? celNota(fins[fins.length - 1], T("Final", "Final")) : celFinal(mid))), det] }; };
