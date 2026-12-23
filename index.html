@@ -1655,17 +1655,23 @@ const planoIA = x => x == null ? "" : typeof x === "string" ? x : Array.isArray(
 function textoTema(mid, t) { const m = M[mid], cs_ = m.cartoes.filter(c => c[0] === t.id).map(c => c[2] + " " + c[3]).join(" | ");
   const res = (t.resumo || []).map(s => Array.isArray(s) ? s[0] + ": " + planoIA(s[1]) : planoIA(s)).join(" ");
   return [t.sub, t.chave && "Chave: " + t.chave, res, t.termos && "Termos: " + planoIA(t.termos), t.erro && "Erro comum: " + planoIA(t.erro), t.aviso && "Aviso: " + t.aviso, cs_ && "Cartões: " + cs_].filter(Boolean).join("\n").slice(0, 4000); }
-function temasParaIA(q) { const ws = [...new Set(tokIA(q))]; if (!ws.length) return [];
+/* busca em todo o Atlas: pontua os 168 temas; vão para o Gemini os 12 melhores (texto) e o índice de todos (só títulos) */
+const IA_MAX_TEMAS = 12, IA_MAX_CHARS = 42000;
+const raizIA = w => { const r = [w]; const s = w.replace(/(es|os|as|s)$/, ""); if (s.length >= 4 && s !== w) r.push(s); const sp = w.replace(/^(hiper|hipo|pseudo|anti)/, ""); if (sp !== w && sp.length >= 5) r.push(sp.slice(0, Math.max(5, sp.length - 4))); if (w.length >= 8) r.push(w.slice(0, w.length - 3)); return [...new Set(r)]; };
+function temasParaIA(q, max) { max = max || IA_MAX_TEMAS; const ws = [...new Set(tokIA(q))].map(raizIA); if (!ws.length) return [];
   const r = []; for (const mid in M) temas(M[mid]).forEach(t => { const nome = norm([t.nome, t.curto, M[mid].nome].join(" ")), sub = norm(t.sub || ""), corpo = norm(textoTema(mid, t));
-    let s = 0; ws.forEach(w => { if (nome.includes(w)) s += 5; if (sub.includes(w)) s += 3; if (corpo.includes(w)) s += 1; }); if (s > 0) r.push({ mid, t, s }); });
-  r.sort((a, b) => b.s - a.s); const top = r.slice(0, 4); top.slice(0, 2).forEach(x => ligados(x.mid, x.t.id).forEach(y => { if (top.length < 5 && !top.some(z => z.mid === y.mid && z.t.id === y.t.id)) top.push({ mid: y.mid, t: y.t, s: 0 }); }));
+    let s = 0; ws.forEach(vs => { if (vs.some(w => nome.includes(w))) s += 5; if (vs.some(w => sub.includes(w))) s += 3; if (vs.some(w => corpo.includes(w))) s += 1; }); if (s > 0) r.push({ mid, t, s }); });
+  r.sort((a, b) => b.s - a.s); const top = r.slice(0, max - 2); top.slice(0, 3).forEach(x => ligados(x.mid, x.t.id).forEach(y => { if (top.length < max && !top.some(z => z.mid === y.mid && z.t.id === y.t.id)) top.push({ mid: y.mid, t: y.t, s: 0 }); }));
+  r.slice(max - 2).forEach(x => { if (top.length < max && !top.includes(x)) top.push(x); });
   return top; }
+/* índice de todo o Atlas, só id, título e matéria: deixa o Gemini apontar um tema que não foi no texto */
+const indiceIA = () => Object.keys(M).flatMap(mid => temas(M[mid]).map(t => ({ id: mid + ":" + t.id, titulo: t.curto || t.nome, materia: M[mid].nome })));
 const chipTema = (mid, t) => el("a", { href: "#t-" + mid + "-" + t.id }, M[mid].nome + " · " + (t.curto || t.nome));
 async function perguntarIA(q, pinta) { const achados = temasParaIA(q), turno = { q, res: null };
   iaConv.push(turno); if (iaConv.length > 20) iaConv.shift(); iaCarregando = true; iaRes = null; pinta();
   try { const r = await fetch(IA_URL + "/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pergunta: q, idioma: S.lang === "es" ? "es" : "pt", hoje: hoje(),
       materias: CATALOGO.filter(c => !oculta(c)).map(c => ({ id: c.id, nome: nomeM(c) })),
-      temas: achados.map(x => ({ id: x.mid + ":" + x.t.id, titulo: x.t.nome, materia: M[x.mid].nome, texto: textoTema(x.mid, x.t) })) }) });
+      temas: (() => { let tot = 0; return achados.map(x => ({ id: x.mid + ":" + x.t.id, titulo: x.t.nome, materia: M[x.mid].nome, texto: textoTema(x.mid, x.t) })).filter(x => (tot += x.texto.length) <= IA_MAX_CHARS); })(), indice: indiceIA() }) });
     const j = await r.json().catch(() => ({}));
     if (r.status === 429) iaRes = { erro: j.erro === "limite_dia" ? T("O limite de perguntas de hoje acabou. Amanhã volta.", "Se terminó el límite de preguntas de hoy. Mañana vuelve.") : T("Muitas perguntas seguidas. Espere uns minutos e tente de novo.", "Muchas preguntas seguidas. Esperá unos minutos y probá de nuevo.") };
     else if (!r.ok) iaRes = { erro: T("Não deu para responder agora. Tente de novo mais tarde.", "No se pudo responder ahora. Probá de nuevo más tarde.") };
@@ -1694,6 +1700,14 @@ function cartaoAcao(a, pinta) {
     salvar = () => { const l = ((S.notasM = S.notasM || {})[a.c.id] = (S.notasM || {})[a.c.id] || []); l.push({ id: "n" + Date.now().toString(36), tipo: a.tn, v: a.v, dt: a.data || "" }); save(); a.feita = T("Nota salva. Ela aparece em Você.", "Nota guardada. Aparece en Vos."); }; }
   return el("div", { class: "cd", style: "display:flex;flex-direction:column;gap:10px;border:1px solid var(--rev)" }, el("p", { class: "k", style: "color:var(--rev)" }, a.tipo === "compromisso" ? T("Salvar na Agenda?", "¿Guardar en la Agenda?") : T("Salvar a nota?", "¿Guardar la nota?")),
     el("b", null, txt), el("div", { style: "display:flex;gap:10px;flex-wrap:wrap" }, el("button", { class: "bw", onclick: () => { salvar(); pinta(); } }, T("Salvar", "Guardar")), el("button", { class: "bo", onclick: () => { a.feita = T("Nada foi salvo.", "No se guardó nada."); pinta(); } }, T("Cancelar", "Cancelar")))); }
+/* sugestões a partir das pendências dela, calculadas no aparelho; só a pergunta que ela enviar sai daqui */
+function sugPend() { const out = [], h = hoje(), nomeT = t => t.curto || t.nome;
+  const p = provas().find(x => M[x.c.id]); if (p) { const f = falta(p.dt), t = proxTema(p.c.id, temas(M[p.c.id])); if (f && f.d <= 30 && t) out.push({ rot: T("Prova de ", "Examen de ") + nomeM(p.c) + T(" em ", " en ") + dias(f.d), q: T("Quais são os pontos principais de ", "¿Cuáles son los puntos principales de ") + nomeT(t) + " (" + M[p.c.id].nome + ")?" }); }
+  const venc = []; for (const mid in M) temas(M[mid]).forEach(t => { const r = proxRev(mid, t); if (r && r.data <= h) venc.push([mid, t, r.data]); });
+  venc.sort((a, b) => a[2].localeCompare(b[2])).slice(0, 2).forEach(([mid, t]) => out.push({ rot: T("Revisão pendente: ", "Repaso pendiente: ") + nomeT(t), q: T("Me faz 3 perguntas rápidas sobre ", "Haceme 3 preguntas rápidas sobre ") + nomeT(t) + " (" + M[mid].nome + ")" }));
+  const nf = nFlags(); if (nf) out.push({ rot: nf + (nf === 1 ? T(" cartão errado para refazer", " tarjeta fallada para repetir") : T(" cartões errados para refazer", " tarjetas falladas para repetir")), ir: () => iniciar("flag") });
+  CATALOGO.filter(c => M[c.id] && ((S.grade || {})[c.id] || {}).status === "repetir").slice(0, 1).forEach(c => out.push({ rot: T("Final a refazer: ", "Final a rendir: ") + nomeM(c), q: T("O que é mais importante de ", "¿Qué es lo más importante de ") + nomeM(c) + T(" para a final?", " para el final?") }));
+  return out.slice(0, 4); }
 function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), ta = el("textarea", { id: "ia-q", "aria-label": T("Sua pergunta", "Tu pregunta"), placeholder: T("Ex.: por que a curva da hemoglobina vai para a direita?", "Ej.: ¿por qué la curva de la hemoglobina se va a la derecha?"), oninput: e => { iaTxt = e.target.value; } }); ta.value = iaTxt;
   const sug = IA_URL ? [T("O que desloca a curva da hemoglobina?", "¿Qué desplaza la curva de la hemoglobina?"), T("Quantas medalhas eu tenho?", "¿Cuántas medallas tengo?"), T("Marca a final de Bioquímica para 10/02 às 14h", "Agendá el final de Bioquímica el 10/02 a las 14")]
     : [T("O que desloca a curva da hemoglobina?", "¿Qué desplaza la curva de la hemoglobina?"), T("Como a gasometria se liga ao ácido-base?", "¿Cómo se conecta la gasometría con el ácido-base?"), T("O que cai sobre S. aureus?", "¿Qué entra sobre S. aureus?")];
@@ -1719,10 +1733,13 @@ function vIA() { const st = el("span", { class: "mu", "aria-live": "polite" }), 
       r.temas.map(x => { const tt = tema(x[0], x[1]); return el("a", { class: "chip3", href: "#t-" + x[0] + "-" + tt.id }, T("Abrir ", "Abrir ") + M[x[0]].nome + " · " + (tt.curto || tt.nome)); })));
     if (r.acao) out.push(el("div", { class: "bloco" }, cartaoAcao(r.acao, pinta)));
     return out; };
+  const pend = sugPend();
   const pinta = () => {
     const conv = el("div", { class: "conv", role: "log", "aria-live": "polite" },
       iaConv.length ? iaConv.map(turnoEls) : [el("p", { class: "msg ele" }, T("Oi! Pergunte sobre qualquer tema do Atlas. Também posso marcar uma prova na Agenda, guardar uma nota ou mostrar seus números e medalhas.", "¡Hola! Preguntá sobre cualquier tema del Atlas. También puedo agendar un examen, guardar una nota o mostrarte tus números y medallas.")),
-        el("div", { class: "seg" }, sug.map(s => el("button", { type: "button", class: "chip3", onclick: () => { iaTxt = s; ta.value = s; ta.focus(); } }, s)))]);
+        pend.length ? el("p", { class: "mu", style: "margin:4px 0 -4px;font-size:13px" }, T("Das suas pendências", "De tus pendientes")) : null,
+        el("div", { class: "seg" }, pend.length ? pend.map(x => el("button", { type: "button", class: "chip3", title: x.q || "", onclick: () => { if (x.ir) { x.ir(); return; } iaTxt = x.q; ta.value = x.q; ta.focus(); } }, x.rot))
+          : sug.map(s => el("button", { type: "button", class: "chip3", onclick: () => { iaTxt = s; ta.value = s; ta.focus(); } }, s)))]);
     env.disabled = iaCarregando;
     box.replaceChildren(el("h1", { class: "sf", style: "font-size:36px" }, "Atlas AI"),
       el("p", { class: "mu", style: "margin:-10px 0 0" }, T("Pergunta sobre os seus temas, pendências e provas", "Preguntá sobre tus temas, pendientes y exámenes")),
