@@ -605,7 +605,7 @@ const VERSAO = "2027.11", VERSAO_DATA = "2026-12-23";
 /* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
 const ACEITE_V = 2;
 const NOVIDADES = [
-  ["Férias com cara de férias: o recado do Início ganhou destaque e um emoji. O calendário também mostra as provas que já passaram.", "Vacaciones con cara de vacaciones: el mensaje del Inicio ganó destaque y un emoji. El calendario también muestra los exámenes que ya pasaron."],
+  ["Férias com cara de férias: o recado do Início ganhou destaque e um emoji. O título do mês no calendário também foi corrigido.", "Vacaciones con cara de vacaciones: el mensaje del Inicio ganó destaque y un emoji. También se corrigió el título del mes en el calendario."],
   ["Nova resposta \u201cVou cursar de novo\u201d, para quem não passou nos parciais ou abandonou. O Boletim mostra quantas das 3 finais já foram usadas. Nas férias, sem meta de cartões nem dias seguidos no topo.", "Nueva respuesta \u201cVoy a recursar\u201d, si no aprobaste los parciales o abandonaste. El Boletín muestra cuántos de los 3 finales ya se usaron. En vacaciones, sin meta de tarjetas ni días seguidos arriba."],
   ["Início: matéria aprovada ou com todos os temas vistos sai do destaque e de \u201cContinuar de onde parou\u201d. Nas férias, um recado e opções leves: questão do dia e 5 minutos de cartões.", "Inicio: una materia aprobada o con todos los temas vistos sale del destacado y de \u201cSeguir donde dejaste\u201d. En vacaciones, un mensaje y opciones livianas: pregunta del día y 5 minutos de tarjetas."],
   ["Boletim: toque no campo da nota e escreva. Fica salvo ali mesmo, sem formulário. Nota de final pergunta se você passou.", "Boletín: tocá el campo de la nota y escribí. Se guarda ahí mismo, sin formulario. La nota de un final pregunta si aprobaste."],
@@ -1769,7 +1769,7 @@ function feriasBloco(nf) { const q = REV ? questaoDoDia(REV) : null;
   const rever = CATALOGO.filter(c => M[c.id] && !oculta(c) && ((S.grade || {})[c.id] || {}).status === "repetir" && !recursa(c) && provasDe(c).some(x => new Date(x[1]) > Date.now())).slice(0, 2);
   const novas = CATALOGO.filter(c => anoDe(c) === anoAtual() + 1 && !oculta(c) && M[c.id]).slice(0, 2);
   const op = (icone, titulo, sub, acao) => el("button", { type: "button", onclick: acao }, ico(icone), el("b", { style: "font-size:15px" }, titulo), el("span", { class: "mu", style: "font-size:12px" }, sub));
-  /* destaque das férias (pedido do Pedro): faixa com emoji; o emoji acena uma vez, só sem movimento reduzido e depois da abertura */
+  /* destaque das férias (pedido do Pedro): faixa com emoji; o emoji acena duas vezes, só sem movimento reduzido e depois da abertura */
   const atraso = document.getElementById("abre") ? "4.3s" : ".25s";
   return [el("div", { class: "px" }, el("div", { class: "ferias" },
       el("span", { class: "ferias-e", "aria-hidden": "true", style: "animation-delay:" + atraso }, "\u{1F3D6}\uFE0F"),
