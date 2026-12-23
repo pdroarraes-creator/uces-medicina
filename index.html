@@ -414,7 +414,7 @@ body { padding-bottom: 0 !important }
 .cvb .num { position: absolute; right: 9px; bottom: 4px; font-family: var(--fs); color: #fff; line-height: 1 }
 .shelf2 { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 0 16px; scroll-padding-inline: 16px; scroll-snap-type: x proximity } .shelf2::-webkit-scrollbar { display: none }
 .shelf2 > * { flex: 0 0 auto; scroll-snap-align: start; animation: up .42s cubic-bezier(.2,.8,.2,1) both } .shelf2 > *:nth-child(2) { animation-delay: .05s } .shelf2 > *:nth-child(3) { animation-delay: .1s } .shelf2 > *:nth-child(n+4) { animation-delay: .15s }
-.ch2 { font: 600 14px var(--fb); min-height: 38px; padding: 0 15px; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap; flex: 0 0 auto; background: var(--s2); color: var(--tx); transition: background .2s, color .2s }
+.ch2 { display: inline-flex; align-items: center; justify-content: center; font: 600 14px var(--fb); min-height: 38px; padding: 0 15px; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap; flex: 0 0 auto; background: var(--s2); color: var(--tx); transition: background .2s, color .2s }
 .ch2[aria-pressed="true"] { background: var(--mar); color: var(--on-mar) }
 .bw { min-height: 48px; border: 0; border-radius: 999px; background: var(--mar); color: var(--on-mar); font: 700 15px var(--fb); cursor: pointer; padding: 0 22px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center }
 .bo { min-height: 48px; border: 1px solid var(--ln); border-radius: 999px; background: none; color: var(--tx); font: 600 15px var(--fb); cursor: pointer; padding: 0 18px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center }
@@ -835,6 +835,7 @@ function carregarArquivos() {
 }
 const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const hoje = () => iso(new Date());
+const emAulas = () => { const m = hoje().slice(5, 7); return m >= "03" && m <= "11"; };
 const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return iso(d); };
 const DS = { pt: ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"], es: ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"] };
 const fmt = s => { const d = new Date(s.slice(0, 10) + "T12:00:00"); return DS[S.lang === "es" ? "es" : "pt"][d.getDay()] + " " + String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"); };
@@ -2294,7 +2295,7 @@ function secNotas() {
       x.origem === "perfil" ? el("button", { class: "linkb", style: "margin-left:8px", onclick: e => { const bt = e.currentTarget; if (!bt.dataset.ok) { bt.dataset.ok = "1"; bt.textContent = T("confirmar", "confirmar"); return; } S.notasM[mid] = S.notasM[mid].filter(y => y !== x.ref); save(); render(); } }, T("excluir", "eliminar"))
       : el("small", { class: "muted" }, x.origem === "agenda" ? T(" (da agenda)", " (de la agenda)") : T(" (da matéria)", " (de la materia)")))))));
     const cM = CATALOGO.find(x => x.id === mid), gM = cM ? ((S.grade || {})[mid] || {}) : {};
-    const sit = !cM ? "" : gM.status === "aprovada" ? T("Aprovada", "Aprobada") : gM.status === "repetir" ? T("A repetir", "A rendir de nuevo") + (gM.janela ? " · " + mesAno(gM.janela) : "") : finalPendente(cM) ? T("Final a responder", "Final a responder") : anoDe(cM) < anoAtual() ? (l.length ? "" : T("Sem nota lançada", "Sin nota cargada")) : T("Cursando", "Cursando");
+    const sit = !cM ? "" : gM.status === "aprovada" ? T("Aprovada", "Aprobada") : gM.status === "repetir" ? T("A repetir", "A rendir de nuevo") + (gM.janela ? " · " + mesAno(gM.janela) : "") : finalPendente(cM) ? T("Final a responder", "Final a responder") : (anoDe(cM) < anoAtual() || !emAulas()) ? (l.length ? "" : T("Sem nota lançada", "Sin nota cargada")) : T("Cursando", "Cursando");
     const bt = el("button", { class: "nmat", "aria-expanded": "false", onclick: () => { det.hidden = !det.hidden; bt.setAttribute("aria-expanded", String(!det.hidden)); } }, nome(mid), sit ? el("small", { class: "muted", style: "display:block;font-weight:400" }, sit) : null);
     return { ref: fin != null ? fin : m, trs: [el("tr", null, el("th", { scope: "row" }, bt), el("td", { class: "par" }, par.length ? par.map(x => el("span", { title: x.tipo }, n1(x.v))) : el("span", { class: "vz" }, "—")),
       el("td", { class: "num" }, m != null ? n1(m) : "—"), el("td", { class: "num fin" }, fin != null ? el("b", null, n1(fin)) : "—")), det] }; };
