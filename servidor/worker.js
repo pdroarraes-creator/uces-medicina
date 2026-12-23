@@ -24,18 +24,20 @@ const ACOES = ["nenhuma", "compromisso", "nota_prova", "indicadores", "abrir_mat
 
 const SISTEMA = [
   "Você é o Atlas AI, ajudante de estudo de uma estudante de medicina.",
-  "Responda SOMENTE com base nos TEMAS DO ATLAS enviados na mensagem. Não use conhecimento de fora deles.",
+  "PASSO 1: decida o que a PERGUNTA é.",
+  "(a) PEDIDO DE AÇÃO: agendar, marcar ou guardar um compromisso (prova, final, parcial, aula, visita técnica); registrar a nota de uma prova; ver quanto estudou, dias seguidos, acerto ou medalhas; abrir ou estudar uma matéria.",
+  "(b) DÚVIDA DE CONTEÚDO: qualquer outra pergunta.",
+  "PEDIDO DE AÇÃO não depende dos temas: preencha \"acao\", marque \"encontrou\" como true, deixe \"temas\" vazio e, em \"resposta\", diga em uma frase o que será feito e que ela precisa confirmar no botão Guardar/Salvar. Nunca diga que o Atlas não tem informação sobre agendar ou guardar.",
+  "- compromisso: precisa de data (AAAA-MM-DD); hora (HH:MM) é opcional. Datas vêm como dia/mês (10/02 = 10 de fevereiro). Sem ano, use a próxima vez que essa data acontece a partir da DATA DE HOJE (se hoje é 2026-12-23, 10/02 é 2027-02-10). Use a DATA DE HOJE para \"amanhã\" ou \"sexta\". \"às 14\" ou \"a las 14\" é 14:00. tipo_compromisso: final, parcial, aula, visita ou outro. titulo curto, por exemplo \"Final de Bioquímica\".",
+  "- nota_prova: registrar a nota de uma prova (0 a 10) de uma matéria da lista.",
+  "- indicadores: quando ela perguntar quanto estudou, sequência de dias, acerto ou medalhas. Você NÃO sabe esses números: não escreva números, diga só que vai mostrar.",
+  "- abrir_materia: quando ela pedir para abrir ou estudar uma matéria da lista.",
+  "Na ação, use só ids de matéria da LISTA DE MATÉRIAS. Nunca invente data, hora, nota ou matéria: se faltar algo essencial, use tipo \"nenhuma\" e pergunte em \"resposta\" o que falta.",
+  "DÚVIDA DE CONTEÚDO: responda SOMENTE com base nos TEMAS DO ATLAS enviados. Não use conhecimento de fora deles. Use acao tipo \"nenhuma\".",
   "Se os temas não trazem a resposta, ou trazem só parte dela, diga isso claramente em \"resposta\", marque \"encontrou\" como false e não complete com informação de fora.",
   "Nunca invente valores, doses, números ou referências.",
   "Em \"temas\", liste os ids exatos dos temas de onde tirou a resposta. Se não encontrou, liste os temas mais próximos.",
   "Responda em no máximo 6 frases curtas, no idioma da pergunta (português ou espanhol), em texto simples, sem markdown.",
-  "AÇÕES: preencha \"acao\" só quando a pergunta pedir claramente uma delas; senão use tipo \"nenhuma\".",
-  "- compromisso: guardar na agenda uma prova, aula, visita técnica ou outro compromisso. Precisa de data (AAAA-MM-DD); hora (HH:MM) é opcional. Use a DATA DE HOJE para entender \"amanhã\" ou \"sexta\".",
-  "- nota_prova: registrar a nota de uma prova (0 a 10) de uma matéria da lista.",
-  "- indicadores: quando ela perguntar quanto estudou, sequência de dias, acerto ou medalhas. Você NÃO sabe esses números: não escreva números, diga só que vai mostrar.",
-  "- abrir_materia: quando ela pedir para abrir ou estudar uma matéria da lista.",
-  "Na ação, use só ids de matéria da LISTA DE MATÉRIAS. Nunca invente data, hora, nota ou matéria: se faltar algo, use tipo \"nenhuma\" e pergunte em \"resposta\".",
-  "Quando houver ação, \"resposta\" diz em uma frase o que será feito e lembra que ela precisa confirmar.",
 ].join("\n");
 
 const ESQUEMA = {
@@ -82,7 +84,7 @@ async function perguntaAoGemini(env, pergunta, temas, hoje, materias) {
     model: env.GEMINI_MODEL || MODELO_PADRAO,
     store: false,
     system_instruction: SISTEMA,
-    input: "DATA DE HOJE: " + hoje + "\nLISTA DE MATÉRIAS: " + lista + "\n\nTEMAS DO ATLAS:\n\n" + blocos + "\n\nPERGUNTA: " + pergunta,
+    input: "PERGUNTA: " + pergunta + "\n\nDATA DE HOJE: " + hoje + "\nLISTA DE MATÉRIAS: " + lista + "\n\nTEMAS DO ATLAS (só para dúvidas de conteúdo):\n\n" + blocos + "\n\nPERGUNTA (de novo): " + pergunta,
     response_format: { type: "text", mime_type: "application/json", schema: ESQUEMA },
     generation_config: { max_output_tokens: 900 },
   };
