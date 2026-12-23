@@ -32,15 +32,10 @@ O Atlas AI usa exatamente esses campos como base das respostas. Tema bem escrito
 ### Padrão: ilustração própria
 Estrutura real (histologia, anatomia, órgãos) é desenhada pelo projeto em SVG, no estilo de ilustração médica: bloco em corte, camadas com volume, localizador de onde é o corte, rótulos bilíngues com linha de chamada. Formas são aproximadas e a legenda diz que é ilustração própria e simplificada. Esquemas abstratos (fluxos, ciclos, comparações) também são SVG próprio.
 
-### Referências de consulta
-Ao desenhar, consulte atlas confiáveis para conferir forma, proporção e nomenclatura. Referência recomendada:
-
-- **Atlas de Anatomia da UNEB** (https://atlasanatomia.uneb.br/): fotos de peças, desenhos, mapas conceituais e exercícios por sistema.
-
-Regras para qualquer referência:
-- **Consultar não é copiar.** O desenho é feito do zero; a referência é citada na legenda ("Referência: Atlas de Anatomia da UNEB") com link para a página consultada.
-- **Imagem de terceiros só com licença.** O site da UNEB traz aviso de copyright e não indica licença aberta: nenhuma foto dele entra no Atlas sem autorização por escrito da UNEB. Até lá, o Atlas só cita e põe link para a página deles.
-- **Foto com licença aberta** (domínio público, CC0, CC BY, CC BY-SA), conferida na página de origem, pode entrar quando o desenho não basta. A legenda traz autor, licença e link. Exemplo no repositório: o atlas de parasitas (`paginas/microbiologia/parasitos-helmintos.html`) usa fotos do Wikimedia Commons com autor e licença.
+### Referências e imagens de terceiros
+- **Consultar não é copiar.** Ao desenhar, atlas e livros confiáveis servem para conferir forma, proporção e nomenclatura; o desenho é feito do zero e a referência é citada na legenda.
+- **Imagem de terceiros só com licença.** Foto com licença aberta (domínio público, CC0, CC BY, CC BY-SA), conferida na página de origem, pode entrar quando o desenho não basta. A legenda traz autor, licença e link. Exemplo no repositório: o atlas de parasitas (`paginas/microbiologia/parasitos-helmintos.html`) usa fotos do Wikimedia Commons com autor e licença.
+- Site com aviso de copyright e sem licença aberta: só citar e pôr link; a imagem entra apenas com autorização por escrito.
 - Rótulos ficam por cima, em HTML ou SVG, nunca dentro da imagem.
 
 ## 4. Questões no estilo ENAMED e Revalida
@@ -95,3 +90,7 @@ Detalhes técnicos em [ARQUITETURA.md](ARQUITETURA.md).
 4. **Testes** do CI passam (sintaxe e navegador).
 5. **Publicação** com o OK do Pedro.
 6. **Retorno de uso**: comentários da Raquel viram ajustes na versão seguinte.
+
+## 9. Próximos passos
+
+- Avaliar atlas de anatomia de universidades como referência de consulta para os desenhos (deixado para depois).
