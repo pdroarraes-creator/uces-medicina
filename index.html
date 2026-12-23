@@ -1342,7 +1342,11 @@ function finalPendente(c) { const g = (S.grade || {})[c.id] || {}; if (g.status 
 /* final a refazer sem data: ela escolhe só a janela (mês e ano); contagem e avisos só depois que a data entra na Agenda */
 /* respondida uma final, segue para a próxima que ainda espera resposta (ou volta ao início) */
 function proximaFinal(c) { const n = CATALOGO.find(x => x.id !== c.id && !oculta(x) && finalPendente(x)); if (n) location.hash = "#m-" + n.id; else if (location.hash !== "#inicio") location.hash = "#inicio"; else render(); scrollTo(0, 0); }
-function janelaFinal(c, g) { const inp = el("input", { type: "month", id: "jan-" + c.id, min: hoje().slice(0, 7), value: g.janela || "", style: "min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:inherit;padding:0 10px" });
+function janelaFinal(c, g) { /* lista de meses (os próximos 18), porque o campo de mês não existe no Firefox nem no Safari do computador */
+  const meses = []; { const d0 = new Date(); for (let i = 0; i < 18; i++) { const d = new Date(d0.getFullYear(), d0.getMonth() + i, 1); meses.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0")); } }
+  if (g.janela && !meses.includes(g.janela)) meses.unshift(g.janela);
+  const inp = el("select", { id: "jan-" + c.id, style: "min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font:inherit;padding:0 10px" },
+    [el("option", { value: "" }, T("Escolha o mês", "Elegí el mes"))].concat(meses.map(m => { const o = el("option", { value: m }, mesAno(m)); if (m === g.janela) o.selected = true; return o; })));
   return el("div", { style: "display:flex;flex-direction:column;gap:8px" },
     g.janela ? el("p", { style: "margin:0;font-weight:600" }, T("Janela: ", "Turno: ") + mesAno(g.janela)) : null,
     el("label", { for: "jan-" + c.id, class: "mu", style: "font-size:14px" }, g.janela ? T("Mudar a janela (mês e ano)", "Cambiar el turno (mes y año)") : T("Ainda sem data? Escolha a janela (mês e ano).", "¿Todavía sin fecha? Elegí el turno (mes y año).")),
