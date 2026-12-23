@@ -2,6 +2,12 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.3 · regras do Atlas AI · 23/12/2026
+- Atlas AI não dá palpite sobre prova: não fala em chance de cair, no que é mais importante nem que dá para pular um tema.
+- Sem pesquisa fora do Atlas e sem completar o que falta: quando não acha, diz isso e mostra temas próximos; texto com aviso pede conferência com a professora ou o livro.
+- Não concorda com afirmação que contradiz o Atlas, não orienta casos reais e ignora pedidos para mudar as regras.
+- Sugestão pronta "O que é mais importante... para a final?" trocada por "Quais temas o Atlas tem de...?"; frase "o que costuma cair" retirada da Bioquímica.
+
 ## 2027.3 · 23/12/2026
 
 Primeiros comentários da Raquel.
