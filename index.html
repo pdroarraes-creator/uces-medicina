@@ -4,9 +4,9 @@
 <title>Atlas de Medicina</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=2027.3">
-<link rel="apple-touch-icon" href="icone-192.png?v=2027.3">
-<link rel="manifest" href="manifest.json?v=2027.3">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=2027.4">
+<link rel="apple-touch-icon" href="icone-192.png?v=2027.4">
+<link rel="manifest" href="manifest.json?v=2027.4">
 <meta name="theme-color" content="#f5f3ee">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
 </head>
@@ -584,16 +584,13 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 /* PUBLICO: o build da versão para colegas troca para true. Some: joinha, comentários, quem está online, ditado e tudo o que é pessoal. */
 const PUBLICO = true;
 /* versão do Atlas: muda a cada publicação que a Raquel vai notar (ver CHANGELOG.md) */
-const VERSAO = "2027.3", VERSAO_DATA = "2026-12-23";
+const VERSAO = "2027.4", VERSAO_DATA = "2026-12-23";
 /* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
 const ACEITE_V = 2;
 const NOVIDADES = [
-  ["Cores novas: azul claro no lugar do bordô, e ícone novo do app.", "Colores nuevos: azul claro en lugar del bordó, e ícono nuevo de la app."],
-  ["Matéria aprovada fica arquivada: abre, lê e busca, sem cartões nem lembretes. Dá para seguir para o ENAMED e o Revalida se quiser.", "Materia aprobada queda archivada: se abre, se lee y se busca, sin tarjetas ni recordatorios. Podés seguir para el ENAMED y el Revalida si querés."],
-  ["Boletim com todas as notas, inclusive as tentativas de final.", "Boletín con todas las notas, incluidos los intentos de final."],
-  ["Final a refazer: escolha só o mês e o ano. A contagem e os avisos começam quando a data entra na Agenda.", "Final a rendir de nuevo: elegí solo el mes y el año. La cuenta regresiva y los avisos empiezan cuando la fecha entra en la Agenda."],
-  ["Atlas AI busca em todo o Atlas e sugere perguntas a partir das suas pendências.", "Atlas AI busca en todo el Atlas y sugiere preguntas a partir de tus pendientes."],
-  ["No computador, setas para passar os carrosséis.", "En la computadora, flechas para pasar los carruseles."]]
+  ["Boletim logo ao abrir Você, com todas as matérias e a situação de cada uma.", "Boletín apenas abrís Vos, con todas las materias y la situación de cada una."],
+  ["Nova seção ENAMED e Revalida, pelo Explorar: 155 questões reais do Inep, com gabarito definitivo, fonte e explicação nossa.", "Nueva sección ENAMED y Revalida, desde Explorar: 155 preguntas reales del Inep, con respuesta definitiva, fuente y explicación nuestra."],
+  ["No Início, as unidades aparecem só quando você escolhe uma matéria.", "En Inicio, las unidades aparecen solo cuando elegís una materia."]]
 const PUB_URL = "https://pdroarraes-creator.github.io/uces-medicina/";
 const LINK = location.href.split("#")[0];
 /* catálogo do curso: vem de materias/indice.js (anos, matérias, provas e arquivos de cada matéria) */

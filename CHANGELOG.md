@@ -2,6 +2,15 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.4 · 23/12/2026
+
+### Novo
+- **ENAMED e Revalida:** seção própria, com entrada pelo Explorar, com 155 questões de provas reais do Inep (2021 a 2026). Enunciado em português, sem alteração (licença CC BY-ND 3.0), com crédito, link da prova e do gabarito definitivo. Explicação marcada como nossa, aviso quando a conduta é do protocolo da época e quando a questão vai além do 2º ano. Filtro por matéria e tema, ordem por tema, nunca por frequência. O Atlas AI não usa essas questões.
+
+### Mudou
+- **Boletim** abre primeiro em Você, com todas as matérias até o ano atual, do ano mais recente ao mais antigo, e a situação de cada uma. Nas férias (dezembro a fevereiro), matéria sem nota aparece como "Sem nota lançada".
+- **Início:** as unidades só aparecem quando uma matéria está escolhida no filtro.
+
 ## 2027.3 · regras do Atlas AI · 23/12/2026
 - Atlas AI não dá palpite sobre prova: não fala em chance de cair, no que é mais importante nem que dá para pular um tema.
 - Sem pesquisa fora do Atlas e sem completar o que falta: quando não acha, diz isso e mostra temas próximos; texto com aviso pede conferência com a professora ou o livro.
