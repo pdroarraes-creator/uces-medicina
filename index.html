@@ -1572,7 +1572,7 @@ const rvItem = (mid, t) => el("a", { class: "rv", href: "#t-" + mid + "-" + t.id
 function pertoProva() { const h = hoje(); let c = null, sub = "";
   const pv = provas().find(p => M[p.c.id] && new Date(p.dt) - Date.now() < 45 * 864e5);
   if (pv) { c = pv.c; sub = T(...TIPO[pv.tipo]).split(" ")[0] + " " + fmt(pv.dt); }
-  else { c = CATALOGO.find(x => M[x.id] && ((S.grade || {})[x.id] || {}).status === "repetir"); if (c) sub = T("final a repetir", "final a rendir de nuevo"); }
+  /* final a repetir sem data na Agenda não ganha destaque (pedido da Raquel): só aparece quando ela marca a data */
   if (!c) return null; const mid = c.id, ts = temas(M[mid]), due = t => { const r = proxRev(mid, t); return r && r.data <= h; };
   const ord = ts.filter(due).concat(ts.filter(t => !dataEstudo(mid, t)), ts.filter(t => dataEstudo(mid, t) && !due(t)));
   return el("section", { style: "display:flex;flex-direction:column;gap:12px" }, sh(T("Perto da prova", "Cerca del examen"), el("span", { class: "mu" }, nomeM(c) + " · " + sub)),
