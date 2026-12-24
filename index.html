@@ -602,10 +602,11 @@ main#view > .inner { padding-left: 16px; padding-right: 16px; max-width: 760px }
 /* PUBLICO: o build da versão para colegas troca para true. Some: joinha, comentários, quem está online, ditado e tudo o que é pessoal. */
 const PUBLICO = true;
 /* versão do Atlas: muda a cada publicação que a Raquel vai notar (ver CHANGELOG.md) */
-const VERSAO = "2027.12", VERSAO_DATA = "2026-12-23";
+const VERSAO = "2027.13", VERSAO_DATA = "2026-12-24";
 /* versão dos termos: quando a finalidade muda, sobe; quem aceitou a anterior vê o que mudou e aceita de novo */
 const ACEITE_V = 2;
 const NOVIDADES = [
+  ["Férias sem contagem: a data da final continua à vista, mas os dias que faltam só aparecem quando ela está a menos de 20 dias.", "Vacaciones sin cuenta regresiva: la fecha del final sigue a la vista, pero los días que faltan solo aparecen cuando está a menos de 20 días."],
   ["Notas mais seguras entre aparelhos: se um aparelho lança a nota e o outro mexe depois na mesma matéria, as duas coisas ficam. Fora da conta, o Boletim e o Você avisam que as notas ficam só no aparelho.", "Notas más seguras entre dispositivos: si un dispositivo carga la nota y el otro cambia después algo de la misma materia, quedan las dos cosas. Fuera de la cuenta, el Boletín y Vos avisan que las notas quedan solo en el dispositivo."],
   ["Férias com cara de férias: o recado do Início ganhou destaque e um emoji. O título do mês no calendário também foi corrigido.", "Vacaciones con cara de vacaciones: el mensaje del Inicio ganó destaque y un emoji. También se corrigió el título del mes en el calendario."],
   ["Nova resposta \u201cVou cursar de novo\u201d, para quem não passou nos parciais ou abandonou. O Boletim mostra quantas das 3 finais já foram usadas. Nas férias, sem meta de cartões nem dias seguidos no topo.", "Nueva respuesta \u201cVoy a recursar\u201d, si no aprobaste los parciales o abandonaste. El Boletín muestra cuántos de los 3 finales ya se usaron. En vacaciones, sin meta de tarjetas ni días seguidos arriba."],
@@ -907,6 +908,12 @@ const fmt = s => { const d = new Date(s.slice(0, 10) + "T12:00:00"); return DS[S
 function falta(dt) { const ms = new Date(dt) - Date.now(); if (ms <= 0) return null; const h = Math.floor(ms / 36e5); return { d: Math.floor(h / 24), h: h % 24 }; }
 const dias = n => n + " " + (n === 1 ? T("dia", "día") : T("dias", "días"));
 const faltaTxt = f => f.d > 0 ? dias(f.d) + " " + T("e", "y") + " " + f.h + " h" : f.h + " h";
+/* férias (Pedro, 24/12): nada de contagem até a prova, a não ser que falte menos de 20 dias; a data continua à vista.
+   Em período de aula, conta sempre. Compromisso que não é prova (consulta, visita) conta sempre. */
+const FERIAS_CONTA = 20;
+const contaProva = dt => { const f = falta(dt); return f && (emAulas() || f.d < FERIAS_CONTA) ? f : null; };
+const ehProva = p => !p.ref || ["exame", "parcial", "final"].includes(p.ref.tipo);
+const contaComp = p => ehProva(p) ? contaProva(p.dt) : falta(p.dt);
 const nomeM = c => T(c.nome[0], c.nome[1]);
 const temas = m => m.unidades.flatMap(u => u.temas);
 const tema = (mid, tid) => M[mid] && temas(M[mid]).find(t => t.id === tid);
@@ -1339,7 +1346,7 @@ function vHome() {
     prova = el("div", { class: "px" }, el("a", { class: "cd", href: "#m-" + pv.c.id, style: "display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--tx)" },
       el("div", { style: "display:flex;justify-content:space-between;align-items:baseline;gap:8px" }, el("p", { class: "k" }, T("Próxima prova", "Próximo examen")), el("span", { class: "mu" }, fmt(pv.dt) + horaTxt(pv.dt))),
       el("b", { style: "font-size:18px" }, T(...TIPO[pv.tipo]) + T(" de ", " de ") + nomeM(pv.c)),
-      el("div", { class: "cont3" }, [[d, T("dias", "días")], [hh, T("horas", "horas")], [mm, "min"]].map(x => el("div", null, el("span", { class: "sf" }, String(x[0]).padStart(2, "0")), el("span", { class: "mu", style: "font-size:12px" }, x[1])))),
+      contaProva(pv.dt) ? el("div", { class: "cont3" }, [[d, T("dias", "días")], [hh, T("horas", "horas")], [mm, "min"]].map(x => el("div", null, el("span", { class: "sf" }, String(x[0]).padStart(2, "0")), el("span", { class: "mu", style: "font-size:12px" }, x[1])))) : null,
       el("span", { class: "mu" }, oQueFalta(pv.c.id)))); }
   /* filtro por matéria, continuar, revisar hoje, matérias e unidades */
   const mats = matsComConteudo(); if (filtroIni !== "tudo" && !M[filtroIni]) filtroIni = "tudo";
@@ -1943,7 +1950,7 @@ function cartaoAcao(a, pinta) {
     el("b", null, txt), el("div", { style: "display:flex;gap:10px;flex-wrap:wrap" }, el("button", { class: "bw", onclick: () => { salvar(); pinta(); } }, T("Salvar", "Guardar")), el("button", { class: "bo", onclick: () => { a.feita = T("Nada foi salvo.", "No se guardó nada."); pinta(); } }, T("Cancelar", "Cancelar")))); }
 /* sugestões a partir das pendências dela, calculadas no aparelho; só a pergunta que ela enviar sai daqui */
 function sugPend() { const out = [], h = hoje(), nomeT = t => t.curto || t.nome;
-  const p = provas().find(x => M[x.c.id]); if (p) { const f = falta(p.dt), t = proxTema(p.c.id, temas(M[p.c.id])); if (f && f.d <= 30 && t) out.push({ rot: T("Prova de ", "Examen de ") + nomeM(p.c) + T(" em ", " en ") + dias(f.d), q: T("Quais são os pontos principais de ", "¿Cuáles son los puntos principales de ") + nomeT(t) + " (" + M[p.c.id].nome + ")?" }); }
+  const p = provas().find(x => M[x.c.id]); if (p) { const f = contaProva(p.dt), t = proxTema(p.c.id, temas(M[p.c.id])); if (f && f.d <= 30 && t) out.push({ rot: T("Prova de ", "Examen de ") + nomeM(p.c) + T(" em ", " en ") + dias(f.d), q: T("Quais são os pontos principais de ", "¿Cuáles son los puntos principales de ") + nomeT(t) + " (" + M[p.c.id].nome + ")?" }); }
   revDia(null, 2).forEach(({ mid, t }) => out.push({ rot: T("Para revisar: ", "Para repasar: ") + nomeT(t), q: T("Me faz 3 perguntas rápidas sobre ", "Haceme 3 preguntas rápidas sobre ") + nomeT(t) + " (" + M[mid].nome + ")" }));
   const nf = nFlags(); if (nf) out.push({ rot: nf + (nf === 1 ? T(" cartão errado para refazer", " tarjeta fallada para repetir") : T(" cartões errados para refazer", " tarjetas falladas para repetir")), ir: () => iniciar("flag") });
   CATALOGO.filter(c => M[c.id] && ((S.grade || {})[c.id] || {}).status === "repetir").slice(0, 1).forEach(c => out.push({ rot: T("Final a refazer: ", "Final a rendir: ") + nomeM(c), q: T("Quais temas o Atlas tem de ", "¿Qué temas tiene el Atlas de ") + nomeM(c) + T("?", "?") }));
@@ -2186,8 +2193,8 @@ function dialogoCal(itens) {
 /* ===== ficha da matéria (dados complementares, fora do caminho do estudo) ===== */
 function dots() { return el("span", { class: "dots", "aria-hidden": "true", html: '<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>' }); }
 /* topo da matéria: próxima prova em uma linha e o próximo passo de estudo */
-function statusProva(c) { const p = provasDe(c).filter(x => new Date(x[1]) > Date.now()).sort((x, y) => new Date(x[1]) - new Date(y[1]))[0]; if (!p) return null; const f = falta(p[1]);
-  return el("p", { class: "mstat" }, el("b", null, T(...TIPO[p[0]])), " · " + fmt(p[1]) + " · " + (f.d > 0 ? T("faltam ", "faltan ") + dias(f.d) : T("faltam ", "faltan ") + f.h + " h")); }
+function statusProva(c) { const p = provasDe(c).filter(x => new Date(x[1]) > Date.now()).sort((x, y) => new Date(x[1]) - new Date(y[1]))[0]; if (!p) return null; const f = contaProva(p[1]);
+  return el("p", { class: "mstat" }, el("b", null, T(...TIPO[p[0]])), " · " + fmt(p[1]) + (f ? " · " + (f.d > 0 ? T("faltam ", "faltan ") + dias(f.d) : T("faltam ", "faltan ") + f.h + " h") : "")); }
 function continuar(mid, m, nome, leve) { const ts = temas(m), h = hoje(), rev = ts.find(t => { const r = proxRev(mid, t); return r && r.data <= h; });
   const novo = rev ? null : ts.find(t => !t.parcial && !dataEstudo(mid, t)), t = rev || novo; if (!t) return null;
   const rot = rev ? T("Revisar", "Repasar") : ts.some(x => dataEstudo(mid, x)) ? T("Continuar", "Continuar") : T("Começar", "Empezar");
@@ -2325,12 +2332,12 @@ function oQueFalta(mid) {
   const pend = m.unidades.reduce((a, u) => a + (u.pendentes || []).length, 0), h = hoje();
   void h; return pend ? T("Para estudar: ", "Para estudiar: ") + pend + T(pend === 1 ? " tema novo" : " temas novos", pend === 1 ? " tema nuevo" : " temas nuevos") : T("Todos os temas do atlas já foram abertos.", "Todos los temas del atlas ya se abrieron.");
 }
-function linhaComp(p) { const f = falta(p.dt); return el("li", { "data-m": p.mid || "fisiologia" }, el("span", { class: "d" }, fmt(p.dt)), el("span", { class: "dot" }),
+function linhaComp(p) { const f = contaComp(p); return el("li", { "data-m": p.mid || "fisiologia" }, el("span", { class: "d" }, fmt(p.dt)), el("span", { class: "dot" }),
   el("span", null, el("b", null, p.titulo || p.tipo), p.titulo ? " · " + p.tipo : ""), el("span", { class: "in" }, f ? T("em ", "en ") + (f.d > 0 ? dias(f.d) : f.h + " h") : "")); }
 function cardProx() { const p = comps()[0];
   if (!p) return el("a", { class: "exam", href: "#agenda" }, el("span", { class: "kicker" }, T("Agenda", "Agenda")), el("b", null, T("Nenhum compromisso marcado", "Ningún compromiso agendado")), el("span", { class: "ir" }, T("Incluir compromisso →", "Agregar compromiso →")));
   return el("a", { class: "exam", href: "#agenda", "data-m": p.mid || "fisiologia" }, el("span", { class: "kicker" }, T("Próximo compromisso", "Próximo compromiso")),
-    el("div", { class: "count" }, T("faltam ", "faltan ") + faltaTxt(falta(p.dt))), el("b", null, p.tipo + (p.titulo ? T(" de ", " de ") + p.titulo : "")),
+    contaComp(p) ? el("div", { class: "count" }, T("faltam ", "faltan ") + faltaTxt(contaComp(p))) : null, el("b", null, p.tipo + (p.titulo ? T(" de ", " de ") + p.titulo : "")),
     el("span", null, fmt(p.dt) + horaTxt(p.dt)), el("span", { class: "ir" }, T("Ver agenda e o que falta →", "Ver agenda y lo que falta →"))); }
 let formAberto = false;
 function vAgenda() {
@@ -2353,7 +2360,7 @@ function vAgenda() {
     const nota = passado ? el("label", { class: "sm muted", style: "display:flex;gap:8px;align-items:center" }, T("Nota (opcional):", "Nota (opcional):"),
       el("input", { type: "number", min: "0", max: "10", step: "0.1", inputmode: "decimal", style: "width:90px", value: notaAt != null ? String(notaAt) : "",
         onchange: e => { const v = e.target.value === "" ? null : Math.max(0, Math.min(10, +e.target.value)); if (p.ref) { p.ref.nota = v; p.ref.t = Date.now(); } else { S.notas = S.notas || {}; if (v == null) delete S.notas[nk]; else S.notas[nk] = v; marca("notas:" + nk, v == null); } save(); } })) : null;
-    return el("div", { class: "comp", "data-m": p.mid || "fisiologia" }, el("div", { class: "top" }, el("b", null, p.tipo + (p.titulo ? " · " + p.titulo : "")), el("span", { class: "in" }, f ? T("faltam ", "faltan ") + faltaTxt(f) : T("já passou", "ya pasó"))),
+    return el("div", { class: "comp", "data-m": p.mid || "fisiologia" }, el("div", { class: "top" }, el("b", null, p.tipo + (p.titulo ? " · " + p.titulo : "")), el("span", { class: "in" }, f ? (contaComp(p) ? T("faltam ", "faltan ") + faltaTxt(f) : "") : T("já passou", "ya pasó"))),
       el("span", { class: "sm muted" }, fmt(p.dt) + " " + p.dt.slice(0, 4) + horaTxt(p.dt)), !passado && p.mid ? el("span", { class: "sm" }, oQueFalta(p.mid)) : null, nota,
       el("div", { class: "row" }, !passado && p.mid && M[p.mid] ? el("a", { class: "pill", href: "#m-" + p.mid }, T("Estudar", "Estudiar")) : null, !passado && p.cal ? botaoCal([p.cal]) : null,
         p.ref ? el("button", { class: "pill", onclick: e => { const b = e.currentTarget; if (!b.dataset.ok) { b.dataset.ok = "1"; b.textContent = T("Toque de novo para excluir", "Tocá de nuevo para eliminar"); return; } S.agenda = S.agenda.filter(a => a !== p.ref); if (p.ref.id) marca("agenda:" + p.ref.id, true); save(); render(); } }, T("Excluir", "Eliminar")) : null)); };

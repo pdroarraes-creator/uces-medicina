@@ -2,6 +2,11 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão é `ANO-LETIVO.N`: o ano letivo a que a versão se destina e um número que sobe a cada publicação que quem usa vai notar. A versão aparece no rodapé do app.
 
+## 2027.13 · 24/12/2026
+
+### Mudou
+- **Férias sem contagem até a prova** (pedido do Pedro): de dezembro a fevereiro, a contagem de dias até a prova só aparece quando faltam menos de 20 dias. Vale para o cartão "Próxima prova" do Início, a Agenda e as sugestões do Atlas AI. A data continua à vista, e a final pendente segue na matéria e no Boletim. Em período de aula, conta como antes. Compromisso que não é prova continua com a contagem.
+
 ## 2027.12 · 23/12/2026
 
 ### Corrigido
